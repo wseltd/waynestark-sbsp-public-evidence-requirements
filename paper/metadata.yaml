@@ -27,15 +27,15 @@ abstract: |
   zero-deduction endpoint and crossings of 0.43, 0.30 and 0.17 kg/m^2 at 1,700 m.
   Equatorial geostationary eclipse integration (77.16 h/yr umbra; 67.45 min max pass;
   115.8-124.2 h/yr in frozen Laplace-plane orbits 7.7-8.7 deg) gives 2.248 and 0.731
-  GWh idealised lower bounds, excludes the no-storage 99.7% reading (0.99119 ceiling),
-  and requires >= +0.59% generation uplift or external charging for the 101.77 GWh/yr
-  deficit.
+  GWh idealised single-maximum-pass lower bounds for uninterrupted delivery, excludes
+  the no-storage 99.7% reading (0.99119 ceiling), and requires >= +0.59% generation
+  uplift or external charging for the 101.77 GWh/yr deficit.
 
 primary_category: "physics.soc-ph"
 secondary_categories:
   - "astro-ph.IM"
 
-comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: sbsp-public-evidence-requirements (v1.1.0)."
+comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: sbsp-public-evidence-requirements (v1.2.0)."
 doi: null
 journal_ref: null
 report_number: null

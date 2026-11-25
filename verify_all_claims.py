@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for sbsp-public-evidence-requirements (v1.1.0)."""
+"""Independent standalone verification runner for sbsp-public-evidence-requirements (v1.2.0)."""
 from __future__ import annotations
 
 from collections import Counter
 import csv
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
 import math
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 
 REPO = Path(__file__).resolve().parent
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
 
+from sbsp_closure.paths import ProjectPaths  # noqa: E402
 from sbsp_closure.public_evidence.availability import (  # noqa: E402
     availability_readings,
     inclined_geosynchronous_eclipse_summary,
     storage_scenarios,
 )
 from sbsp_closure.public_evidence.closure_map import legacy_closure_map, space_solar_2026_map  # noqa: E402
+from sbsp_closure.public_evidence.run import run_public_evidence  # noqa: E402
 from sbsp_closure.public_evidence.targets import legacy_target, space_solar_2026_target  # noqa: E402
 
 
@@ -80,7 +85,6 @@ def main() -> int:
     assert abs(res_kg - 1845117.9654) < 1e-3
     assert abs(res_kg / (a_cap / 4.0) - 0.891533613) < 1e-6
     assert abs(pv_w / res_kg / 1000.0 - 1.92795957) < 1e-5
-    # Verify Table 2 sigma_RF=0.30, f_unres=0 exact rounding -> 0.6174 kg/m^2
     res_030 = 2_000_000.0 - a_cap * 0.005 - math.pi * (1700.0 / 2.0) ** 2 * 0.30
     areal_030 = res_030 / (a_cap / 4.0)
     assert str(Decimal(repr(areal_030)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)) == "0.6174"
@@ -122,8 +126,11 @@ def main() -> int:
     assert abs(1470.0 / 1770.0 - 0.8305085) < 1e-5
     assert abs(2050.0 / 2010.0 - 1.0199005) < 1e-5
 
-    # 5. Independent equatorial GEO eclipse quadrature (tan vs angular-disc) + inclined GLP
-    ec = json.loads((REPO / "results/eclipse/capacity_factor_closure.json").read_text(encoding="utf-8"))["eclipse"]
+    # 5. Verify scoped eclipse JSON (no superseded exploratory mass scenarios) + independent quadrature
+    ec_doc = json.loads((REPO / "results/eclipse/capacity_factor_closure.json").read_text(encoding="utf-8"))
+    for forbidden in ("class1_reference_platform_mass_kg", "scenarios", "closes_within_boundary"):
+        assert forbidden not in ec_doc, f"Superseded exploratory key {forbidden!r} leaked into eclipse JSON"
+    ec = ec_doc["eclipse"]
     for sign, label in ((-1, "umbral"), (1, "first_to_last_contact")):
         ann, mx = _integrate_geo_eclipse(sign, 4000, "tan")
         ann_c, _ = _integrate_geo_eclipse(sign, 2000, "tan")
@@ -156,7 +163,7 @@ def main() -> int:
         "SUBSCALE_EXPERIMENTALLY_DEMONSTRATED": 2,
     }
 
-    # 7. Verify availability readings, annual energy conservation uplifts & single-pass deficits
+    # 7. Verify availability readings (0.997 & below-ceiling 0.98), uplifts & single-pass scope
     readings = {r.key: r for r in availability_readings()}
     assert readings["A1_whole_year_no_storage"].is_achievable_without_storage is False
     a2 = readings["A2_whole_year_storage_covers_shortfall"]
@@ -164,15 +171,46 @@ def main() -> int:
     assert abs(a2.annual_energy_deficit_gwh_at_2gw - 101.765) < 1e-2
     assert abs(a2.required_lossless_generation_uplift_pct - 0.5860) < 1e-3
     assert abs(a3.required_lossless_generation_uplift_pct - 0.8887) < 1e-3
-    st_leg = storage_scenarios(2.0e9)
-    st_mod = storage_scenarios(6.5e8)
-    assert abs(st_leg[0].single_eclipse_energy_gwh - 2.2482) < 1e-4
-    assert abs(st_mod[0].single_eclipse_energy_gwh - 0.7307) < 1e-4
+    assert "without diverting permitted non-eclipse outages" in a3.note
+
+    readings_98 = {r.key: r for r in availability_readings(0.98)}
+    assert readings_98["A1_whole_year_no_storage"].is_achievable_without_storage is True
+    assert readings_98["A2_whole_year_storage_covers_shortfall"].requires_storage is False
+    assert readings_98["A2_whole_year_storage_covers_shortfall"].storage_delivery_hours == 0.0
+    assert all(s.annual_energy_gwh > 0.0 for s in storage_scenarios(2.0e9, claimed_availability=0.98))
+
+    st_leg = {s.reading_key: s for s in storage_scenarios(2.0e9)}
+    st_mod = {s.reading_key: s for s in storage_scenarios(6.5e8)}
+    assert abs(st_leg["A2_whole_year_storage_covers_shortfall"].single_eclipse_energy_gwh - 2.2482) < 1e-4
+    assert abs(st_mod["A2_whole_year_storage_covers_shortfall"].single_eclipse_energy_gwh - 0.7307) < 1e-4
+    assert st_leg["A2_whole_year_storage_covers_shortfall"].is_universal_capacity_lower_bound_for_reading is False
+    assert st_leg["A3_whole_year_storage_covers_all_eclipse"].is_universal_capacity_lower_bound_for_reading is True
+
+    # 8. Verify 100% byte-for-byte regeneration across ALL files in results/public_evidence/
+    frozen_dir = REPO / "results/public_evidence"
+    frozen_summary = json.loads((frozen_dir / "public_evidence_summary.json").read_text(encoding="utf-8"))
+    frozen_stamp = datetime.fromisoformat(frozen_summary["generated_at"])
+    with tempfile.TemporaryDirectory(prefix="sbsp-regen-verify-") as td:
+        tmp_root = Path(td)
+        (tmp_root / "results").mkdir(parents=True)
+        shutil.copy2(
+            REPO / "results/source_blocker_matrix.csv",
+            tmp_root / "results/source_blocker_matrix.csv",
+        )
+        run_public_evidence(ProjectPaths.at(tmp_root), generated_at=frozen_stamp)
+        regen_dir = tmp_root / "results/public_evidence"
+        frozen_files = sorted(p.relative_to(frozen_dir).as_posix() for p in frozen_dir.rglob("*") if p.is_file())
+        regen_files = sorted(p.relative_to(regen_dir).as_posix() for p in regen_dir.rglob("*") if p.is_file())
+        assert frozen_files == regen_files, f"Regenerated file list mismatch: {set(frozen_files) ^ set(regen_files)}"
+        for rel_f in frozen_files:
+            assert (frozen_dir / rel_f).read_bytes() == (regen_dir / rel_f).read_bytes(), (
+                f"Byte mismatch on regenerated artefact: results/public_evidence/{rel_f}"
+            )
 
     print(
-        f"[PASS] manifest={checked} files | legacy=392 rows | 2026=294 rows (2-way tie verified) | "
-        f"ceiling={res_kg/1000:.1f} t (1.93 kW/kg, tbl2=0.6174) | 2026_floor=1.3539 kW/kg | "
-        f"umbra=77.1625/77.2185 h/yr (GLP=115.75-124.19 h/yr) | uplift=+0.586%/+0.889% | ledger=48 | tech=16"
+        f"[PASS] manifest={checked} files | regen={len(frozen_files)}/{len(frozen_files)} byte-identical | "
+        f"legacy=392 rows | 2026=294 rows (2-way tie verified) | ceiling={res_kg/1000:.1f} t (1.93 kW/kg, tbl2=0.6174) | "
+        f"2026_floor=1.3539 kW/kg | umbra=77.1625/77.2185 h/yr (GLP=115.75-124.19 h/yr) | uplift=+0.586%/+0.889% | ledger=48 | tech=16"
     )
     print("OVERALL: PASS")
     return 0

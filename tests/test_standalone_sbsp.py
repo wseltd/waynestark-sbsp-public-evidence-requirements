@@ -526,6 +526,44 @@ def test_energy_conservation_uplift_and_inclined_glp_eclipse():
     assert all(r.illuminated_fraction_tan < 0.997 for r in glp.values())
 
 
+def test_availability_readings_below_geometric_ceiling_requires_no_storage():
+    """Targets at or below the illuminated ceiling (0.99119) need no storage or uplift."""
+    readings = {r.key: r for r in availability_readings(0.98)}
+    a1 = readings["A1_whole_year_no_storage"]
+    a2 = readings["A2_whole_year_storage_covers_shortfall"]
+    assert a1.is_achievable_without_storage is True
+    assert "ACHIEVABLE without storage" in a1.note
+    assert a2.requires_storage is False
+    assert a2.is_achievable_without_storage is True
+    assert a2.storage_delivery_hours == 0.0
+    assert a2.required_lossless_generation_uplift_pct == 0.0
+    assert a2.annual_energy_deficit_gwh_at_2gw == 0.0
+
+    scenarios = storage_scenarios(2.0e9, claimed_availability=0.98)
+    assert [s.reading_key for s in scenarios] == ["A3_whole_year_storage_covers_all_eclipse"]
+    assert scenarios[0].annual_energy_gwh > 0.0
+
+    with pytest.raises(ValueError, match="claimed_availability"):
+        availability_readings(0.0)
+    with pytest.raises(ValueError, match="claimed_availability"):
+        availability_readings(1.05)
+
+
+def test_storage_scenarios_scope_single_pass_bound_and_a3_operational_assumption():
+    """Single-pass energy is not a universal A2 bound; A3 states its charging assumption."""
+    scenarios = {s.reading_key: s for s in storage_scenarios(2.0e9)}
+    a2_sc = scenarios["A2_whole_year_storage_covers_shortfall"]
+    a3_sc = scenarios["A3_whole_year_storage_covers_all_eclipse"]
+    assert a2_sc.is_universal_capacity_lower_bound_for_reading is False
+    assert "NOT a universal installed-capacity lower bound" in a2_sc.note
+    assert a3_sc.is_universal_capacity_lower_bound_for_reading is True
+
+    a3_rd = next(
+        r for r in availability_readings() if r.key == "A3_whole_year_storage_covers_all_eclipse"
+    )
+    assert "without diverting permitted non-eclipse outages" in a3_rd.note
+
+
 def test_conventional_flown_array_is_forbidden_as_a_cassiopeia_analogue():
     """Qualified hardware, and still not evidence about a 500x concentrating assembly."""
     entry = next(e for e in TECHNOLOGY_REGISTER if e.key == "conventional_flown_flexible_blanket")
@@ -679,6 +717,43 @@ def test_run_writes_only_under_permitted_prefixes(tmp_path):
     for path in result.written:
         relative = path.relative_to(tmp_path).as_posix()
         assert relative.startswith("results/public_evidence/"), f"{relative} outside prefix"
+
+
+def test_full_public_evidence_regeneration_is_byte_identical(tmp_path):
+    """Every shipped file in results/public_evidence/ regenerates byte-for-byte identically."""
+    from datetime import datetime
+    import json
+    import shutil
+    from sbsp_closure.paths import ProjectPaths
+    from sbsp_closure.public_evidence.run import run_public_evidence
+
+    repo = Path(__file__).resolve().parents[1]
+    frozen_dir = repo / "results" / "public_evidence"
+    frozen_summary = json.loads((frozen_dir / "public_evidence_summary.json").read_text(encoding="utf-8"))
+    (tmp_path / "results").mkdir(parents=True)
+    shutil.copy2(repo / "results" / "source_blocker_matrix.csv", tmp_path / "results" / "source_blocker_matrix.csv")
+    run_public_evidence(
+        ProjectPaths.at(tmp_path),
+        generated_at=datetime.fromisoformat(frozen_summary["generated_at"]),
+    )
+    regen_dir = tmp_path / "results" / "public_evidence"
+    frozen_files = sorted(p.relative_to(frozen_dir).as_posix() for p in frozen_dir.rglob("*") if p.is_file())
+    regen_files = sorted(p.relative_to(regen_dir).as_posix() for p in regen_dir.rglob("*") if p.is_file())
+    assert frozen_files == regen_files
+    assert len(frozen_files) == 22
+    for rel_f in frozen_files:
+        assert (frozen_dir / rel_f).read_bytes() == (regen_dir / rel_f).read_bytes(), rel_f
+
+
+def test_eclipse_json_is_scoped_without_superseded_mass_scenarios():
+    """The standalone eclipse JSON contains only verified geometry, no superseded mass scenarios."""
+    import json
+
+    repo = Path(__file__).resolve().parents[1]
+    data = json.loads((repo / "results" / "eclipse" / "capacity_factor_closure.json").read_text(encoding="utf-8"))
+    assert "eclipse" in data
+    for forbidden in ("class1_reference_platform_mass_kg", "scenarios", "closes_within_boundary"):
+        assert forbidden not in data
 
 
 def test_run_classification_is_fixed():

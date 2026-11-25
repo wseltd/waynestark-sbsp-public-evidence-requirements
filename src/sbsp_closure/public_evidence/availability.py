@@ -234,65 +234,92 @@ def availability_readings(claimed_availability: float = 0.997) -> tuple[Availabi
     """Enumerate the readings of a claimed availability against the eclipse result.
 
     Args:
-        claimed_availability: The published figure, as a fraction.
+        claimed_availability: The published figure, as a fraction in ``(0, 1]``.
 
     Returns:
         One reading per interpretation.  None is selected: the denominator is
         not public, and choosing one would decide the claim by assumption.
     """
+    if not (0.0 < claimed_availability <= 1.0):
+        raise ValueError("claimed_availability must lie in (0, 1]")
+
     outage = (1.0 - claimed_availability) * _HOURS_PER_YEAR
     illum_h = _HOURS_PER_YEAR - ECLIPSE_UMBRA_HOURS_PER_YEAR
     geometric = illum_h / _HOURS_PER_YEAR
-    shortfall = ECLIPSE_UMBRA_HOURS_PER_YEAR - outage
-    uplift_a2_pct = 100.0 * shortfall / illum_h
+    a1_achievable = claimed_availability <= geometric
+    shortfall = max(0.0, ECLIPSE_UMBRA_HOURS_PER_YEAR - outage)
+    a2_needs_storage = shortfall > 0.0
+    uplift_a2_pct = 100.0 * shortfall / illum_h if a2_needs_storage else 0.0
     uplift_a3_pct = 100.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR / illum_h
+    pct_label = f"{100.0 * claimed_availability:g} per cent"
+
+    if a1_achievable:
+        a1_note = (
+            f"ACHIEVABLE without storage under equatorial GEO benchmark. Full umbra is "
+            f"{ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} h/yr, giving geometric ceiling "
+            f"{geometric:.5f} >= {claimed_availability:.5f}."
+        )
+    else:
+        a1_note = (
+            f"NOT ACHIEVABLE under equatorial GEO benchmark. Full umbra alone is "
+            f"{ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} h/yr, so the geometric ceiling is "
+            f"{geometric:.5f}, below the claimed {claimed_availability:.3f}. "
+            "The reading is arithmetically excluded."
+        )
+
+    if a2_needs_storage:
+        a2_note = (
+            f"Requires storage discharge for {shortfall:.2f} h/yr ({2.0 * shortfall:.3f} "
+            f"GWh/yr at 2 GW). Time-shifting storage alone cannot generate net annual "
+            f"energy: even with lossless storage, average illuminated-period generation "
+            f"must exceed rated delivery by at least +{uplift_a2_pct:.3f}% (or external "
+            f"charging must supply the deficit); round-trip and penumbral losses raise "
+            f"this uplift further. Because permitted annual outage ({outage:.2f} h/yr) "
+            f"may be distributed across eclipses, single-maximum-pass energy is not a "
+            f"universal installed-capacity lower bound for A2. Storage location and mass "
+            f"are UNRESOLVED."
+        )
+    else:
+        a2_note = (
+            f"No storage or generation uplift is required under equatorial GEO benchmark "
+            f"because claimed availability {claimed_availability:.5f} <= geometric ceiling "
+            f"{geometric:.5f} (shortfall 0.00 h/yr)."
+        )
 
     return (
         AvailabilityReading(
             key="A1_whole_year_no_storage",
             denominator="all 8,760 hours",
-            interpretation="99.7 per cent of the whole year, with no energy storage",
+            interpretation=f"{pct_label} of the whole year, with no energy storage",
             implied_outage_hours_per_year=outage,
             requires_storage=False,
             storage_delivery_hours=None,
-            is_achievable_without_storage=False,
-            required_lossless_generation_uplift_pct=None,
-            annual_energy_deficit_gwh_at_2gw=None,
-            note=(
-                f"NOT ACHIEVABLE under equatorial GEO benchmark. Full umbra alone is "
-                f"{ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} h/yr, so the geometric ceiling is "
-                f"{geometric:.5f}, below the claimed {claimed_availability:.3f}. "
-                "The reading is arithmetically excluded."
-            ),
+            is_achievable_without_storage=a1_achievable,
+            required_lossless_generation_uplift_pct=0.0 if a1_achievable else None,
+            annual_energy_deficit_gwh_at_2gw=0.0 if a1_achievable else None,
+            note=a1_note,
         ),
         AvailabilityReading(
             key="A2_whole_year_storage_covers_shortfall",
             denominator="all 8,760 hours",
             interpretation=(
-                "99.7 per cent of the whole year, storage plus generation headroom "
+                f"{pct_label} of the whole year, storage plus generation headroom "
                 "or external charging covering the shortfall"
             ),
             implied_outage_hours_per_year=outage,
-            requires_storage=True,
+            requires_storage=a2_needs_storage,
             storage_delivery_hours=shortfall,
-            is_achievable_without_storage=False,
+            is_achievable_without_storage=not a2_needs_storage,
             required_lossless_generation_uplift_pct=uplift_a2_pct,
             annual_energy_deficit_gwh_at_2gw=2.0 * shortfall,
-            note=(
-                f"Requires storage discharge for {shortfall:.2f} h/yr ({2.0 * shortfall:.3f} "
-                f"GWh/yr at 2 GW). Time-shifting storage alone cannot generate net annual "
-                f"energy: even with lossless storage, average illuminated-period generation "
-                f"must exceed rated delivery by at least +{uplift_a2_pct:.2f}% (or external "
-                f"charging must supply the deficit); round-trip and penumbral losses raise "
-                f"this uplift further. Storage location and mass are UNRESOLVED."
-            ),
+            note=a2_note,
         ),
         AvailabilityReading(
             key="A3_whole_year_storage_covers_all_eclipse",
             denominator="all 8,760 hours",
             interpretation=(
-                "storage plus generation headroom or external charging covers every eclipse; "
-                "99.7 per cent then describes other outages"
+                f"storage plus generation headroom or external charging covers every eclipse; "
+                f"{pct_label} then describes other outages"
             ),
             implied_outage_hours_per_year=outage,
             requires_storage=True,
@@ -302,17 +329,21 @@ def availability_readings(claimed_availability: float = 0.997) -> tuple[Availabi
             annual_energy_deficit_gwh_at_2gw=2.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR,
             note=(
                 f"Requires storage discharge for the full {ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} "
-                f"h/yr of umbra ({2.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR:.3f} GWh/yr at 2 GW), "
-                f"requiring at least +{uplift_a3_pct:.2f}% lossless illuminated-period "
-                f"generation uplift (higher with round-trip and penumbral losses) or external "
-                f"charging; residual {outage:.2f} h/yr covers non-eclipse outages. Storage "
-                f"location and mass are UNRESOLVED."
+                f"h/yr of umbra ({2.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR:.3f} GWh/yr at 2 GW). "
+                f"Under the operational assumption that rated delivery continues across all "
+                f"illuminated hours without diverting permitted non-eclipse outages "
+                f"({outage:.2f} h/yr) to storage charging, lossless illuminated-period "
+                f"generation must exceed rated delivery by at least +{uplift_a3_pct:.3f}% "
+                f"(higher with round-trip and penumbral losses) or external charging must "
+                f"supply the deficit; diverting permitted non-eclipse outages to charging "
+                f"can lower the required uplift toward A2's annual energy-balance floor. "
+                f"Storage location and mass are UNRESOLVED."
             ),
         ),
         AvailabilityReading(
             key="A4_denominator_excludes_eclipse",
             denominator=f"{_HOURS_PER_YEAR - ECLIPSE_UMBRA_HOURS_PER_YEAR:.0f} non-eclipse hours",
-            interpretation="99.7 per cent of non-eclipse time; eclipse is outside the metric",
+            interpretation=f"{pct_label} of non-eclipse time; eclipse is outside the metric",
             implied_outage_hours_per_year=(1.0 - claimed_availability)
             * (_HOURS_PER_YEAR - ECLIPSE_UMBRA_HOURS_PER_YEAR),
             requires_storage=False,
@@ -344,25 +375,51 @@ class StorageScenario:
     annual_energy_j: float
     annual_energy_gwh: float
     note: str
+    is_universal_capacity_lower_bound_for_reading: bool = True
 
 
-def storage_scenarios(delivered_power_w: float) -> tuple[StorageScenario, ...]:
+def storage_scenarios(
+    delivered_power_w: float, *, claimed_availability: float = 0.997
+) -> tuple[StorageScenario, ...]:
     """Energy requirements for each reading that needs storage.
 
     Args:
         delivered_power_w: Power the system must keep delivering.
+        claimed_availability: Target availability fraction in ``(0, 1]``.
 
     Returns:
-        One scenario per storage-requiring reading.
+        One scenario per storage-requiring reading with positive annual energy.
     """
     if delivered_power_w <= 0.0:
         raise ValueError("delivered power must be positive")
     single_j = delivered_power_w * ECLIPSE_MAX_UMBRA_MINUTES * 60.0
     out: list[StorageScenario] = []
-    for reading in availability_readings():
-        if not reading.requires_storage or reading.storage_delivery_hours is None:
+    for reading in availability_readings(claimed_availability):
+        if (
+            not reading.requires_storage
+            or reading.storage_delivery_hours is None
+            or reading.storage_delivery_hours <= 0.0
+        ):
             continue
         annual_j = delivered_power_w * reading.storage_delivery_hours * 3600.0
+        is_a2 = reading.key == "A2_whole_year_storage_covers_shortfall"
+        if is_a2:
+            note = (
+                "Single-eclipse energy applies strictly to uninterrupted delivery throughout "
+                "a single maximum umbral pass (67.4464 min); it is NOT a universal "
+                "installed-capacity lower bound for reading A2 because permitted annual "
+                "outages may be distributed across eclipses. Annual discharge energy is an "
+                "idealised lower bound (omits penumbral losses, round-trip charging uplift, "
+                "depth-of-discharge limits, and reserves). Storage mass and location are "
+                "UNRESOLVED and are not estimated here."
+            )
+        else:
+            note = (
+                "Idealised discharge-energy lower bound for uninterrupted delivery "
+                "throughout every umbral eclipse (omits penumbral losses, round-trip "
+                "charging uplift, depth-of-discharge limits, and reserves). Storage mass "
+                "and location are UNRESOLVED and are not estimated here."
+            )
         out.append(
             StorageScenario(
                 reading_key=reading.key,
@@ -371,11 +428,8 @@ def storage_scenarios(delivered_power_w: float) -> tuple[StorageScenario, ...]:
                 single_eclipse_energy_gwh=single_j / 3.6e12,
                 annual_energy_j=annual_j,
                 annual_energy_gwh=annual_j / 3.6e12,
-                note=(
-                    "Idealised discharge-energy lower bound only (omits penumbral losses, "
-                    "round-trip charging uplift, depth-of-discharge limits, and reserves). "
-                    "Storage mass and location are UNRESOLVED and are not estimated here."
-                ),
+                note=note,
+                is_universal_capacity_lower_bound_for_reading=not is_a2,
             )
         )
     return tuple(out)

@@ -1,0 +1,139 @@
+manifest_version: 1.2.0
+redistribution_policy: Metadata and cryptographic SHA-256 digests only. No third-party
+  or copyright-restricted PDFs (including Cash 2019 Elsevier Acta Astronautica) are
+  redistributed in this standalone repository.
+sources:
+  cash-2019-acta-astronautica-cassiopeia.pdf:
+    title: CASSIOPeiA - A new paradigm for space solar power
+    author: Ian Cash
+    date: 2019-06
+    doi: 10.1016/j.actaastro.2019.03.063
+    url: https://www.spaceenergyinitiative.org.uk/wp-content/uploads/2021/09/CASSIOPeiA-A-New-Paradigm-for-SSP.pdf
+    pages: 170-178
+    size_bytes: 1925763
+    sha256: d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891
+    licence: elsevier_all_rights_reserved__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: Cash, I., "CASSIOPeiA - a new paradigm for space solar power", Acta
+      Astronautica 159, 170-178 (2019). DOI 10.1016/j.actaastro.2019.03.063. Retrieved
+      from https://www.spaceenergyinitiative.org.uk/wp-content/uploads/2021/09/CASSIOPeiA-A-New-Paradigm-for-SSP.pdf
+      (SHA-256 d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891).
+  cash-csar-2023-cassiopeia-presentation.pdf:
+    title: 'CASSIOPeiA Solar Power Satellite: Dispatchable Green Energy From Space
+      (CSAR, Cambridge - May 2023)'
+    author: Ian Cash, M.Eng
+    author_affiliation: International Electric Company Limited; Chief Architect, Space
+      Solar Ltd
+    date: 2023-05-01
+    venue: Cambridge Society for the Application of Research (CSAR) lecture, 1 May
+      2023
+    doi: 10.13140/RG.2.2.21101.67044
+    url: https://spaceenergyinitiative.org.uk/wp-content/uploads/2023/05/CASSIOPeiASolarPowerSatellite-DispatchableGreenEnergyfromSpace-CSAR01-05-2023.pdf
+    pages: 43
+    size_bytes: 7102047
+    sha256: 3bd1dd8d39c56527bc653badec28f7b54efeb9fcf9bfabdd10f035e66e856873
+    licence: no_terms_located__author_retains__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: 'Cash, I., "CASSIOPeiA Solar Power Satellite: Dispatchable Green Energy
+      From Space", presentation to the Cambridge Society for the Application of Research,
+      Cambridge, 1 May 2023, 43 slides. DOI 10.13140/RG.2.2.21101.67044. Retrieved
+      17 August 2026 from https://spaceenergyinitiative.org.uk/wp-content/uploads/2023/05/CASSIOPeiASolarPowerSatellite-DispatchableGreenEnergyfromSpace-CSAR01-05-2023.pdf
+      (SHA-256 3bd1dd8d39c56527bc653badec28f7b54efeb9fcf9bfabdd10f035e66e856873).'
+  desnz-2025-sbsp-enabled-pathways-net-zero-raf036-2425.pdf:
+    title: Feasibility of Small-Scale Space Based Solar Power (SBSP) Systems for Early
+      Market Adoption - Final report
+    author: Lewis Baxter, Dr Kate Ward and Sam White (Frazer-Nash Consultancy), in
+      partnership with Space Solar Engineering Ltd and Imperial College London
+    date: 2026-02
+    report_identifier: RAF036/2425
+    url: https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf
+    pages: 94
+    size_bytes: 1882177
+    sha256: 22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908
+    licence: OGL-3.0
+    redistribution_decision: redistributed
+    citation: 'Baxter, L., Ward, K. and White, S., "Feasibility of Small-Scale Space
+      Based Solar Power (SBSP) Systems for Early Market Adoption: Final report", RAF036/2425,
+      Frazer-Nash Consultancy with Space Solar Engineering Ltd and Imperial College
+      London for the Department for Energy Security and Net Zero, 2025 (published
+      2026), 94 pp. (C) Crown copyright 2026, Open Government Licence v3.0. Retrieved
+      17 August 2026 from https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf
+      (SHA-256 22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908).'
+  fnc-sbsp-phase1-engineering-issue-1-0.pdf:
+    title: 'Space Based Solar Power as a Contributor to Net Zero - Phase 1: Engineering
+      Feasibility Report'
+    author: S. Way and J. Lamyman (compiled), P. Entwistle (verified and approved),
+      Frazer-Nash Consultancy Ltd
+    date: 2020-12-03
+    report_identifier: FNC 004456-51057R Issue 1.0
+    url: https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf
+    pages: 107
+    size_bytes: 2681902
+    sha256: 2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410
+    licence: all_rights_reserved__reproduction_prohibited__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: 'Frazer-Nash Consultancy Ltd, "Space Based Solar Power as a Contributor
+      to Net Zero - Phase 1: Engineering Feasibility Report", FNC 004456-51057R Issue
+      1.0 for the Department for Business, Energy and Industrial Strategy, 3 December
+      2020, 107 pp. Retrieved 17 August 2026 from https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf
+      (SHA-256 2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410).'
+  fnc-sbsp-exec-summary.pdf:
+    title: 'Space Based Solar Power: De-risking the pathway to Net Zero (Frazer-Nash
+      illustrated report edition)'
+    author: Frazer-Nash Consultancy Ltd
+    date: 2021
+    url: https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf
+    pages: 38
+    size_bytes: 2332884
+    sha256: c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e
+    licence: frazer_nash_copyright__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: 'Frazer-Nash Consultancy Ltd, "Space Based Solar Power: De-risking the
+      pathway to Net Zero", illustrated report edition, 2021, 38 pp. Retrieved 17
+      August 2026 from https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf
+      (SHA-256 c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e).'
+  patent-GB2563574A.pdf:
+    title: A phased array antenna and apparatus incorporating the same
+    author: Ian James Cash (inventor)
+    date: 2018-12-26
+    url: https://patentimages.storage.googleapis.com/c0/75/e6/35ddc2dc4f4226/GB2563574A.pdf
+    pages: 44
+    size_bytes: 1283463
+    sha256: 7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978
+    licence: published_patent_specification__open_to_public_inspection
+    redistribution_decision: redistributed
+    citation: Cash, I. J., "A phased array antenna and apparatus incorporating the
+      same", UK Patent Application GB2563574A, International Electric Company Limited,
+      application 1708945.9, priority 5 June 2017, published 26 December 2018. Retrieved
+      17 August 2026 from https://patents.google.com/patent/GB2563574A/en (SHA-256
+      7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978).
+  patent-EP3635817B1.pdf:
+    title: A phased array antenna and apparatus incorporating the same
+    author: Ian James Cash (inventor)
+    date: 2021-12-08
+    url: https://patentimages.storage.googleapis.com/aa/6c/fa/6637666c49c837/EP3635817B1.pdf
+    pages: 27
+    size_bytes: 835360
+    sha256: 807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6
+    licence: published_patent_specification__open_to_public_inspection
+    redistribution_decision: redistributed
+    citation: Cash, I. J., "A phased array antenna and apparatus incorporating the
+      same", European Patent Specification EP3635817B1, International Electric Company
+      Limited, priority 5 June 2017. Retrieved 17 August 2026 from https://patents.google.com/patent/EP3635817B1/en
+      (SHA-256 807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6).
+  patent-CN110998976B.pdf:
+    title: "Phased array antenna and device incorporating the phased array antenna\
+      \ (\u76F8\u63A7\u9635\u5929\u7EBF\u548C\u7ED3\u5408\u76F8\u63A7\u9635\u5929\u7EBF\
+      \u7684\u88C5\u7F6E)"
+    author: "I. J. Cash (\u5361\u4EC0) (inventor)"
+    date: 2022-03-11
+    url: https://patentimages.storage.googleapis.com/cc/c7/c5/ed5afa92c23d6b/CN110998976B.pdf
+    pages: 27
+    size_bytes: 2532410
+    sha256: e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1
+    licence: published_patent_specification__open_to_public_inspection
+    redistribution_decision: redistributed
+    citation: Cash, I. J., "Phased array antenna and device incorporating the phased
+      array antenna", Chinese Invention Patent CN110998976B, application 201880049251.5,
+      priority 5 June 2017, granted 11 March 2022. Retrieved 17 August 2026 from https://patents.google.com/patent/CN110998976B/en
+      (SHA-256 e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1).

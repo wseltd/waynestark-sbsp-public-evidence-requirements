@@ -124,7 +124,7 @@
 | 2026_SPACE_SOLAR_FIRST_GEO_650MW | exact mass boundary for 0.67 kW/kg | enumerated inclusions/excl | unambiguous enumeration | BLOCKED_no_public_source |
 | 2026_SPACE_SOLAR_FIRST_GEO_650MW | availability and storage treatment; peak vs mean | fraction; MWh | +/-0.01 on capacity factor | BLOCKED_no_public_source |
 | 2026_SPACE_SOLAR_FIRST_GEO_650MW | assembly and servicing allocation | kg | +/-20% | BLOCKED_no_public_source |
-| 2019_CASSIOPEIA_ORIGINAL | complete text of Cash 2019, Acta Astronautica 159, 170-183 | document | complete text with figures | ACCESS_BLOCKED_paywalled |
+| 2019_CASSIOPEIA_ORIGINAL | complete text of Cash 2019, Acta Astronautica 159, 170-178 | document | complete text with figures | RESOLVED_retrieved_hash_pinned_cash_2019 |
 | ANY | 2021 Cash technical presentation | document | complete slides | ACCESS_BLOCKED_not_located |
 | ANY | independent adversarial review of 18 August 2026 | document | complete document | UNAVAILABLE_not_supplied |
 | ANY | Caltech HCPV and flexible phased-array papers | document | complete text | PENDING_RETRIEVAL |

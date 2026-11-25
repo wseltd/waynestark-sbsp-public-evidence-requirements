@@ -4,14 +4,15 @@ Standalone open-source reproducibility repository for:
 
 > **Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: An Under-Determined Power Chain, a Derived Capture-Area Bound and Conditional Subsystem Ceilings**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.1.0` (archival Zenodo DOI assigned upon public release via GitHub–Zenodo integration; see `CITATION.cff`)
+> Release: `v1.2.0` (archival Zenodo DOI assigned upon public release via GitHub–Zenodo integration; see `CITATION.cff`)
 
 ## Scope
 This repository contains everything required to inspect, compile, and independently verify the manuscript and its numerical outputs:
 - Compiled manuscript PDF and LaTeX source (`paper/SBSP_Public_Evidence_Requirements_Maps.pdf`, `paper/main.tex`, `paper/main.bbl`, `paper/figures/legacy_allowance.pdf`).
-- Apache-2.0 Python package (`src/sbsp_closure/public_evidence/`) implementing revision-isolated targets, legacy (392-case) and 2026 (294-case) requirements maps, equatorial and inclined geosynchronous Laplace-plane (GLP) eclipse availability readings with annual energy-conservation uplifts, and the 16-entry technology evidence register (including `SUBSCALE_EXPERIMENTALLY_DEMONSTRATED`).
-- Frozen tabular and JSON outputs (`results/public_evidence/`, `results/eclipse/capacity_factor_closure.json`).
-- Zero-dependency standard-library independent verification script (`verify_all_claims.py`), `pytest` regression suite (`tests/test_standalone_sbsp.py`), cryptographic manifest (`MANIFEST.sha256`), and non-Git clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
+- Apache-2.0 Python package (`src/sbsp_closure/public_evidence/`) implementing revision-isolated targets, legacy (392-case) and 2026 (294-case) requirements maps, equatorial and inclined geosynchronous Laplace-plane (GLP) eclipse availability readings with annual energy-conservation uplifts and below-ceiling range handling, and the 16-entry technology evidence register (including `SUBSCALE_EXPERIMENTALLY_DEMONSTRATED`).
+- Frozen tabular and JSON outputs (`results/public_evidence/`, `results/source_blocker_matrix.csv`, and scoped equatorial geometry `results/eclipse/capacity_factor_closure.json` with superseded exploratory mass scenarios omitted).
+- Primary-source metadata manifest (`data/sources/primary/MANIFEST.yaml`; URLs and SHA-256 digests only, zero third-party PDFs).
+- Zero-dependency standard-library independent verification script (`verify_all_claims.py`, including byte-identical regeneration verification of all 22 derived outputs in `results/public_evidence/`), `pytest` regression suite (`tests/test_standalone_sbsp.py`, zero skipped tests), cryptographic manifest (`MANIFEST.sha256`), and non-Git clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
 
 ## Quick Start (Offline Clean Install & Verification)
 ```bash
@@ -23,7 +24,7 @@ pytest -q
 ```
 
 ## Public Primary Sources (Hash-Pinned / DOI-Verified; Not Redistributed)
-No third-party or copyright-restricted PDFs (including Cash 2019 Elsevier *Acta Astronautica*) are redistributed in this repository. Every acquired source is pinned by URL/DOI and exact SHA-256 digest where acquired so readers can fetch and audit identical copies independently:
+No third-party or copyright-restricted PDFs (including Cash 2019 Elsevier *Acta Astronautica*) are redistributed in this repository. Every acquired source is pinned by URL/DOI and exact SHA-256 digest in `data/sources/primary/MANIFEST.yaml` so readers can fetch and audit identical copies independently:
 
 | Source | SHA-256 / DOI | Role in Study |
 |---|---|---|
@@ -41,6 +42,7 @@ No third-party or copyright-restricted PDFs (including Cash 2019 Elsevier *Acta 
 - All results are **conditional subsystem requirements** inverted from published aggregate claims under explicitly declared accounting boundaries — never spacecraft mass predictions or feasibility verdicts in either direction.
 - The areal-mass parameters `sigma_RF` and `sigma_refl` are **effective projected-area-normalised subsystem masses**, not intrinsic manufactured surface areal densities; the 2026 diameter scan holds link efficiencies fixed as a **conditional accounting constraint**, not an electromagnetically self-consistent design surface.
 - Zero-unresolved-mass rows (`M_unresolved = 0`) represent **optimistic algebraic ceilings**, not engineering allowances or law-derived proofs of physical unattainability.
+- Single-maximum-umbral-pass discharge bounds (`2.248` and `0.731 GWh`) apply strictly to uninterrupted delivery throughout a single maximum pass (`67.4464 min`) and are not universal installed-capacity lower bounds for reading A2 when permitted outages are distributed across eclipses; reading A3's `+0.889%` lossless uplift assumes continuous rated delivery during illuminated hours without diverting non-eclipse outages to charging.
 - Subscale laboratory demonstrations (CASSIE 112-element cross-helix array and HARRIER 2024) are tracked distinctly from gigawatt-scale operational mass closure.
 
 ## Licence

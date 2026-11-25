@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sbsp-public-evidence-requirements"
-version = "1.1.0"
+version = "1.2.0"
 description = "Standalone public-evidence requirements maps, eclipse analysis, and verification suite for two microwave space-based solar power architectures"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

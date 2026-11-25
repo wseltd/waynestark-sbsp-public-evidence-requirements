@@ -50,9 +50,11 @@
     "A2_annual_deficit_gwh": 101.76498422262237,
     "A2_lossless_generation_uplift_pct": 0.5860122576874495,
     "A3_annual_deficit_gwh": 154.32498422262242,
-    "A3_lossless_generation_uplift_pct": 0.8886782925651452
+    "A3_lossless_generation_uplift_pct": 0.8886782925651452,
+    "A3_uplift_operational_assumption": "Assumes continuous rated delivery across all illuminated hours without diverting permitted non-eclipse outages (26.28 h/yr) to storage charging.",
+    "single_maximum_pass_bound_scope": "2.248 GWh (legacy) and 0.731 GWh (2026) apply strictly to uninterrupted delivery across a single maximum umbral pass (67.4464 min) and are not universal installed-capacity lower bounds under A2 when permitted outages are distributed across eclipses."
   },
-  "generated_at": "2026-11-25T13:44:09.049346+00:00",
+  "generated_at": "2026-11-25T15:00:27.262018+00:00",
   "inclined_glp_eclipse_summary": [
     {
       "ascending_node_deg": 0.0,

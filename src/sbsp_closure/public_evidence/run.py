@@ -61,7 +61,7 @@ TABLES_SUBDIR = "tables"
 #: than a quantity this package could evaluate.
 #:
 #: What it rests on, stated so that it cannot be confused with the technology
-#: register: (1) the bounded four-source survey, none of whose members
+#: register: (1) the bounded five-source survey, none of whose members
 #: enumerates what the stated mass boundary includes; (2) the absence of any
 #: subsystem mass ledger behind the published whole-satellite areal mass. It
 #: does NOT rest on, and is not moved by, any entry's technology class. The
@@ -186,6 +186,7 @@ def _write_storage(path: Path) -> None:
                 "delivered_power_w",
                 "single_eclipse_energy_gwh",
                 "annual_energy_gwh",
+                "is_universal_capacity_lower_bound_for_reading",
                 "note",
             ]
         )
@@ -201,6 +202,7 @@ def _write_storage(path: Path) -> None:
                         f"{s.delivered_power_w:.0f}",
                         f"{s.single_eclipse_energy_gwh:.4f}",
                         f"{s.annual_energy_gwh:.3f}",
+                        s.is_universal_capacity_lower_bound_for_reading,
                         s.note,
                     ]
                 )
@@ -433,6 +435,16 @@ def run_public_evidence(
             "A3_lossless_generation_uplift_pct": readings_by_key[
                 "A3_whole_year_storage_covers_all_eclipse"
             ].required_lossless_generation_uplift_pct,
+            "A3_uplift_operational_assumption": (
+                "Assumes continuous rated delivery across all illuminated hours without "
+                "diverting permitted non-eclipse outages (26.28 h/yr) to storage charging."
+            ),
+            "single_maximum_pass_bound_scope": (
+                "2.248 GWh (legacy) and 0.731 GWh (2026) apply strictly to uninterrupted "
+                "delivery across a single maximum umbral pass (67.4464 min) and are not "
+                "universal installed-capacity lower bounds under A2 when permitted outages "
+                "are distributed across eclipses."
+            ),
         },
         "cash_2019_glp_table2_reference": {
             "source": "Cash (2019), Acta Astronautica 159:170-178, Table 2 (p. 177)",
