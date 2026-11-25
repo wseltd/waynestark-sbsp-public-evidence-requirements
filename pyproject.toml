@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sbsp-public-evidence-requirements"
+name = "waynestark-sbsp-public-evidence-requirements"
 version = "1.2.0"
 description = "Standalone public-evidence requirements maps, eclipse analysis, and verification suite for two microwave space-based solar power architectures"
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = ["PyYAML>=6.0", "numpy>=1.26"]
 test = ["pytest>=8.0"]
 
 [project.urls]
-Repository = "https://github.com/wseltd/sbsp-public-evidence-requirements"
+Repository = "https://github.com/wseltd/waynestark-sbsp-public-evidence-requirements"
 
 [tool.setuptools.packages.find]
 where = ["src"]

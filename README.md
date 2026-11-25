@@ -1,4 +1,4 @@
-# sbsp-public-evidence-requirements
+# waynestark-sbsp-public-evidence-requirements
 
 Standalone open-source reproducibility repository for:
 

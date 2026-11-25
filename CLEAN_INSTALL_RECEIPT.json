@@ -1,6 +1,6 @@
 {
   "schema": "waynestark-standalone-clean-install-receipt/1",
-  "repository": "sbsp-public-evidence-requirements",
+  "repository": "waynestark-sbsp-public-evidence-requirements",
   "release_version": "1.2.0",
   "status": "PASS",
   "non_git_extraction_verified": true,

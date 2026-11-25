@@ -5,7 +5,7 @@ title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Po
 version: "1.2.0"
 date-released: "2026-11-25"
 license: Apache-2.0
-repository-code: "https://github.com/wseltd/sbsp-public-evidence-requirements"
+repository-code: "https://github.com/wseltd/waynestark-sbsp-public-evidence-requirements"
 authors:
   - family-names: "Aydogan"
     given-names: "Onur A. W."

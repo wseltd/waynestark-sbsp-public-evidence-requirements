@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for sbsp-public-evidence-requirements (v1.2.0)."""
+"""Independent standalone verification runner for waynestark-sbsp-public-evidence-requirements (v1.2.0)."""
 from __future__ import annotations
 
 from collections import Counter
