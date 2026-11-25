@@ -15,7 +15,7 @@
     {
       "id": "OB-SBSP-02-area-product-and-floor",
       "kind": "exact_identity",
-      "description": "Legacy capture-area floor A_min = 2e9 / q_rect = 7,856,021.07 m^2 and adopted eta = 0.94897819",
+      "description": "Legacy capture-area floor A_min = 2e9 / q_rect = 7,856,021.07 m^2",
       "lhs_expr": "2.0e9 / (1365.0 * 0.799 * 0.394 * 0.85 * 0.82 * 0.85)",
       "rhs_expr": "7856021.06581613",
       "sample_cases": [
@@ -26,9 +26,9 @@
     {
       "id": "OB-SBSP-03-legacy-ceiling-summary",
       "kind": "artifact_query",
-      "description": "Artifact-derived legacy ceiling PV allowance = 1,845,117.965 kg from public_evidence_summary.json",
+      "description": "Artifact-derived legacy ceiling PV allowance = 1,845,117.965 kg",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
-      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
       "op": "scalar",
       "json_path": "legacy.best_case_algebraic_ceiling.hcpv_allowance_kg",
       "reported_value": 1845117.9653890687,
@@ -39,7 +39,7 @@
       "kind": "artifact_query",
       "description": "Artifact-derived legacy panel areal allowance = 0.8915336 kg/m^2",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
-      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
       "op": "scalar",
       "json_path": "legacy.best_case_algebraic_ceiling.hcpv_allowance_areal_kg_per_m2",
       "reported_value": 0.8915336129634077,
@@ -50,7 +50,7 @@
       "kind": "artifact_query",
       "description": "Artifact-derived legacy required PV DC specific power = 1927.9596 W/kg",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
-      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
       "op": "scalar",
       "json_path": "legacy.best_case_algebraic_ceiling.required_hcpv_specific_power_w_per_kg",
       "reported_value": 1927.9595687779733,
@@ -83,7 +83,7 @@
       "kind": "artifact_query",
       "description": "2026 claim-derived mass target = 970,149.2537 kg",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
-      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
       "op": "scalar",
       "json_path": "space_solar_2026.mass_target_kg",
       "reported_value": 970149.2537313433,
@@ -94,7 +94,7 @@
       "kind": "artifact_query",
       "description": "2026 chain output = 649.710034 MW against 650 MW stated",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
-      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
       "op": "scalar",
       "json_path": "space_solar_2026.delivered_w",
       "reported_value": 649710034.0499998,
@@ -149,7 +149,7 @@
       "kind": "artifact_query",
       "description": "Legacy single-maximum-umbral-pass deficit = 2.2482 GWh",
       "artifact_path": "results/public_evidence/storage_scenarios.csv",
-      "artifact_sha256": "0963497dd3d8cfacfe30ecdb47f9cc095b91ae6c678f33610d4b5b74d11cd262",
+      "artifact_sha256": "d93f788e4ff54c40e764dd36bdef41b734ebba69d0ec32cc4193da223f395963",
       "op": "max",
       "value_path": "single_eclipse_energy_gwh",
       "reported_value": 2.2482,
@@ -160,7 +160,7 @@
       "kind": "artifact_query",
       "description": "2026 single-maximum-umbral-pass deficit = 0.7307 GWh",
       "artifact_path": "results/public_evidence/storage_scenarios.csv",
-      "artifact_sha256": "0963497dd3d8cfacfe30ecdb47f9cc095b91ae6c678f33610d4b5b74d11cd262",
+      "artifact_sha256": "d93f788e4ff54c40e764dd36bdef41b734ebba69d0ec32cc4193da223f395963",
       "op": "min",
       "value_path": "single_eclipse_energy_gwh",
       "reported_value": 0.7307,
@@ -176,6 +176,117 @@
         {}
       ],
       "tolerance": 1e-09
+    },
+    {
+      "id": "OB-SBSP-17-energy-conservation-A2",
+      "kind": "energy_conservation_storage_check",
+      "description": "A2 (99.7% CF at 2 GW) requires 101.765 GWh/yr deficit & >= +0.5860% lossless illuminated generation uplift (F47)",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
+      "rated_power_gw": 2.0,
+      "hours_per_year": 8760.0,
+      "outage_hours_json_path": "eclipse_umbra_hours_per_year",
+      "target_capacity_factor": 0.997,
+      "round_trip_efficiency": 1.0,
+      "storage_alone_claimed": false,
+      "generation_headroom_or_external_charging_disclosed": true,
+      "reported_annual_deficit_gwh_json_path": "energy_conservation_requirements_2gw.A2_annual_deficit_gwh",
+      "reported_min_uplift_pct_json_path": "energy_conservation_requirements_2gw.A2_lossless_generation_uplift_pct",
+      "equality_attainable_at_limit": true,
+      "claimed_strict_lower_bound": false,
+      "target_terms": [
+        "storage",
+        "umbra"
+      ]
+    },
+    {
+      "id": "OB-SBSP-18-energy-conservation-A3",
+      "kind": "energy_conservation_storage_check",
+      "description": "A3 (full umbra coverage at 2 GW) requires 154.325 GWh/yr deficit & >= +0.8887% lossless illuminated generation uplift (F47)",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
+      "rated_power_gw": 2.0,
+      "hours_per_year": 8760.0,
+      "outage_hours_json_path": "eclipse_umbra_hours_per_year",
+      "target_capacity_factor": 1.0,
+      "round_trip_efficiency": 1.0,
+      "storage_alone_claimed": false,
+      "generation_headroom_or_external_charging_disclosed": true,
+      "reported_annual_deficit_gwh_json_path": "energy_conservation_requirements_2gw.A3_annual_deficit_gwh",
+      "reported_min_uplift_pct_json_path": "energy_conservation_requirements_2gw.A3_lossless_generation_uplift_pct",
+      "equality_attainable_at_limit": true,
+      "claimed_strict_lower_bound": false,
+      "target_terms": [
+        "storage",
+        "umbra"
+      ]
+    },
+    {
+      "id": "OB-SBSP-19-eclipse-model-form-vs-quadrature",
+      "kind": "model_form_vs_quadrature_check",
+      "description": "Shadow-boundary model-form delta (0.0560 h/yr) exceeds Simpson quadrature convergence (5e-5 h) by >1,000x and is disclosed (F48)",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
+      "primary_json_path": "eclipse_model_form_comparison.primary_tan_alpha.umbra_hours_per_year",
+      "alternative_json_path": "eclipse_model_form_comparison.apparent_angular_disc.umbra_hours_per_year",
+      "quadrature_error_json_path": "eclipse_model_form_comparison.quadrature_convergence_bound_hours",
+      "model_form_disclosed": true,
+      "disclosed_model_form_delta": 0.056037,
+      "required_disclosure_patterns": [
+        "77\\.2185",
+        "angular[- ]disc"
+      ]
+    },
+    {
+      "id": "OB-SBSP-20-2026-tied-max-and-table2-rounding",
+      "kind": "extremum_uniqueness_and_rounding_check",
+      "description": "2026 f_unres=0 maximum 15.171585 kW/kg is a 2-way tie at (750 m, 2.00) and (1500 m, 0.50); Table 2 row rounds to 0.6174 (F49)",
+      "artifact_path": "results/public_evidence/space_solar_2026_conditional.csv",
+      "artifact_sha256": "c2aa97652834cbf856679e9d7d05d29e2bd8c2a0028e3ea9e314a53331f21e4d",
+      "filter_field": "unresolved_fraction",
+      "filter_value": "0.000000",
+      "value_path": "required_hcpv_specific_power_w_per_kg",
+      "key_fields": [
+        "transmitter_diameter_m",
+        "rf_areal_mass_kg_per_m2"
+      ],
+      "skip_non_finite": true,
+      "mode": "max",
+      "reported_extremum_count": 2,
+      "reported_extremum_keys": [
+        "750.000000@2.000000",
+        "1500.000000@0.500000"
+      ],
+      "rounding_checks": [
+        {
+          "label": "Table2_sigmaRF030_funres0",
+          "exact_value": 0.6173549441121049,
+          "decimals": 4,
+          "reported_str": "0.6174"
+        }
+      ]
+    },
+    {
+      "id": "OB-SBSP-21-cash2019-table2-glp-4sun",
+      "kind": "artifact_query",
+      "description": "Cash (2019) Table 2 4-sun GLP variant: 2,050 MW_AC / 2,010 t = 1.019900 kW/kg",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
+      "op": "scalar",
+      "json_path": "cash_2019_glp_table2_reference.variants.2.specific_power_kw_per_kg",
+      "reported_value": 1.0199004975124377,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "OB-SBSP-22-inclined-glp-i7p7",
+      "kind": "artifact_query",
+      "description": "Circular inclined GLP (i=7.7 deg, Omega=0 deg) annual umbra = 115.7517 h/yr",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "cd1090aa3eedea6044e07d50a8a5910543730b97580b29460cb4da44ddcba720",
+      "op": "scalar",
+      "json_path": "inclined_glp_eclipse_summary.1.umbra_hours_tan",
+      "reported_value": 115.7517,
+      "tolerance": 0.005
     }
   ]
 }

@@ -41,6 +41,7 @@ __all__ = [
 
 _PRESENT = TechnologyClass.PRESENT_QUALIFIED
 _RESEARCH = TechnologyClass.MEASURED_RESEARCH
+_SUBSCALE = TechnologyClass.SUBSCALE_EXPERIMENTALLY_DEMONSTRATED
 _FUTURE = TechnologyClass.FUTURE_MODELLED
 _NAMED = TechnologyClass.NAMED_IN_SOURCE
 _BACKGROUND = TechnologyClass.UNVERIFIED_BACKGROUND
@@ -191,12 +192,15 @@ TECHNOLOGY_REGISTER: tuple[TechnologyEntry, ...] = (
         key="cassiopeia_conical_film_reflector",
         subsystem="HCPV",
         technology=_FUTURE,
-        verification=_UNCHECKED,
+        verification=_BACKED,
         what_exists="A described solid-state symmetrical concentrator formed from flat film.",
         classification_basis=(
-            "No slide or page locator for the reflector description is recorded "
-            "in this audit. The class stays FUTURE_MODELLED, which claims no "
-            "maturity; what is unverified here is the description itself."
+            "SRC_CASH_2019_ACTA Section 3.3 (pp. 173-175, Fig. 7; retrieved and "
+            "hash-pinned) describes the 4-sun Solid-State Symmetrical Concentrator "
+            "(SSSC) formed from primary concave-conic and secondary convex-conic flat-"
+            "film reflectors, corroborated by SRC_CASH_2023_CSAR slide 28. The class "
+            "stays FUTURE_MODELLED: no areal mass, deployed figure accuracy, or "
+            "in-space lifetime is established."
         ),
         what_it_does_not_establish="Any areal mass, deployed figure accuracy or lifetime.",
     ),
@@ -324,19 +328,61 @@ TECHNOLOGY_REGISTER: tuple[TechnologyEntry, ...] = (
         what_it_does_not_establish="Any built aperture, areal mass or thermal performance.",
     ),
     TechnologyEntry(
+        key="qub_cassie_112_element_cross_helix_array",
+        subsystem="RF",
+        technology=_SUBSCALE,
+        verification=_BACKED,
+        what_exists=(
+            "Subscale laboratory hardware: a 112-element (7 layers x 16 elements) "
+            "2.4 GHz cross-helix retrodirective beaming array demonstrated indoors "
+            "under the UKSA/DESNZ-funded CASSIE programme (672 W RF across 6.5 m "
+            "to a 144-element rectenna; 172 W/m^2 peak measured power density)."
+        ),
+        classification_basis=(
+            "Mardani et al. (2026), IEEE Journal on Wireless Power Technologies, "
+            "DOI 10.1109/JWPT.2026.3654513 (verified via Queen's University Belfast "
+            "Pure institutional record and published abstract metadata). Confirms "
+            "subscale experimental validation of the cross-helix retrodirective "
+            "architecture at laboratory scale."
+        ),
+        what_it_does_not_establish=(
+            "Kilometre-scale phase coherence, space qualification, gossamer areal "
+            "mass, thermal equilibrium in orbit, or gigawatt-scale mass closure."
+        ),
+    ),
+    TechnologyEntry(
+        key="space_solar_harrier_360_wpt_demonstrator",
+        subsystem="RF",
+        technology=_SUBSCALE,
+        verification=_BACKED,
+        what_exists=(
+            "Subscale laboratory hardware: the 2024 HARRIER 360-degree solid-state "
+            "wireless power transmission demonstrator operating without moving parts."
+        ),
+        classification_basis=(
+            "SRC_DESNZ_2026_RAF036 Section 4.1 (p. 35 and footnote 30; retrieved and "
+            "hash-pinned) explicitly records the 2024 successful demonstration of "
+            "360-degree wireless power transmission without moving parts."
+        ),
+        what_it_does_not_establish=(
+            "Kilometre-scale beam control, space qualification, operational areal "
+            "mass, or gigawatt-scale mass closure."
+        ),
+    ),
+    TechnologyEntry(
         key="kilometre_scale_retrodirective_beam_control",
         subsystem="RF",
         technology=_FUTURE,
         verification=_UNCHECKED,
         what_exists=(
-            "The kilometre-scale retrodirective case is modelled only. Smaller-"
-            "scale demonstrations are described in the literature; no report of "
-            "one was retrieved by this audit."
+            "The kilometre-scale retrodirective case is modelled only. Subscale "
+            "laboratory demonstrations (CASSIE 112-element array and HARRIER 360-deg "
+            "demonstrator) are tracked separately as SUBSCALE_EXPERIMENTALLY_DEMONSTRATED."
         ),
         classification_basis=(
-            "No locator recorded in this audit. The previous wording asserted a "
-            "metre-scale demonstration as established fact; it is stated here as "
-            "unverified background instead."
+            "No locator establishes kilometre-scale orbital retrodirective phase "
+            "control in the examined records. Subscale indoor validation does not "
+            "substitute for kilometre-scale metrology or billion-element coherence."
         ),
         what_it_does_not_establish=(
             "Phase-centre position knowledge to millimetres across 1.7 km, which the "

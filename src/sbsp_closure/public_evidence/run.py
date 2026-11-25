@@ -20,10 +20,17 @@ from pathlib import Path
 from ..paths import ProjectPaths
 from .availability import (
     AVAILABILITY_STATUS,
+    ECLIPSE_CONTACT_HOURS_ANGULAR_DISC,
+    ECLIPSE_CONTACT_HOURS_TAN,
+    ECLIPSE_MAX_CONTACT_MINUTES_ANGULAR_DISC,
+    ECLIPSE_MAX_CONTACT_MINUTES_TAN,
     ECLIPSE_MAX_UMBRA_MINUTES,
+    ECLIPSE_MAX_UMBRA_MINUTES_ANGULAR_DISC,
+    ECLIPSE_UMBRA_HOURS_ANGULAR_DISC,
     ECLIPSE_UMBRA_HOURS_PER_YEAR,
     availability_readings,
     ground_mass_cases,
+    inclined_geosynchronous_eclipse_summary,
     storage_scenarios,
 )
 from .closure_map import (
@@ -373,6 +380,8 @@ def run_public_evidence(
         written.append(path)
 
     best_1700 = legacy_maps[1700.0].best_case()
+    readings_by_key = {r.key: r for r in availability_readings()}
+    glp_rows = inclined_geosynchronous_eclipse_summary()
     summary = {
         "generated_at": stamp.isoformat(),
         "closure_classification": CLOSURE_CLASSIFICATION,
@@ -381,6 +390,77 @@ def run_public_evidence(
         "availability_status": AVAILABILITY_STATUS,
         "eclipse_umbra_hours_per_year": ECLIPSE_UMBRA_HOURS_PER_YEAR,
         "eclipse_max_umbra_minutes": ECLIPSE_MAX_UMBRA_MINUTES,
+        "eclipse_model_form_comparison": {
+            "primary_tan_alpha": {
+                "umbra_hours_per_year": ECLIPSE_UMBRA_HOURS_PER_YEAR,
+                "max_umbra_minutes": ECLIPSE_MAX_UMBRA_MINUTES,
+                "contact_hours_per_year": ECLIPSE_CONTACT_HOURS_TAN,
+                "max_contact_minutes": ECLIPSE_MAX_CONTACT_MINUTES_TAN,
+            },
+            "apparent_angular_disc": {
+                "umbra_hours_per_year": ECLIPSE_UMBRA_HOURS_ANGULAR_DISC,
+                "max_umbra_minutes": ECLIPSE_MAX_UMBRA_MINUTES_ANGULAR_DISC,
+                "contact_hours_per_year": ECLIPSE_CONTACT_HOURS_ANGULAR_DISC,
+                "max_contact_minutes": ECLIPSE_MAX_CONTACT_MINUTES_ANGULAR_DISC,
+            },
+            "umbra_hours_delta": abs(
+                ECLIPSE_UMBRA_HOURS_ANGULAR_DISC - ECLIPSE_UMBRA_HOURS_PER_YEAR
+            ),
+            "quadrature_convergence_bound_hours": 5.0e-5,
+        },
+        "inclined_glp_eclipse_summary": [
+            {
+                "label": row.label,
+                "inclination_deg": row.inclination_deg,
+                "ascending_node_deg": row.ascending_node_deg,
+                "ecliptic_inclination_psi_deg": row.ecliptic_inclination_psi_deg,
+                "umbra_hours_tan": row.umbra_hours_tan,
+                "umbra_hours_angular_disc": row.umbra_hours_angular_disc,
+                "illuminated_fraction_tan": row.illuminated_fraction_tan,
+            }
+            for row in glp_rows
+        ],
+        "energy_conservation_requirements_2gw": {
+            "A2_annual_deficit_gwh": readings_by_key[
+                "A2_whole_year_storage_covers_shortfall"
+            ].annual_energy_deficit_gwh_at_2gw,
+            "A2_lossless_generation_uplift_pct": readings_by_key[
+                "A2_whole_year_storage_covers_shortfall"
+            ].required_lossless_generation_uplift_pct,
+            "A3_annual_deficit_gwh": readings_by_key[
+                "A3_whole_year_storage_covers_all_eclipse"
+            ].annual_energy_deficit_gwh_at_2gw,
+            "A3_lossless_generation_uplift_pct": readings_by_key[
+                "A3_whole_year_storage_covers_all_eclipse"
+            ].required_lossless_generation_uplift_pct,
+        },
+        "cash_2019_glp_table2_reference": {
+            "source": "Cash (2019), Acta Astronautica 159:170-178, Table 2 (p. 177)",
+            "sha256": "d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891",
+            "variants": [
+                {
+                    "insolation": "1-sun",
+                    "reflector": "Planar (quadrant)",
+                    "power_mw_ac": 1070.0,
+                    "mass_t": 1350.0,
+                    "specific_power_kw_per_kg": 1070.0 / 1350.0,
+                },
+                {
+                    "insolation": "2-sun",
+                    "reflector": "Planar (full)",
+                    "power_mw_ac": 1470.0,
+                    "mass_t": 1770.0,
+                    "specific_power_kw_per_kg": 1470.0 / 1770.0,
+                },
+                {
+                    "insolation": "4-sun",
+                    "reflector": "SSSC",
+                    "power_mw_ac": 2050.0,
+                    "mass_t": 2010.0,
+                    "specific_power_kw_per_kg": 2050.0 / 2010.0,
+                },
+            ],
+        },
         "unresolved_terms_in_m_unresolved": list(UNRESOLVED_TERMS),
         "withdrawn": {
             "value_t": 2381.1,

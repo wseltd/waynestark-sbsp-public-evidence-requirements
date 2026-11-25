@@ -111,11 +111,11 @@ def build_tables(
             (
                 "REV_2019_CASSIOPEIA_ORIGINAL",
                 "2019",
-                "-",
-                "-",
-                "-",
-                "-",
-                "pending_retrieval (paywalled)",
+                "2,050 MW_AC (4-sun GLP; 2 GW headline)",
+                "2.45 / 5.8 GHz",
+                "~2,000 ha/GW",
+                "2,010 t (4-sun GLP; 2,000 t headline)",
+                "verified_primary_source (Cash 2019, Table 2)",
             ),
             (
                 "REV_2023_CASSIOPEIA_4SUN_LEGACY",
@@ -487,7 +487,7 @@ def _fig_revision_timeline() -> Figure:
     span = 590.0
     fig.line(x0, y, x0 + span, y, stroke=_AXIS, stroke_width=1.6)
     marks = [
-        (2019.0, "2019", "Original concept", "pending_retrieval", _WARN),
+        (2019.0, "2019", "GLP 4-sun: 2,050 MW /\n2,010 t (Table 2)", "verified", _LEGACY),
         (2021.7, "2021", "2 GW to grid; 2,000 t;\n2.45 GHz; 6.7x13 km", "verified", _LEGACY),
         (2023.3, "2023", "4-sun, 500x HCPV;\n0.240 kg/m^2 total", "verified", _LEGACY),
         (

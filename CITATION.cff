@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software or manuscript, please cite the v1.0.0 release (Zenodo DOI minted upon public release tag v1.0.0)."
+message: "If you use this software or manuscript, please cite the v1.1.0 release (Zenodo DOI minted upon public release tag v1.1.0)."
 type: software
 title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: An Under-Determined Power Chain, a Derived Capture-Area Bound and Conditional Subsystem Ceilings"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-25"
 license: Apache-2.0
 repository-code: "https://github.com/wseltd/sbsp-public-evidence-requirements"

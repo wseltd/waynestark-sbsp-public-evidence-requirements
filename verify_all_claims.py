@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for sbsp-public-evidence-requirements (v1.0.0)."""
+"""Independent standalone verification runner for sbsp-public-evidence-requirements (v1.1.0)."""
 from __future__ import annotations
 
 from collections import Counter
 import csv
+from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
 import math
@@ -14,7 +15,11 @@ REPO = Path(__file__).resolve().parent
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
 
-from sbsp_closure.public_evidence.availability import availability_readings, storage_scenarios  # noqa: E402
+from sbsp_closure.public_evidence.availability import (  # noqa: E402
+    availability_readings,
+    inclined_geosynchronous_eclipse_summary,
+    storage_scenarios,
+)
 from sbsp_closure.public_evidence.closure_map import legacy_closure_map, space_solar_2026_map  # noqa: E402
 from sbsp_closure.public_evidence.targets import legacy_target, space_solar_2026_target  # noqa: E402
 
@@ -23,9 +28,15 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _integrate_equatorial_geo_eclipse(sign: int, n: int) -> tuple[float, float]:
-    radius = 6378.137 + sign * 42164.169 * math.tan(math.radians(0.26667))
-    rho = radius / 42164.169
+def _integrate_geo_eclipse(sign: int, n: int, mode: str = "tan") -> tuple[float, float]:
+    r_e, r_geo = 6378.137, 42164.169
+    alpha = math.radians(0.26667)
+    if mode == "tan":
+        rho = (r_e + sign * r_geo * math.tan(alpha)) / r_geo
+        theta0 = math.asin(rho)
+    else:
+        theta0 = math.asin(r_e / r_geo) + sign * alpha
+        rho = math.sin(theta0)
     eps = math.sin(math.radians(23.4393))
     limit = math.asin(rho / eps)
 
@@ -40,7 +51,7 @@ def _integrate_equatorial_geo_eclipse(sign: int, n: int) -> tuple[float, float]:
     h = (math.pi / 2.0) / n
     s = f(0.0) + f(math.pi / 2.0) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, n))
     annual_h = 48.0 * 365.2422 / (math.pi**2) * s * h / 3.0
-    max_min = 1440.0 * math.asin(rho) / math.pi
+    max_min = 1440.0 * theta0 / math.pi
     return annual_h, max_min
 
 
@@ -56,7 +67,7 @@ def main() -> int:
         assert fp.is_file() and _sha256(fp) == exp.lower(), f"Manifest mismatch: {rel}"
         checked += 1
 
-    # 2. Independent legacy power-chain, capture-area floor, ceiling and sensitivity recomputation
+    # 2. Independent legacy power-chain, capture-area floor, ceiling & Table 2 conventional rounding
     q_rect = 1365.0 * 0.799 * 0.394 * 0.85 * 0.82 * 0.85
     assert abs(q_rect - 254.5818020655) < 1e-8
     a_floor = 2.0e9 / q_rect
@@ -69,8 +80,13 @@ def main() -> int:
     assert abs(res_kg - 1845117.9654) < 1e-3
     assert abs(res_kg / (a_cap / 4.0) - 0.891533613) < 1e-6
     assert abs(pv_w / res_kg / 1000.0 - 1.92795957) < 1e-5
+    # Verify Table 2 sigma_RF=0.30, f_unres=0 exact rounding -> 0.6174 kg/m^2
+    res_030 = 2_000_000.0 - a_cap * 0.005 - math.pi * (1700.0 / 2.0) ** 2 * 0.30
+    areal_030 = res_030 / (a_cap / 4.0)
+    assert str(Decimal(repr(areal_030)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)) == "0.6174"
 
-    # 3. Verify all 392 legacy rows and all 294 2026 rows against independent algebra
+    # 3. Verify all 392 legacy rows and all 294 2026 rows + 2-way tied max at 15.171585 kW/kg
+    tied_2026 = []
     for rel, modern, tol in (
         ("results/public_evidence/legacy_closure_cases.csv", False, 0.000501),
         ("results/public_evidence/space_solar_2026_conditional.csv", True, 0.000000501),
@@ -89,27 +105,40 @@ def main() -> int:
             if rem > 0:
                 pp = 1.3135e9 if modern else pv_w
                 assert abs(pp / rem - r["required_hcpv_specific_power_w_per_kg"]) < tol
+                if modern and r["unresolved_fraction"] == 0.0 and abs(pp / rem / 1000.0 - 15.171585) < 1e-4:
+                    tied_2026.append((int(r["transmitter_diameter_m"]), r["rf_areal_mass_kg_per_m2"]))
             if not modern:
                 assert abs(rem / (a_cap / 4.0) - r["hcpv_allowance_areal_kg_per_m2"]) < 0.000000501
+    assert sorted(tied_2026) == [(750, 2.0), (1500, 0.5)], f"Unexpected 2026 max ties: {tied_2026}"
 
-    # 4. Verify live Python package execution agrees with frozen summary
+    # 4. Verify live Python package execution agrees with frozen summary & Cash (2019) Table 2
     leg_map = legacy_closure_map(legacy_target(), transmitter_diameter_m=1700.0)
     mod_map = space_solar_2026_map(space_solar_2026_target())
     assert abs(leg_map.best_case().hcpv_allowance_kg - res_kg) < 1e-6
     assert leg_map.best_case().is_zero_unresolved_algebraic_ceiling is True
     assert abs(mod_map.delivered_w - 649_710_034.05) < 1.0
     assert abs((1.3135e9 / mod_map.mass_target_kg) / 1000.0 - 1.3539153846) < 1e-7
+    assert abs(1070.0 / 1350.0 - 0.7925926) < 1e-5
+    assert abs(1470.0 / 1770.0 - 0.8305085) < 1e-5
+    assert abs(2050.0 / 2010.0 - 1.0199005) < 1e-5
 
-    # 5. Independent equatorial GEO eclipse Simpson quadrature (N=2000 vs N=4000)
+    # 5. Independent equatorial GEO eclipse quadrature (tan vs angular-disc) + inclined GLP
     ec = json.loads((REPO / "results/eclipse/capacity_factor_closure.json").read_text(encoding="utf-8"))["eclipse"]
     for sign, label in ((-1, "umbral"), (1, "first_to_last_contact")):
-        ann, mx = _integrate_equatorial_geo_eclipse(sign, 4000)
-        ann_c, _ = _integrate_equatorial_geo_eclipse(sign, 2000)
+        ann, mx = _integrate_geo_eclipse(sign, 4000, "tan")
+        ann_c, _ = _integrate_geo_eclipse(sign, 2000, "tan")
         assert abs(ann - ec["annual_outage_hours_" + label]) < 5e-5
         assert abs(ann - ann_c) < 5e-5
         assert abs(mx - ec["longest_pass_minutes_" + label]) < 1e-4
+    ann_ang, mx_ang = _integrate_geo_eclipse(-1, 4000, "angular_disc")
+    assert abs(ann_ang - 77.218529) < 1e-4
+    assert abs(mx_ang - 67.470491) < 1e-4
+    glp = {r.label: r for r in inclined_geosynchronous_eclipse_summary()}
+    assert abs(glp["GLP_frozen_node_i7p7"].umbra_hours_tan - 115.7517) < 1e-2
+    assert abs(glp["GLP_frozen_node_i8p7"].umbra_hours_tan - 124.1905) < 1e-2
+    assert abs(glp["inclined_opposite_node_i8p7"].umbra_hours_tan - 57.2346) < 1e-2
 
-    # 6. Verify 48-entry parameter ledger and 14-entry technology register counts
+    # 6. Verify 48-entry parameter ledger and 16-entry technology register counts
     with (REPO / "results/public_evidence/public_values.csv").open(encoding="utf-8") as fh:
         pv_rows = list(csv.DictReader(fh))
     assert len(pv_rows) == 48
@@ -118,22 +147,32 @@ def main() -> int:
 
     with (REPO / "results/public_evidence/technology_evidence.csv").open(encoding="utf-8") as fh:
         te_rows = list(csv.DictReader(fh))
-    assert len(te_rows) == 14
+    assert len(te_rows) == 16
     te_cls = Counter(r["technology_class"] for r in te_rows)
-    assert te_cls == {"FUTURE_MODELLED": 8, "UNVERIFIED_BACKGROUND": 5, "NAMED_IN_SOURCE": 1}
+    assert te_cls == {
+        "FUTURE_MODELLED": 8,
+        "UNVERIFIED_BACKGROUND": 5,
+        "NAMED_IN_SOURCE": 1,
+        "SUBSCALE_EXPERIMENTALLY_DEMONSTRATED": 2,
+    }
 
-    # 7. Verify availability readings and single-pass energy deficits
+    # 7. Verify availability readings, annual energy conservation uplifts & single-pass deficits
     readings = {r.key: r for r in availability_readings()}
     assert readings["A1_whole_year_no_storage"].is_achievable_without_storage is False
+    a2 = readings["A2_whole_year_storage_covers_shortfall"]
+    a3 = readings["A3_whole_year_storage_covers_all_eclipse"]
+    assert abs(a2.annual_energy_deficit_gwh_at_2gw - 101.765) < 1e-2
+    assert abs(a2.required_lossless_generation_uplift_pct - 0.5860) < 1e-3
+    assert abs(a3.required_lossless_generation_uplift_pct - 0.8887) < 1e-3
     st_leg = storage_scenarios(2.0e9)
     st_mod = storage_scenarios(6.5e8)
     assert abs(st_leg[0].single_eclipse_energy_gwh - 2.2482) < 1e-4
     assert abs(st_mod[0].single_eclipse_energy_gwh - 0.7307) < 1e-4
 
     print(
-        f"[PASS] manifest={checked} files | legacy=392 rows | 2026=294 rows | "
-        f"ceiling={res_kg/1000:.1f} t (1.93 kW/kg) | 2026_floor=1.3539 kW/kg | "
-        f"umbra=77.1625 h/yr (67.4464 min) | ledger=48 | tech=14"
+        f"[PASS] manifest={checked} files | legacy=392 rows | 2026=294 rows (2-way tie verified) | "
+        f"ceiling={res_kg/1000:.1f} t (1.93 kW/kg, tbl2=0.6174) | 2026_floor=1.3539 kW/kg | "
+        f"umbra=77.1625/77.2185 h/yr (GLP=115.75-124.19 h/yr) | uplift=+0.586%/+0.889% | ledger=48 | tech=16"
     )
     print("OVERALL: PASS")
     return 0

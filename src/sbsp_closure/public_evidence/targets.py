@@ -182,9 +182,11 @@ def legacy_target() -> ArchitectureTarget:
             _D,
             _FUTURE,
             e,
-            "section 3.2",
-            "'the estimated mass is 2,000 tonnes'. The FIGURE is direct; the BOUNDARY it "
-            "is measured against is a separate entry and is UNRESOLVED.",
+            "section 3.2 (corroborating Cash 2019 Acta Astronaut. 159:170-178 Sec. 1.5)",
+            "'the estimated mass is 2,000 tonnes' (rounded headline in Cash 2019 Sec. 1.5 "
+            "p.171 and FN20 Sec. 3.2 p.16; distinct from Cash 2019 Table 2 p.177 modelled "
+            "4-sun GLP variant 2,050 MW_AC / 2,010 t = 1.020 kW/kg). The FIGURE is direct; "
+            "the BOUNDARY it is measured against is a separate entry and is UNRESOLVED.",
         ),
         "mass_boundary_definition": _v(
             "mass_boundary_definition",

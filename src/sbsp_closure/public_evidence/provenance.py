@@ -108,6 +108,11 @@ class TechnologyClass(Enum):
     PRESENT_QUALIFIED = "PRESENT_QUALIFIED"
     #: Demonstrated in research, at a scale or duration short of qualification.
     MEASURED_RESEARCH = "MEASURED_RESEARCH"
+    #: Hardware demonstrated experimentally at subscale laboratory scale (e.g.
+    #: indoor anechoic beaming arrays). Distinguishes real subscale hardware
+    #: experiments from unbuilt concepts without implying operational gigawatt-
+    #: scale mass closure or space qualification.
+    SUBSCALE_EXPERIMENTALLY_DEMONSTRATED = "SUBSCALE_EXPERIMENTALLY_DEMONSTRATED"
     #: A concept with modelled performance and no measured article.
     FUTURE_MODELLED = "FUTURE_MODELLED"
     #: NAMED in a retrieved source as an assumed component, with its maturity

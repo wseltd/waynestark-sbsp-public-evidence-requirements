@@ -37,33 +37,163 @@ from dataclasses import dataclass
 
 __all__ = [
     "AVAILABILITY_STATUS",
+    "ECLIPSE_CONTACT_HOURS_ANGULAR_DISC",
+    "ECLIPSE_CONTACT_HOURS_TAN",
+    "ECLIPSE_MAX_CONTACT_MINUTES_ANGULAR_DISC",
+    "ECLIPSE_MAX_CONTACT_MINUTES_TAN",
     "ECLIPSE_MAX_UMBRA_MINUTES",
+    "ECLIPSE_MAX_UMBRA_MINUTES_ANGULAR_DISC",
+    "ECLIPSE_UMBRA_HOURS_ANGULAR_DISC",
     "ECLIPSE_UMBRA_HOURS_PER_YEAR",
     "AvailabilityReading",
     "GroundMassCase",
+    "InclinedGeosynchronousEclipse",
     "StorageScenario",
     "availability_readings",
     "ground_mass_cases",
+    "inclined_geosynchronous_eclipse_summary",
+    "integrate_circular_geo_eclipse",
     "storage_scenarios",
 ]
 
 #: How the 99.7 per cent figure is recorded.  Not a value.
 AVAILABILITY_STATUS = "AMBIGUOUS_DENOMINATOR"
 
-#: This project's own eclipse result, retained across the audit.
-#:
-#: CORRECTED 12 September 2026. These were hand-rounded to 77.0 and 67.3 while
-#: the eclipse module computed 77.162492 h and 67.446410 min for the same
-#: geometry, so the repository carried two different umbral durations and the
-#: storage energies below were generated from the rounded pair. The computed
-#: values are now the single source, and every derived energy follows from one
-#: exact duration rather than from a rounded copy of it.
+#: Equatorial GEO eclipse benchmark using the tan(alpha_sun) shadow-cone radius
+#: theta_pm = arcsin(R_E/r +- tan(alpha_sun)).
 #: Source: results/eclipse/capacity_factor_closure.json, keys
 #: eclipse.annual_outage_hours_umbral and eclipse.longest_pass_minutes_umbral.
 ECLIPSE_UMBRA_HOURS_PER_YEAR = 77.16249211131121
 ECLIPSE_MAX_UMBRA_MINUTES = 67.44640970304111
+ECLIPSE_CONTACT_HOURS_TAN = 87.54931393165441
+ECLIPSE_MAX_CONTACT_MINUTES_TAN = 71.76284830400992
+
+#: Apparent angular-disc shadow boundary comparison:
+#: theta_pm_ang = arcsin(R_E/r) +- alpha_sun.
+#: The ~0.056 h/yr model-form delta exceeds Simpson quadrature error (<5e-5 h)
+#: by more than 1,000x and is reported alongside the primary benchmark.
+ECLIPSE_UMBRA_HOURS_ANGULAR_DISC = 77.218529
+ECLIPSE_MAX_UMBRA_MINUTES_ANGULAR_DISC = 67.470491
+ECLIPSE_CONTACT_HOURS_ANGULAR_DISC = 87.485576
+ECLIPSE_MAX_CONTACT_MINUTES_ANGULAR_DISC = 71.737211
 
 _HOURS_PER_YEAR = 8760.0
+_R_EARTH_KM = 6378.137
+_R_GEO_KM = 42164.169
+_ALPHA_SUN_DEG = 0.26667
+_OBLIQUITY_DEG = 23.4393
+_TROPICAL_YEAR_DAYS = 365.2422
+
+
+def integrate_circular_geo_eclipse(
+    *,
+    inclination_deg: float = 0.0,
+    ascending_node_deg: float = 0.0,
+    boundary_mode: str = "tan",
+    include_penumbra: bool = False,
+    n_panels: int = 4000,
+) -> tuple[float, float, float]:
+    """Integrate annual eclipse hours and max pass duration for circular GEO/GSO.
+
+    Returns ``(annual_hours, max_pass_minutes, ecliptic_inclination_psi_deg)``.
+    For equatorial GEO, ``inclination_deg = 0`` gives ``psi = 23.4393 deg``.
+    For a frozen Geosynchronous Laplace Plane (GLP) tilted toward the ecliptic
+    (``ascending_node_deg = 0``, ``inclination_deg`` in 7.7-8.7 deg), the orbit
+    lies closer to the ecliptic (``psi = obliquity - inclination``), increasing
+    annual umbral hours relative to equatorial GEO.
+    """
+    sign = 1 if include_penumbra else -1
+    alpha = math.radians(_ALPHA_SUN_DEG)
+    eps = math.radians(_OBLIQUITY_DEG)
+    inc = math.radians(inclination_deg)
+    om = math.radians(ascending_node_deg)
+    if boundary_mode == "tan":
+        rho = (_R_EARTH_KM + sign * _R_GEO_KM * math.tan(alpha)) / _R_GEO_KM
+        theta0 = math.asin(rho)
+    elif boundary_mode == "angular_disc":
+        theta0 = math.asin(_R_EARTH_KM / _R_GEO_KM) + sign * alpha
+        rho = math.sin(theta0)
+    else:
+        raise ValueError(f"unsupported boundary_mode {boundary_mode!r}")
+
+    ny = -math.sin(inc) * math.cos(om)
+    nz = math.cos(inc)
+    cos_psi = max(-1.0, min(1.0, ny * (-math.sin(eps)) + nz * math.cos(eps)))
+    psi = math.acos(cos_psi)
+    sin_psi = math.sin(psi)
+
+    if rho >= sin_psi:
+        def _f_full(lam: float) -> float:
+            cosb = math.sqrt(max(0.0, 1.0 - (sin_psi * math.sin(lam)) ** 2))
+            return math.acos(min(1.0, math.sqrt(1.0 - rho * rho) / cosb))
+
+        h = (math.pi / 2.0) / n_panels
+        s = _f_full(0.0) + _f_full(math.pi / 2.0) + sum(
+            (4 if i % 2 else 2) * _f_full(i * h) for i in range(1, n_panels)
+        )
+    else:
+        lim = math.asin(rho / sin_psi)
+
+        def _f_part(t: float) -> float:
+            if t == math.pi / 2.0:
+                return 0.0
+            lam = lim * math.sin(t)
+            cosb = math.sqrt(max(0.0, 1.0 - (sin_psi * math.sin(lam)) ** 2))
+            ha = math.acos(min(1.0, math.sqrt(1.0 - rho * rho) / cosb))
+            return ha * lim * math.cos(t)
+
+        h = (math.pi / 2.0) / n_panels
+        s = _f_part(0.0) + _f_part(math.pi / 2.0) + sum(
+            (4 if i % 2 else 2) * _f_part(i * h) for i in range(1, n_panels)
+        )
+
+    annual_h = 48.0 * _TROPICAL_YEAR_DAYS / (math.pi**2) * s * h / 3.0
+    max_min = 1440.0 * theta0 / math.pi
+    return annual_h, max_min, math.degrees(psi)
+
+
+@dataclass(frozen=True, slots=True)
+class InclinedGeosynchronousEclipse:
+    """Circular inclined geosynchronous eclipse benchmark entry (e.g. GLP)."""
+
+    label: str
+    inclination_deg: float
+    ascending_node_deg: float
+    ecliptic_inclination_psi_deg: float
+    umbra_hours_tan: float
+    umbra_hours_angular_disc: float
+    illuminated_fraction_tan: float
+
+
+def inclined_geosynchronous_eclipse_summary() -> tuple[InclinedGeosynchronousEclipse, ...]:
+    """Evaluate equatorial GEO and Cash (2019) GLP inclinations (7.7-8.7 deg)."""
+    specs = (
+        ("equatorial_GEO_i0", 0.0, 0.0),
+        ("GLP_frozen_node_i7p7", 7.7, 0.0),
+        ("GLP_frozen_node_i8p7", 8.7, 0.0),
+        ("inclined_opposite_node_i7p7", 7.7, 180.0),
+        ("inclined_opposite_node_i8p7", 8.7, 180.0),
+    )
+    rows: list[InclinedGeosynchronousEclipse] = []
+    for label, inc, om in specs:
+        h_tan, _, psi = integrate_circular_geo_eclipse(
+            inclination_deg=inc, ascending_node_deg=om, boundary_mode="tan"
+        )
+        h_ang, _, _ = integrate_circular_geo_eclipse(
+            inclination_deg=inc, ascending_node_deg=om, boundary_mode="angular_disc"
+        )
+        rows.append(
+            InclinedGeosynchronousEclipse(
+                label=label,
+                inclination_deg=inc,
+                ascending_node_deg=om,
+                ecliptic_inclination_psi_deg=psi,
+                umbra_hours_tan=h_tan,
+                umbra_hours_angular_disc=h_ang,
+                illuminated_fraction_tan=1.0 - h_tan / _HOURS_PER_YEAR,
+            )
+        )
+    return tuple(rows)
 
 #: Installed rectenna areal masses swept, kg/m^2.  Declared range, no source.
 _RECTENNA_AREAL_MASSES: tuple[float, ...] = (0.1, 0.5, 1.0, 2.0, 3.0)
@@ -96,6 +226,8 @@ class AvailabilityReading:
     storage_delivery_hours: float | None
     is_achievable_without_storage: bool
     note: str
+    required_lossless_generation_uplift_pct: float | None = None
+    annual_energy_deficit_gwh_at_2gw: float | None = None
 
 
 def availability_readings(claimed_availability: float = 0.997) -> tuple[AvailabilityReading, ...]:
@@ -109,8 +241,11 @@ def availability_readings(claimed_availability: float = 0.997) -> tuple[Availabi
         not public, and choosing one would decide the claim by assumption.
     """
     outage = (1.0 - claimed_availability) * _HOURS_PER_YEAR
-    geometric = 1.0 - ECLIPSE_UMBRA_HOURS_PER_YEAR / _HOURS_PER_YEAR
+    illum_h = _HOURS_PER_YEAR - ECLIPSE_UMBRA_HOURS_PER_YEAR
+    geometric = illum_h / _HOURS_PER_YEAR
     shortfall = ECLIPSE_UMBRA_HOURS_PER_YEAR - outage
+    uplift_a2_pct = 100.0 * shortfall / illum_h
+    uplift_a3_pct = 100.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR / illum_h
 
     return (
         AvailabilityReading(
@@ -121,40 +256,57 @@ def availability_readings(claimed_availability: float = 0.997) -> tuple[Availabi
             requires_storage=False,
             storage_delivery_hours=None,
             is_achievable_without_storage=False,
+            required_lossless_generation_uplift_pct=None,
+            annual_energy_deficit_gwh_at_2gw=None,
             note=(
-                f"NOT ACHIEVABLE. Full umbra alone is {ECLIPSE_UMBRA_HOURS_PER_YEAR:.0f} h/yr, "
-                f"so the geometric ceiling is {geometric:.5f}, below the claimed "
-                f"{claimed_availability:.3f}. The reading is arithmetically excluded."
+                f"NOT ACHIEVABLE under equatorial GEO benchmark. Full umbra alone is "
+                f"{ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} h/yr, so the geometric ceiling is "
+                f"{geometric:.5f}, below the claimed {claimed_availability:.3f}. "
+                "The reading is arithmetically excluded."
             ),
         ),
         AvailabilityReading(
             key="A2_whole_year_storage_covers_shortfall",
             denominator="all 8,760 hours",
-            interpretation="99.7 per cent of the whole year, storage covering the shortfall",
+            interpretation=(
+                "99.7 per cent of the whole year, storage plus generation headroom "
+                "or external charging covering the shortfall"
+            ),
             implied_outage_hours_per_year=outage,
             requires_storage=True,
             storage_delivery_hours=shortfall,
             is_achievable_without_storage=False,
+            required_lossless_generation_uplift_pct=uplift_a2_pct,
+            annual_energy_deficit_gwh_at_2gw=2.0 * shortfall,
             note=(
-                f"Requires delivery from storage for {shortfall:.2f} h/yr, the difference "
-                f"between {ECLIPSE_UMBRA_HOURS_PER_YEAR:.0f} h of umbra and the "
-                f"{outage:.2f} h the claim allows. Storage location and mass are UNRESOLVED."
+                f"Requires storage discharge for {shortfall:.2f} h/yr ({2.0 * shortfall:.3f} "
+                f"GWh/yr at 2 GW). Time-shifting storage alone cannot generate net annual "
+                f"energy: even with lossless storage, average illuminated-period generation "
+                f"must exceed rated delivery by at least +{uplift_a2_pct:.2f}% (or external "
+                f"charging must supply the deficit); round-trip and penumbral losses raise "
+                f"this uplift further. Storage location and mass are UNRESOLVED."
             ),
         ),
         AvailabilityReading(
             key="A3_whole_year_storage_covers_all_eclipse",
             denominator="all 8,760 hours",
             interpretation=(
-                "storage covers every eclipse; 99.7 per cent then describes other outages"
+                "storage plus generation headroom or external charging covers every eclipse; "
+                "99.7 per cent then describes other outages"
             ),
             implied_outage_hours_per_year=outage,
             requires_storage=True,
             storage_delivery_hours=ECLIPSE_UMBRA_HOURS_PER_YEAR,
             is_achievable_without_storage=False,
+            required_lossless_generation_uplift_pct=uplift_a3_pct,
+            annual_energy_deficit_gwh_at_2gw=2.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR,
             note=(
-                f"Requires delivery from storage for the full {ECLIPSE_UMBRA_HOURS_PER_YEAR:.0f} "
-                f"h/yr of umbra, after which the residual {outage:.2f} h/yr is maintenance and "
-                f"forced outage. Storage location and mass are UNRESOLVED."
+                f"Requires storage discharge for the full {ECLIPSE_UMBRA_HOURS_PER_YEAR:.2f} "
+                f"h/yr of umbra ({2.0 * ECLIPSE_UMBRA_HOURS_PER_YEAR:.3f} GWh/yr at 2 GW), "
+                f"requiring at least +{uplift_a3_pct:.2f}% lossless illuminated-period "
+                f"generation uplift (higher with round-trip and penumbral losses) or external "
+                f"charging; residual {outage:.2f} h/yr covers non-eclipse outages. Storage "
+                f"location and mass are UNRESOLVED."
             ),
         ),
         AvailabilityReading(
@@ -166,6 +318,8 @@ def availability_readings(claimed_availability: float = 0.997) -> tuple[Availabi
             requires_storage=False,
             storage_delivery_hours=None,
             is_achievable_without_storage=True,
+            required_lossless_generation_uplift_pct=0.0,
+            annual_energy_deficit_gwh_at_2gw=0.0,
             note=(
                 "Achievable with no storage, but the figure then says nothing about "
                 "delivery during eclipse and is not comparable with a grid capacity factor."
@@ -218,8 +372,9 @@ def storage_scenarios(delivered_power_w: float) -> tuple[StorageScenario, ...]:
                 annual_energy_j=annual_j,
                 annual_energy_gwh=annual_j / 3.6e12,
                 note=(
-                    "Energy only. Storage mass and location are UNRESOLVED and are not "
-                    "estimated here."
+                    "Idealised discharge-energy lower bound only (omits penumbral losses, "
+                    "round-trip charging uplift, depth-of-discharge limits, and reserves). "
+                    "Storage mass and location are UNRESOLVED and are not estimated here."
                 ),
             )
         )

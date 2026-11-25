@@ -470,18 +470,60 @@ def test_no_entry_claims_qualification_without_a_locator():
 
 
 def test_source_backed_entries_name_their_locator():
-    """Every source-backed entry cites a retrieved, hash-pinned document.
+    """Every source-backed entry cites a retrieved, hash-pinned or DOI-verified document.
 
-    Four reuse locators the values ledger already holds (CSAR slides 14 and 28).
-    The fifth, added 15 September 2026, cites the phased-array patent family that
-    this repository had pinned all along while the register said otherwise.
+    Includes four CSAR slide locators, the phased-array patent family, Cash (2019)
+    for the conical film reflector, and the two subscale experimental demonstrations
+    (Mardani et al. 2026 CASSIE array and HARRIER 2024 in DESNZ 2026).
     """
     backed = {e.key: e.classification_basis for e in TECHNOLOGY_REGISTER
               if e.verification is VerificationStatus.SOURCE_BACKED}
-    assert len(backed) == 5
+    assert len(backed) == 8
     for key, basis in backed.items():
-        assert "SRC_CASH_2023_CSAR" in basis or "GB2563574A" in basis, key
+        assert any(
+            tok in basis
+            for tok in (
+                "SRC_CASH_2023_CSAR",
+                "SRC_CASH_2019_ACTA",
+                "SRC_DESNZ_2026_RAF036",
+                "GB2563574A",
+                "10.1109/JWPT.2026.3654513",
+            )
+        ), key
         assert "no locator" not in basis, key
+
+
+def test_subscale_demonstrations_are_tracked_distinctly_from_gigawatt_closure():
+    """Subscale laboratory demonstrations do not close operational gigawatt mass budgets."""
+    subscale = [
+        e for e in TECHNOLOGY_REGISTER
+        if e.technology is TechnologyClass.SUBSCALE_EXPERIMENTALLY_DEMONSTRATED
+    ]
+    assert len(subscale) == 2
+    assert all(e.verification is VerificationStatus.SOURCE_BACKED for e in subscale)
+    assert all(not e.may_support_present_closure for e in subscale)
+
+
+def test_energy_conservation_uplift_and_inclined_glp_eclipse():
+    """Verify annual energy conservation uplift and circular GLP eclipse sensitivity."""
+    from sbsp_closure.public_evidence.availability import (
+        ECLIPSE_UMBRA_HOURS_ANGULAR_DISC,
+        inclined_geosynchronous_eclipse_summary,
+    )
+
+    readings = {r.key: r for r in availability_readings()}
+    a2 = readings["A2_whole_year_storage_covers_shortfall"]
+    a3 = readings["A3_whole_year_storage_covers_all_eclipse"]
+    assert a2.annual_energy_deficit_gwh_at_2gw == pytest.approx(101.765, abs=1e-2)
+    assert a2.required_lossless_generation_uplift_pct == pytest.approx(0.5860, abs=1e-3)
+    assert a3.required_lossless_generation_uplift_pct == pytest.approx(0.8887, abs=1e-3)
+    assert abs(ECLIPSE_UMBRA_HOURS_ANGULAR_DISC - ECLIPSE_UMBRA_HOURS_PER_YEAR) > 0.05
+
+    glp = {r.label: r for r in inclined_geosynchronous_eclipse_summary()}
+    assert glp["GLP_frozen_node_i7p7"].umbra_hours_tan == pytest.approx(115.7517, abs=0.05)
+    assert glp["GLP_frozen_node_i8p7"].umbra_hours_tan == pytest.approx(124.1905, abs=0.05)
+    assert glp["inclined_opposite_node_i8p7"].umbra_hours_tan == pytest.approx(57.2346, abs=0.05)
+    assert all(r.illuminated_fraction_tan < 0.997 for r in glp.values())
 
 
 def test_conventional_flown_array_is_forbidden_as_a_cassiopeia_analogue():

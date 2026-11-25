@@ -2,7 +2,7 @@
 
 | revision | date | delivered power | frequency | rectenna | mass figure | authority |
 |---|---|---|---|---|---|---|
-| REV_2019_CASSIOPEIA_ORIGINAL | 2019 | - | - | - | - | pending_retrieval (paywalled) |
+| REV_2019_CASSIOPEIA_ORIGINAL | 2019 | 2,050 MW_AC (4-sun GLP; 2 GW headline) | 2.45 / 5.8 GHz | ~2,000 ha/GW | 2,010 t (4-sun GLP; 2,000 t headline) | verified_primary_source (Cash 2019, Table 2) |
 | REV_2023_CASSIOPEIA_4SUN_LEGACY | 2021 endpoints / 2023 architecture | 2 GW to grid | 2.45 GHz | ellipse 6.7 x 13 km | 2,000 t (boundary UNRESOLVED) | verified_primary_source |
 | REV_2026_SPACE_SOLAR_650 | 2026-02-12 | 650 MW peak | 5.8 GHz | circle 6.7 km | 970.15 t implied | manufacturer_claimed, not verified |
 
@@ -26,7 +26,7 @@
 | 2023_CASSIOPEIA_4SUN_LEGACY | optical_efficiency | 0.799 | 1 | DIRECT_SOURCE_VALUE | FUTURE_MODELLED | SRC_CASH_2023_CSAR printed slide 15 (PDF p. 16; historically slide 14) |
 | 2023_CASSIOPEIA_4SUN_LEGACY | peak_ground_power_density_w_per_m2 | 230/240/245 | W/m^2 | CONFLICTING_PUBLIC_VALUES | FUTURE_MODELLED | MULTIPLE ENGFEAS 2.1, EXECSUM body, EXECSUM p.14 |
 | 2023_CASSIOPEIA_4SUN_LEGACY | photovoltaic_efficiency | 0.394 | 1 | DIRECT_SOURCE_VALUE | NAMED_IN_SOURCE | SRC_CASH_2023_CSAR printed slide 15 (PDF p. 16; historically slide 14) |
-| 2023_CASSIOPEIA_4SUN_LEGACY | platform_mass_boundary_kg | 2e+06 | kg | DIRECT_SOURCE_VALUE | FUTURE_MODELLED | SRC_FN_2021_ENGFEAS section 3.2 |
+| 2023_CASSIOPEIA_4SUN_LEGACY | platform_mass_boundary_kg | 2e+06 | kg | DIRECT_SOURCE_VALUE | FUTURE_MODELLED | SRC_FN_2021_ENGFEAS section 3.2 (corroborating Cash 2019 Acta Astronaut. 159:170-178 Sec. 1.5) |
 | 2023_CASSIOPEIA_4SUN_LEGACY | rectenna_geometry_m | - | m x m | DIRECT_SOURCE_VALUE | FUTURE_MODELLED | SRC_FN_2021_EXECSUM p.14 and body |
 | 2023_CASSIOPEIA_4SUN_LEGACY | redundancy_factor | - | 1 | UNRESOLVED | - | NONE - |
 | 2023_CASSIOPEIA_4SUN_LEGACY | reflector_areal_mass_kg_per_m2 | - | kg/m^2 | UNRESOLVED | - | NONE - |
@@ -140,12 +140,14 @@
 | caltech_high_concentration_photovoltaic_demonstration | HCPV | UNVERIFIED_BACKGROUND | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
 | cassiopeia_four_sun_system_concentration | HCPV | FUTURE_MODELLED | SOURCE_BACKED | NO | no |
 | cassiopeia_microscale_hcpv_125x | HCPV | FUTURE_MODELLED | SOURCE_BACKED | NO | no |
-| cassiopeia_conical_film_reflector | HCPV | FUTURE_MODELLED | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
+| cassiopeia_conical_film_reflector | HCPV | FUTURE_MODELLED | SOURCE_BACKED | NO | no |
 | astral_ultrathin_radiation_protection | HCPV | FUTURE_MODELLED | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
 | whole_satellite_areal_mass_0p240 | HCPV+RF+structure | FUTURE_MODELLED | SOURCE_BACKED | NO | no |
 | solid_state_gan_amplifier_2p45_5p8_ghz | RF | UNVERIFIED_BACKGROUND | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
 | printed_patch_array_panel | RF | UNVERIFIED_BACKGROUND | NOT_VERIFIED_IN_THIS_AUDIT | NO | YES |
 | caltech_flexible_phased_array_demonstration | RF | UNVERIFIED_BACKGROUND | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
 | cassiopeia_helical_phased_array | RF | FUTURE_MODELLED | SOURCE_BACKED | NO | no |
+| qub_cassie_112_element_cross_helix_array | RF | SUBSCALE_EXPERIMENTALLY_DEMONSTRATED | SOURCE_BACKED | NO | no |
+| space_solar_harrier_360_wpt_demonstrator | RF | SUBSCALE_EXPERIMENTALLY_DEMONSTRATED | SOURCE_BACKED | NO | no |
 | kilometre_scale_retrodirective_beam_control | RF | FUTURE_MODELLED | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |
 | rectenna_installed_areal_mass | RF ground | FUTURE_MODELLED | NOT_VERIFIED_IN_THIS_AUDIT | NO | no |

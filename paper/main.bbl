@@ -10,7 +10,7 @@ Lewis Baxter, Kate Ward, and Sam White.
 \newblock Feasibility of small-scale space based solar power (SBSP) systems for early market adoption: Final report.
 \newblock Technical Report RAF036/2425, Frazer-Nash Consultancy, in partnership with Space Solar Engineering Ltd and Imperial College London, for the UK Department for Energy Security and Net Zero, February 2026.
 \newblock URL \url{https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf}.
-\newblock Crown copyright 2026, Open Government Licence v3.0. Hash-pinned SHA-256 \texttt{22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908}. Source of the ``Space Solar large-scale'' $650\unit{MW}$ column (Table~1, p.~12) and verification/definitional caveats (pp.~11 and~13).
+\newblock Crown copyright 2026, Open Government Licence v3.0. Hash-pinned SHA-256 \texttt{22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908}. Source of the ``Space Solar large-scale'' $650\unit{MW}$ geostationary column (Table~1, p.~12), verification/definitional caveats (pp.~11 and~13), and 2024 HARRIER $360\degree$ wireless power transmission demonstration (Section~4.1, p.~35, footnote~30).
 
 \bibitem[Cash(2018)]{cashGB2563574A}
 Ian~James Cash.
@@ -22,7 +22,8 @@ Ian~James Cash.
 Ian Cash.
 \newblock {CASSIOPeiA} --- a new paradigm for space solar power.
 \newblock \emph{Acta Astronautica}, 159:170--178, 2019.
-\newblock Paywalled; not obtained. Listed for corpus transparency because \citet[p.~16]{fn2021engfeas} indirectly attributes the legacy $2{,}000\unit{t}$ / $2\unit{GW}$ estimate to this paper. No numerical claim here is cited directly to this unobtained primary.
+\newblock DOI \texttt{10.1016/j.actaastro.2019.03.063}; publicly hosted PDF URL \url{https://www.spaceenergyinitiative.org.uk/wp-content/uploads/2021/09/CASSIOPeiA-A-New-Paradigm-for-SSP.pdf}.
+\newblock Elsevier Ltd.\ all rights reserved (not redistributed). Hash-pinned SHA-256 \texttt{d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891}. Section~1.5 (p.~171) states the rounded $2\unit{GW_{\mathrm{AC}}}$ / $2{,}000\unit{t}$ ($1\unit{kW\,kg^{-1}}$) headline; Section~3.1 (p.~173) derives projected helical aperture $2DH/\pi$; Section~3.3 (pp.~173--175) describes 4-sun conical flat-film SSSC reflectors; Sections~3.5--3.6 (pp.~174--176) model $625$-sun h-CPV and thermal balance; Section~4.1 and Table~2 (pp.~176--177) specify inclined GLP orbits ($7.7\degree$--$8.7\degree$) and 1/2/4-sun variants ($1{,}070$/$1{,}350$, $1{,}470$/$1{,}770$ and $2{,}050\unit{MW_{\mathrm{AC}}}$/$2{,}010\unit{t}$).
 
 \bibitem[Cash(2022a)]{cashEP3635817B1}
 Ian~James Cash.
@@ -62,6 +63,13 @@ Ian Cash.
 \newblock Study on cost-benefit analysis of space-based solar power (SBSP) generation for terrestrial energy needs: Final report.
 \newblock Technical Report 014843-101, 53886R Issue~1.0 (ESA contract 4000137390/22/NL/GLC), Frazer-Nash Consultancy, for the European Space Agency, August 2022.
 \newblock URL \url{https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf}.
-\newblock Hash-pinned SHA-256 \texttt{745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1}. Member of the five-document public-source corpus; supplies programme context and no audited aggregate parameter.
+\newblock Hash-pinned SHA-256 \texttt{745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1}. Member of the six-document public-source corpus; supplies programme context and no audited aggregate parameter.
+
+\bibitem[Mardani et~al.(2026)Mardani, Chan, Dickie, Mitcheson, and Buchanan]{mardani2026jwpt}
+Hossein Mardani, Yat~Hin Chan, Raymond Dickie, Paul~D. Mitcheson, and Neil Buchanan.
+\newblock Design and experimental validation of a 112-element cross-helix array for retrodirective wireless power transmission.
+\newblock \emph{IEEE Journal on Wireless Power Technologies}, 2026.
+\newblock DOI \texttt{10.1109/JWPT.2026.3654513}; Queen's University Belfast Pure record \url{https://pure.qub.ac.uk/en/publications/design-and-experimental-validation-of-a-112-element-cross-helix-a/}.
+\newblock Verified via institutional publication record and abstract metadata (UKSA/DESNZ-funded CASSIE programme): 112-element ($7\text{ layers}\times16$) $2.4\unit{GHz}$ cross-helix array, $672\unit{W}$ RF over $6.5\unit{m}$ anechoic range to a 144-element rectenna, $172\unit{W\,m^{-2}}$ peak measured receiver power density.
 
 \end{thebibliography}

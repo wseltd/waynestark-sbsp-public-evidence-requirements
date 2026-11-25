@@ -89,14 +89,14 @@ UNRESOLVED_TERMS: tuple[str, ...] = (
 #: the optimistic algebraic ceiling (not an engineering allowance).
 _UNRESOLVED_FRACTIONS: tuple[float, ...] = (0.0, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60)
 
-#: Complete RF panel areal masses swept, kg/m^2.  The range spans the analytic
-#: ledger's own measured candidates -- a foam-spaced membrane at 0.27 up to a
-#: rigid laminate at 2.36 -- and extends below them to show what would be
-#: required rather than only what has been built.
+#: Complete effective projected-aperture-normalised RF subsystem masses swept,
+#: kg/m^2 of projected circular aperture A_RF = pi * (D_RF / 2)^2 (NOT intrinsic
+#: surface areal density of manufactured 3D helical layers; see Cash 2019 Sec. 3.1).
 _RF_AREAL_MASSES: tuple[float, ...] = (0.05, 0.10, 0.20, 0.30, 0.50, 1.00, 2.00)
 
-#: Reflector areal masses swept, kg/m^2.  An aluminised film reflector is of
-#: order 0.005-0.05; the upper end is included to show the sensitivity.
+#: Effective projected-capture-area-normalised reflector subsystem masses swept,
+#: kg/m^2 of projected solar capture area A_capture (physical conical flat-film
+#: reflector area exceeds A_capture by a geometry factor > 1; see Cash 2019 Sec. 3.3).
 _REFLECTOR_AREAL_MASSES: tuple[float, ...] = (0.005, 0.010, 0.020, 0.050)
 
 #: Heuristic sanity floor for a supplied HCPV assembly areal mass, kg/m^2. Not a

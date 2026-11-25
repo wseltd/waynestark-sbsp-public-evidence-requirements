@@ -1,9 +1,105 @@
 {
   "availability_status": "AMBIGUOUS_DENOMINATOR",
+  "cash_2019_glp_table2_reference": {
+    "sha256": "d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891",
+    "source": "Cash (2019), Acta Astronautica 159:170-178, Table 2 (p. 177)",
+    "variants": [
+      {
+        "insolation": "1-sun",
+        "mass_t": 1350.0,
+        "power_mw_ac": 1070.0,
+        "reflector": "Planar (quadrant)",
+        "specific_power_kw_per_kg": 0.7925925925925926
+      },
+      {
+        "insolation": "2-sun",
+        "mass_t": 1770.0,
+        "power_mw_ac": 1470.0,
+        "reflector": "Planar (full)",
+        "specific_power_kw_per_kg": 0.8305084745762712
+      },
+      {
+        "insolation": "4-sun",
+        "mass_t": 2010.0,
+        "power_mw_ac": 2050.0,
+        "reflector": "SSSC",
+        "specific_power_kw_per_kg": 1.0199004975124377
+      }
+    ]
+  },
   "closure_classification": "DATA_LIMITED_AT_SUBSYSTEM_CLOSURE",
   "eclipse_max_umbra_minutes": 67.44640970304111,
+  "eclipse_model_form_comparison": {
+    "apparent_angular_disc": {
+      "contact_hours_per_year": 87.485576,
+      "max_contact_minutes": 71.737211,
+      "max_umbra_minutes": 67.470491,
+      "umbra_hours_per_year": 77.218529
+    },
+    "primary_tan_alpha": {
+      "contact_hours_per_year": 87.54931393165441,
+      "max_contact_minutes": 71.76284830400992,
+      "max_umbra_minutes": 67.44640970304111,
+      "umbra_hours_per_year": 77.16249211131121
+    },
+    "quadrature_convergence_bound_hours": 5e-05,
+    "umbra_hours_delta": 0.056036888688794306
+  },
   "eclipse_umbra_hours_per_year": 77.16249211131121,
-  "generated_at": "2026-11-25T13:06:33.186353+00:00",
+  "energy_conservation_requirements_2gw": {
+    "A2_annual_deficit_gwh": 101.76498422262237,
+    "A2_lossless_generation_uplift_pct": 0.5860122576874495,
+    "A3_annual_deficit_gwh": 154.32498422262242,
+    "A3_lossless_generation_uplift_pct": 0.8886782925651452
+  },
+  "generated_at": "2026-11-25T13:44:09.049346+00:00",
+  "inclined_glp_eclipse_summary": [
+    {
+      "ascending_node_deg": 0.0,
+      "ecliptic_inclination_psi_deg": 23.439300000000006,
+      "illuminated_fraction_tan": 0.9911914959055501,
+      "inclination_deg": 0.0,
+      "label": "equatorial_GEO_i0",
+      "umbra_hours_angular_disc": 77.2185292953836,
+      "umbra_hours_tan": 77.16249586738057
+    },
+    {
+      "ascending_node_deg": 0.0,
+      "ecliptic_inclination_psi_deg": 15.739300000000016,
+      "illuminated_fraction_tan": 0.9867863375812941,
+      "inclination_deg": 7.7,
+      "label": "GLP_frozen_node_i7p7",
+      "umbra_hours_angular_disc": 115.83792178289023,
+      "umbra_hours_tan": 115.75168278786349
+    },
+    {
+      "ascending_node_deg": 0.0,
+      "ecliptic_inclination_psi_deg": 14.73929999999999,
+      "illuminated_fraction_tan": 0.9858229999421757,
+      "inclination_deg": 8.7,
+      "label": "GLP_frozen_node_i8p7",
+      "umbra_hours_angular_disc": 124.28374985352299,
+      "umbra_hours_tan": 124.19052050654126
+    },
+    {
+      "ascending_node_deg": 180.0,
+      "ecliptic_inclination_psi_deg": 31.13930000000001,
+      "illuminated_fraction_tan": 0.9932747054778395,
+      "inclination_deg": 7.7,
+      "label": "inclined_opposite_node_i7p7",
+      "umbra_hours_angular_disc": 58.95602582882691,
+      "umbra_hours_tan": 58.91358001412609
+    },
+    {
+      "ascending_node_deg": 180.0,
+      "ecliptic_inclination_psi_deg": 32.139300000000006,
+      "illuminated_fraction_tan": 0.9934663647877452,
+      "inclination_deg": 8.7,
+      "label": "inclined_opposite_node_i8p7",
+      "umbra_hours_angular_disc": 57.27585566805661,
+      "umbra_hours_tan": 57.23464445935185
+    }
+  ],
   "legacy": {
     "active_cell_area_is_never_a_mass_basis": true,
     "active_cell_area_m2": 16556.8,
