@@ -1,0 +1,48 @@
+title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: An Under-Determined Power Chain, a Derived Capture-Area Bound and Conditional Subsystem Ceilings"
+
+authors:
+  - name: "Aydogan, Onur A. W."
+    affiliation: "Waynestark Enterprises Limited"
+    email: "onur@wselimited.com"
+
+abstract: |
+  National energy assessments report gigawatt-scale microwave space-based solar power
+  concepts using aggregate power and mass claims, yet public records rarely include
+  complete subsystem mass budgets. Rather than predicting spacecraft mass, we invert
+  published aggregate constraints into conditional subsystem requirements for two
+  design revisions kept strictly separate: a legacy 2 GW, 2,000 t (2.45 GHz)
+  CASSIOPeiA-class architecture and a 2026 650 MW, 0.67 kW/kg (5.8 GHz) Space Solar
+  concept. Normalising four public architecture documents produces a 48-entry parameter
+  ledger (18 unresolved, 2 conflicting) and a 14-entry technology register (8
+  future-modelled, 5 unverified-background, 1 named-in-source, none evidencing present
+  hardware). The legacy chain yields 254.5818 W/m^2 of rectenna DC at 1,365 W/m^2,
+  fixing A_capture * eta_DC_to_grid = 7,856,021 m^2 and implying A_capture >= 7.856 km^2.
+  Adopting 8.2784 km^2 (+5.4%, eta = 94.90%) at 1,700 m transmitter diameter, 0.005 kg/m^2
+  reflector and zero unresolved mass yields an optimistic algebraic ceiling of 1,845.1 t
+  (0.8915 kg/m^2 panel, 0.2229 kg/m^2 capture, 92.9% of 0.240 kg/m^2; 1.93 kW/kg PV DC),
+  falling to 83.0% at eta = 0.85 and 74.1% at 0.050 kg/m^2 reflector, with zero-crossings
+  at 0.86, 0.60 and 0.33 kg/m^2. For the 2026 claim-derived 970.15 t target, implied PV DC
+  power (1.3135 GW) sets a zero-deduction endpoint of 1.35 kW/kg and crossings of 0.43, 0.30
+  and 0.17 kg/m^2 at 1,700 m. Equatorial geostationary eclipse integration (77.2 h/yr umbra,
+  67.4 min max pass) gives single-pass deficits of 2.248 and 0.731 GWh and excludes the
+  no-storage whole-year reading of a 99.7% capacity factor (0.99119 ceiling).
+
+primary_category: "physics.soc-ph"
+secondary_categories:
+  - "astro-ph.IM"
+
+comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: sbsp-public-evidence-requirements (v1.0.0)."
+doi: null
+journal_ref: null
+report_number: null
+msc_class: null
+acm_class: null
+
+license: "http://creativecommons.org/licenses/by/4.0/"
+submitter_is_author: true
+endorsement_required: false
+
+main_tex: "main.tex"
+latex_engine: "pdflatex"
+bib_engine: "none"
+force_pdfoutput: true

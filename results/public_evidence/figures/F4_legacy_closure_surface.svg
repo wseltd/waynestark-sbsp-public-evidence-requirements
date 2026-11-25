@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470">
+<rect width="720" height="470" fill="#ffffff"/>
+<title>Figure 4. Legacy closure requirements surface</title>
+<text x="28" y="30" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Figure 4. Legacy closure requirements surface</text>
+<text x="28" y="48" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">HCPV areal-mass allowance over the 2.0696 km^2 panel, against complete RF panel areal mass. D_t = 1,700 m.</text>
+<rect x="100" y="80" width="520" height="300" fill="#ffffff" stroke="#555555" stroke-width="1" opacity="1"/>
+<line x1="100" y1="80" x2="100" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="100" y1="380" x2="100" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="100" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">0.0</text>
+<line x1="230" y1="80" x2="230" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="230" y1="380" x2="230" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="230" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">0.5</text>
+<line x1="360" y1="80" x2="360" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="360" y1="380" x2="360" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="360" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1.0</text>
+<line x1="490" y1="80" x2="490" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="490" y1="380" x2="490" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="490" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1.5</text>
+<line x1="620" y1="80" x2="620" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="620" y1="380" x2="620" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="620" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">2.0</text>
+<line x1="100" y1="380" x2="620" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="380" x2="100" y2="380" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="383.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">-0.2</text>
+<line x1="100" y1="330" x2="620" y2="330" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="330" x2="100" y2="330" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="333.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0.0</text>
+<line x1="100" y1="280" x2="620" y2="280" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="280" x2="100" y2="280" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="283.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0.2</text>
+<line x1="100" y1="230" x2="620" y2="230" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="230" x2="100" y2="230" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="233.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0.4</text>
+<line x1="100" y1="180" x2="620" y2="180" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="180" x2="100" y2="180" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="183.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0.6</text>
+<line x1="100" y1="130" x2="620" y2="130" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="130" x2="100" y2="130" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="133.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0.8</text>
+<line x1="100" y1="80" x2="620" y2="80" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="80" x2="100" y2="80" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="83.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">1.0</text>
+<text x="360" y="414" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">complete RF panel areal mass  (kg/m^2)</text>
+<text x="54" y="230" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">HCPV allowance (kg/m^2)</text>
+<line x1="100" y1="330" x2="620" y2="330" stroke="#8b0000" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="616" y="324" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#8b0000" font-weight="normal" font-style="normal">no allowance left</text>
+<polyline points="100,93.407 113,107.117 126,120.826 139,134.535 152,148.244 165,161.953 178,175.662 191,189.372 204,203.081 217,216.79 230,230.499 243,244.208 256,257.918 269,271.627 282,285.336 295,299.045 308,312.754 321,326.463 334,340.173 347,353.882 360,367.591 373,380 386,380 399,380 412,380 425,380 438,380 451,380 464,380 477,380 490,380 503,380 516,380 529,380 542,380 555,380 568,380 581,380 594,380 607,380 620,380" fill="none" stroke="#08306b" stroke-width="2"/>
+<line x1="640" y1="96" x2="660" y2="96" stroke="#08306b" stroke-width="2"/>
+<text x="636" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">M_unresolved = 0 (law-derived bound)</text>
+<polyline points="100,141.726 113,155.435 126,169.144 139,182.853 152,196.563 165,210.272 178,223.981 191,237.69 204,251.399 217,265.109 230,278.818 243,292.527 256,306.236 269,319.945 282,333.654 295,347.364 308,361.073 321,374.782 334,380 347,380 360,380 373,380 386,380 399,380 412,380 425,380 438,380 451,380 464,380 477,380 490,380 503,380 516,380 529,380 542,380 555,380 568,380 581,380 594,380 607,380 620,380" fill="none" stroke="#2171b5" stroke-width="2"/>
+<line x1="640" y1="113" x2="660" y2="113" stroke="#2171b5" stroke-width="2"/>
+<text x="636" y="117" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">M_unresolved = 20% of boundary</text>
+<polyline points="100,190.044 113,203.754 126,217.463 139,231.172 152,244.881 165,258.59 178,272.3 191,286.009 204,299.718 217,313.427 230,327.136 243,340.845 256,354.555 269,368.264 282,380 295,380 308,380 321,380 334,380 347,380 360,380 373,380 386,380 399,380 412,380 425,380 438,380 451,380 464,380 477,380 490,380 503,380 516,380 529,380 542,380 555,380 568,380 581,380 594,380 607,380 620,380" fill="none" stroke="#6baed6" stroke-width="2"/>
+<line x1="640" y1="130" x2="660" y2="130" stroke="#6baed6" stroke-width="2"/>
+<text x="636" y="134" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">M_unresolved = 40% of boundary</text>
+<polyline points="100,238.363 113,252.072 126,265.781 139,279.49 152,293.2 165,306.909 178,320.618 191,334.327 204,348.036 217,361.746 230,375.455 243,380 256,380 269,380 282,380 295,380 308,380 321,380 334,380 347,380 360,380 373,380 386,380 399,380 412,380 425,380 438,380 451,380 464,380 477,380 490,380 503,380 516,380 529,380 542,380 555,380 568,380 581,380 594,380 607,380 620,380" fill="none" stroke="#c6dbef" stroke-width="2"/>
+<line x1="640" y1="147" x2="660" y2="147" stroke="#c6dbef" stroke-width="2"/>
+<text x="636" y="151" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">M_unresolved = 60% of boundary</text>
+<text x="28" y="424" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">sigma_reflector fixed at 0.005 kg/m^2. The zero-unresolved curve is a bound no platform attains: every term in</text>
+<text x="28" y="438" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">M_unresolved is strictly positive. Requirements, not a design; no hardware is asserted to meet them.</text>
+</svg>

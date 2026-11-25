@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430">
+<rect width="720" height="430" fill="#ffffff"/>
+<title>Figure 6. The 99.7 per cent claim against the eclipse result</title>
+<text x="28" y="30" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Figure 6. The 99.7 per cent claim against the eclipse result</text>
+<text x="28" y="48" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">AMBIGUOUS_DENOMINATOR. Umbra 77 h/yr; longest single umbra 67.4 min.</text>
+<rect x="250" y="90" width="2" height="22" fill="#8b0000" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="240" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">A1 whole year no storage</text>
+<text x="258" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#8b0000" font-weight="normal" font-style="normal">arithmetically excluded</text>
+<text x="240" y="120" font-family="Helvetica,Arial,sans-serif" font-size="8.5" text-anchor="end" fill="#666666" font-weight="normal" font-style="normal">all 8,760 hours</text>
+<rect x="250" y="148" width="217.609" height="22" fill="#1f4e79" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="240" y="164" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">A2 whole year storage covers shortfall</text>
+<text x="475.609" y="164" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">50.88 h/yr from storage</text>
+<text x="240" y="178" font-family="Helvetica,Arial,sans-serif" font-size="8.5" text-anchor="end" fill="#666666" font-weight="normal" font-style="normal">all 8,760 hours</text>
+<rect x="250" y="206" width="330" height="22" fill="#1f4e79" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="240" y="222" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">A3 whole year storage covers all eclipse</text>
+<text x="588" y="222" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">77.16 h/yr from storage</text>
+<text x="240" y="236" font-family="Helvetica,Arial,sans-serif" font-size="8.5" text-anchor="end" fill="#666666" font-weight="normal" font-style="normal">all 8,760 hours</text>
+<rect x="250" y="264" width="2" height="22" fill="#1f4e79" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="240" y="280" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">A4 denominator excludes eclipse</text>
+<text x="258" y="280" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">no storage implied</text>
+<text x="240" y="294" font-family="Helvetica,Arial,sans-serif" font-size="8.5" text-anchor="end" fill="#666666" font-weight="normal" font-style="normal">8683 non-eclipse hours</text>
+<text x="28" y="372" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Geometric ceiling with no storage is 1 - 77.16/8760 = 0.99119, BELOW the claimed 0.997. So on a whole-year</text>
+<text x="28" y="386" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">denominator the claim requires storage; on a denominator excluding eclipse it requires none and means</text>
+<text x="28" y="400" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">something else. Examined public records do not specify which. Storage location and mass are not estimated.</text>
+</svg>

@@ -1,0 +1,9 @@
+revision,quantity,value,unit,provenance,note
+legacy,stated platform mass,"2,000",t,DIRECT_SOURCE_VALUE,boundary definition UNRESOLVED
+legacy,published areal mass,0.240,kg/m^2 of sunlight,DIRECT_SOURCE_VALUE,a total with no subsystem ledger
+legacy,budget on capture basis,0.24159,kg/m^2,DERIVED,2.0e6 kg / 8.2784e6 m^2
+legacy,internal consistency,"1,986.8",t,DERIVED,"0.240 kg/m^2 x capture area, against 2,000 t stated"
+2026,implied platform mass,970.15,t,DERIVED,MANUFACTURER_CLAIM_DERIVED_MASS_TARGET
+2026,budget on capture basis,0.37303,kg/m^2,DERIVED,more generous per unit capture than the legacy budget
+both,M_fixed,0,kg,UNRESOLVED,no public source states any fixed subsystem mass
+both,M_unresolved,interval,kg,UNRESOLVED,"structure, connections, metrology, attitude, station-keeping, radiation and MMOD protection, assembly, redundancy, margin, servicing"

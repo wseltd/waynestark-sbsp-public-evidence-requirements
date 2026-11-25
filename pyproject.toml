@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sbsp-public-evidence-requirements"
+version = "1.0.0"
+description = "Standalone public-evidence requirements maps, eclipse analysis, and verification suite for two microwave space-based solar power architectures"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Onur A. W. Aydogan", email = "onur@wselimited.com" }]
+keywords = ["space-based-solar-power", "cassiopeia", "requirements-map", "reproducibility"]
+dependencies = ["PyYAML>=6.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.urls]
+Repository = "https://github.com/wseltd/sbsp-public-evidence-requirements"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

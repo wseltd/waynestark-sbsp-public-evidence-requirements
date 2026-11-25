@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430">
+<rect width="720" height="430" fill="#ffffff"/>
+<title>Figure 3. 2026 power chain (REV_2026_SPACE_SOLAR_650)</title>
+<text x="28" y="30" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Figure 3. 2026 power chain (REV_2026_SPACE_SOLAR_650)</text>
+<text x="28" y="48" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Every value manufacturer-claimed and explicitly not independently verified.</text>
+<rect x="200" y="80" width="380" height="26" fill="#a63603" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="190" y="98" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">incident solar</text>
+<text x="588" y="98" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">3.5500 GW</text>
+<text x="206" y="98" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#ffffff" font-weight="normal" font-style="normal">Table 1</text>
+<rect x="200" y="124" width="140.6" height="26" fill="#a63603" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="190" y="142" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">photovoltaic DC</text>
+<text x="348.6" y="142" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">1.3135 GW</text>
+<text x="206" y="142" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#ffffff" font-weight="normal" font-style="normal">x 0.37</text>
+<rect x="200" y="168" width="97.014" height="26" fill="#a63603" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="190" y="186" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">RF + antenna</text>
+<text x="305.014" y="186" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">0.9063 GW</text>
+<text x="206" y="186" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#ffffff" font-weight="normal" font-style="normal">x 0.69</text>
+<rect x="200" y="212" width="69.546" height="26" fill="#a63603" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="190" y="230" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">delivered</text>
+<text x="277.546" y="230" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#111111" font-weight="normal" font-style="normal">0.6497 GW</text>
+<text x="206" y="230" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#ffffff" font-weight="normal" font-style="normal">x 0.98 x 0.77 x 0.95</text>
+<text x="28" y="300" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Reproduces the stated 650 MW to 649.7 MW and the stated 18.3 per cent to 18.30 per cent.</text>
+<text x="28" y="316" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Stages bundle quantities the legacy chain separates, so the two chains are never compared stage by stage.</text>
+</svg>

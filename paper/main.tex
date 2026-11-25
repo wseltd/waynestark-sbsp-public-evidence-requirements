@@ -1,0 +1,662 @@
+\pdfoutput=1
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[margin=1in]{geometry}
+\linespread{1.15}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage[hyphens]{url}
+\Urlmuskip=0mu plus 1mu\relax
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  pdftitle={Public-Evidence Requirements Maps for Two Microwave Space-Based
+            Solar Power Architectures: An Under-Determined Power Chain, a
+            Derived Capture-Area Bound and Conditional Subsystem Ceilings},
+  pdfauthor={Onur A. W. Aydogan},
+  pdfsubject={Conditional subsystem requirements inverted from public aggregate
+              power and mass claims for two microwave space-based solar power
+              architectures.},
+  pdfkeywords={space-based solar power; CASSIOPeiA; requirements map; specific
+               power; areal mass; microwave power transmission; geostationary
+               eclipse; public-evidence audit},
+  pdfcreator={pdfLaTeX},
+  pdflang={en-GB}
+}
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+
+\title{Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: An Under-Determined Power Chain, a Derived Capture-Area Bound and Conditional Subsystem Ceilings}
+
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+National energy assessments report gigawatt-scale microwave space-based solar power concepts using aggregate power and mass claims, yet public records rarely include complete subsystem mass budgets. Rather than predicting spacecraft mass, we invert published aggregate constraints into conditional subsystem requirements for two design revisions kept separate: a legacy $2\unit{GW}$, $2{,}000\unit{t}$ ($2.45\unit{GHz}$) CASSIOPeiA-class architecture and a 2026 $650\unit{MW}$, $0.67\unit{kW\,kg^{-1}}$ ($5.8\unit{GHz}$) Space Solar concept. Normalising four public architecture documents produces a 48-entry parameter ledger (18 unresolved, 2 conflicting); a 14-entry technology register (including the phased-array patent family) holds 8 future-modelled, 5 unverified-background and 1 named-in-source entries, with none evidencing present hardware. The legacy chain gives $254.5818\unit{W\,m^{-2}}$ of rectenna DC at $1{,}365\unit{W\,m^{-2}}$, fixing $A_{\mathrm{capture}}\eta_{\mathrm{DC\to grid}} = 7{,}856{,}021\unit{m^2}$ and implying $A_{\mathrm{capture}} \ge 7.856\unit{km^2}$. Adopting $8.2784\unit{km^2}$ ($+5.4\,\%$, $\eta_{\mathrm{DC\to grid}} = 94.90\,\%$) at $1{,}700\unit{m}$ transmitter diameter, $0.005\unit{kg\,m^{-2}}$ reflector and zero additional unresolved mass gives an optimistic algebraic ceiling of $1{,}845.1\unit{t}$ ($0.8915\unit{kg\,m^{-2}}$ panel, $0.2229\unit{kg\,m^{-2}}$ capture, $92.9\,\%$ of $0.240\unit{kg\,m^{-2}}$; $1.93\unit{kW\,kg^{-1}}$ photovoltaic DC), shifting to $83.0\,\%$ at $\eta_{\mathrm{DC\to grid}} = 0.85$ and $74.1\,\%$ at $0.050\unit{kg\,m^{-2}}$ reflector, with zero-crossings at $0.86$, $0.60$ and $0.33\unit{kg\,m^{-2}}$ ($0$, $30$ and $60\,\%$ unresolved mass). For the 2026 claim-derived $970.15\unit{t}$ target, implied photovoltaic DC power ($1.3135\unit{GW}$) fixes a zero-deduction endpoint of $1.35\unit{kW\,kg^{-1}}$ and crossings of $0.43$, $0.30$ and $0.17\unit{kg\,m^{-2}}$ at $1{,}700\unit{m}$. Equatorial geostationary eclipse integration ($77.2\unit{h\,yr^{-1}}$ umbra; $67.4\unit{min}$ maximum pass) gives single-pass umbral deficits of $2.248$ and $0.731\unit{GWh}$ and excludes the no-storage whole-year reading of a $99.7\,\%$ capacity factor ($0.99119$ ceiling). All results are conditional requirements rather than mass predictions or feasibility verdicts.
+\end{abstract}
+
+\noindent\textbf{Keywords:} space-based solar power, CASSIOPeiA, conditional requirements map, specific power, areal mass, microwave power transmission, geostationary eclipse, public-evidence audit
+
+\section{Introduction}
+\label{sec:intro}
+
+Space-based solar power has re-entered national decarbonisation assessments with numerical performance claims detailed enough to invite quantitative scrutiny. Public engineering and policy studies describe a legacy $2\unit{GW}$ CASSIOPeiA-class satellite delivering electrical power to the terrestrial grid within a $2{,}000\unit{t}$ mass boundary at $2.45\unit{GHz}$ \citep{fn2021engfeas,fn2021execsum}. A proponent technical presentation supplies a five-stage conversion efficiency chain, a $500\times$ total optical concentration ratio, a 4-sun system concentration and a whole-satellite areal mass of $0.240\unit{kg\,m^{-2}}$ of intercepted sunlight \citep{cash2023csar}. A subsequent government-commissioned assessment reports a later Space Solar large-scale architecture delivering $650\unit{MW}$ peak power at $5.8\unit{GHz}$ and $0.67\unit{kW\,kg^{-1}}$ specific power, explicitly noting that those values are manufacturers' claims not independently verified by the study authors \citep[pp.~11--12]{desnz2026}.
+
+Evaluating such aggregate claims directly with a bottom-up spacecraft mass model introduces an immediate methodological hazard. When public documents omit subsystem areal masses, structural allocations, attitude control, station-keeping reserves and margin conventions, any forward mass prediction must supply those missing inputs by assumption. A discrepancy between a forward mass model and a published target then confounds model-side boundary choices with claim-side feasibility.
+
+This paper reverses the analytical direction. Instead of predicting spacecraft mass, we take the published power and mass boundaries as given and invert them into conditional subsystem requirements maps. The governing question is strictly algebraic: given the published aggregate claims and explicitly declared accounting boundaries, what simultaneous areal mass and specific power must the remaining subsystem satisfy for the stated boundary to close? Because this inversion relies only on published aggregate quantities, declared parameter sweeps and dimensional conservation, it yields checkable requirements without pretending to adjudicate hardware feasibility. A demanding requirement specifies what future hardware would have to achieve; it never demonstrates physical impossibility.
+
+Four results emerge beyond a restatement of published specifications. First, Section~\ref{sec:res-chain} demonstrates that the legacy power chain is under-determined --- one equation in two unknowns --- and derives a non-circular capture-area floor ($A_{\mathrm{capture}} \ge 7.856\unit{km^2}$) that holds independently of which free parameter is selected, subject to matched premises. Second, Section~\ref{sec:res-legacy} maps the legacy photovoltaic allowance surface across transmitter diameter, reflector areal mass, radio-frequency panel areal mass and unresolved mass fraction, quantifying how strongly the headline ceiling shifts with both the assumed final conversion efficiency and the pinned reflector areal mass. Third, Section~\ref{sec:res-modern} constructs the conditional requirements surface for the 2026 revision, separating grid-edge artefacts from grid-independent zero-crossings and a zero-deduction specific-power endpoint. Fourth, Sections~\ref{sec:res-eclipse} and~\ref{sec:res-tech} evaluate equatorial geostationary eclipse energy deficits, four distinct readings of the published $99.7\,\%$ capacity factor and the bounded evidential standing of fourteen subsystem technology inputs.
+
+Two methodological boundaries govern every claim in this article. First, no result constitutes a spacecraft mass prediction or an engineering feasibility verdict in either direction. Second, all negative statements regarding architecture parameters are scoped strictly to the examined passages and available records of the four-document architecture survey defined in Section~\ref{sec:corpus} for the two large-scale revisions analysed here. The sole wider negative appears in Section~\ref{sec:res-tech}, where the technology evidence register also incorporates additional hash-pinned holdings including the CASSIOPeiA phased-array patent family, with its patent negative restricted to a bounded read of the Great Britain specification. Neither scope asserts exhaustive coverage of the entire public literature or certifies document-wide absence.
+
+\section{Public-Source Corpus and Architecture Revisions}
+\label{sec:corpus}
+
+\subsection{Document sets, access status and scope boundaries}
+\label{sec:corpus-scope}
+
+Precise scoping requires separating two document sets of unequal size so that no negative statement is overextended beyond the material examined. The \emph{public-source corpus} comprises five public documents acquired and cryptographically pinned by SHA-256 digest: the Phase~1 engineering feasibility report \citep{fn2021engfeas}, the Frazer-Nash executive summary \citep{fn2021execsum}, the Cambridge Society for the Application of Research (CSAR) lecture presentation \citep{cash2023csar}, the 2026 Department for Energy Security and Net Zero (DESNZ) final report \citep{desnz2026}, and the European Space Agency cost-benefit report \citep{fn2022costbenefit}. Within that corpus, the \emph{architecture survey} comprises the four documents that state aggregate architecture claims (\citealp{fn2021engfeas,fn2021execsum,cash2023csar,desnz2026}); \citet{fn2022costbenefit} supplies programme context and contributes no audited architecture parameter.
+
+Throughout this paper, references to the surveyed record denote the examined passages and extracted records associated with those four architecture documents for the two large-scale revisions. Leaving a parameter unpopulated indicates that the examined records do not establish a matched assignment for these large-scale budgets; it does not certify absence from every page of those four documents or from unrelated small-scale concepts discussed therein. The single wider evidential scope occurs in Section~\ref{sec:res-tech}, where the technology register draws on the four architecture documents together with additional hash-pinned holdings, principally the phased-array patent family \citep{cashGB2563574A,cashEP3635817B1,cashCN110998976B}.
+
+Exact hash-matched copies of all five corpus documents and the three patent specifications are pinned in the source manifest (Section~\ref{sec:availability}), and selected key passages were checked directly against those bytes. In \citet{cash2023csar}, printed slide~15 (PDF page~16) supports the five stage efficiencies, the AM0 solar constant ($1{,}365\unit{W\,m^{-2}}$), the $500\times$ concentration, the AzurSpace CP44 cell name and the $0.240\unit{kg\,m^{-2}}$ sunlight-area figure; printed slide~28 supports the $1.7\unit{km}$ geostationary dimension and 4-sun concentration; printed slide~32 (PDF page~33) supports the $99.7\,\%$ capacity factor. In \citet{fn2021engfeas}, Section~3.2 (printed p.~16) states the $2{,}000\unit{t}$ / $2\unit{GW}$ estimate and $1.6\unit{km}$ antenna, Table~2 (printed p.~19) states $1\unit{kW\,kg^{-1}}$, printed p.~10 states the grid node and $2.45\unit{GHz}$ carrier, and Sections~1.2 (printed p.~8) and~5.2.3 (printed p.~35) describe the 70-minute equinoctial transmission interruption. In \citet{fn2021execsum}, printed p.~14 confirms grid delivery and printed p.~15 states the $2{,}000\unit{t}$ mass, $1.7\unit{km}$ transmitter dimension and elliptical rectenna geometry. Direct passage verification confirms that each quoted figure appears in the cited document; it does not validate underlying hardware performance or complete subsystem accounting boundaries.
+
+One primary source referenced by the literature could not be lawfully obtained: \citet{cash2019acta} is paywalled and no open copy was retrieved. No numerical input in this paper is cited directly to \citet{cash2019acta}. Nevertheless, the citation chain must be disclosed transparently: \citet[Section~3.2, printed p.~16]{fn2021engfeas} explicitly attributes the $2{,}000\unit{t}$ estimate for a $2\unit{GW}$ system to ``(Cash, 2019)''. The most load-bearing legacy mass boundary therefore enters this analysis indirectly via an obtained contractor report restating an unobtained journal article.
+
+Three corpus-level caveats bind all downstream results. First, the $0.240\unit{kg\,m^{-2}}$ sunlight-area mass claim, the five stage efficiencies, the 4-sun concentration and the $500\times$ total concentration originate from a lecture slide deck \citep{cash2023csar} classed at the lowest evidence tier, and its complete whole-satellite mass boundary remains unresolved. Second, the two legacy transmitter diameters ($1{,}700\unit{m}$ in \citealp{cash2023csar} and \citealp{fn2021execsum}; $1{,}600\unit{m}$ in \citealp{fn2021engfeas}) represent distinct published source inputs rather than interchangeable measurements; both are evaluated in the full scan while the larger, more restrictive diameter is foregrounded in the summary tables. Third, bounded passage checks confirm stated quotations without establishing exhaustive document-wide semantic coverage.
+
+\subsection{Two architecture revisions kept separate}
+\label{sec:revisions}
+
+Although \citet[p.~11]{desnz2026} describes its $650\unit{MW}$ Space Solar large-scale column as a system ``based on the CASSIOPeiA design, available from 2040'', the two architectures differ in scale, carrier frequency, power node, rectenna geometry and mass basis. Treating a parameter from one revision as valid for the other creates a hybrid configuration that matches neither source. Our implementation enforces strict revision isolation and raises an exception whenever a calculation attempts to combine entries across revisions. Table~\ref{tab:revisions} summarises both published parameter sets side by side.
+
+\begin{table}[htbp]
+\centering
+\caption{Published and derived aggregate parameters for the two architecture revisions, kept strictly separate. The 2026 column transcribes the ``Space Solar large-scale'' entry of \citet[Table~1, p.~12]{desnz2026}, which states that entries are manufacturers' claimed values not independently verified by Frazer-Nash, with missing values inferred where possible (p.~11) and potential cross-manufacturer definitional differences (p.~13). Both capture-basis areal budgets are printed to four significant figures ($0.24159258$ and $0.37302922\unit{kg\,m^{-2}}$ at full precision).}
+\label{tab:revisions}
+\small
+\begin{tabular}{p{4.3cm}p{4.6cm}p{4.6cm}}
+\toprule
+Parameter & Legacy CASSIOPeiA-class & 2026 Space Solar large-scale \\
+\midrule
+Delivered power & $2\unit{GW}$ to grid, stated & $650\unit{MW}$ peak delivered, manufacturer-claimed \\
+Platform mass & $2{,}000\unit{t}$ boundary, stated & $970.15\unit{t}$ implied ($650\unit{MW}/0.67\unit{kW\,kg^{-1}}$) \\
+Specific power & $1\unit{kW\,kg^{-1}}$, stated \citep[Table~2, p.~19]{fn2021engfeas} & $0.67\unit{kW\,kg^{-1}}$, manufacturer-claimed \\
+Carrier frequency & $2.45\unit{GHz}$ & $5.8\unit{GHz}$ \\
+Capture area & $8.2784\unit{km^2}$ (selected scenario assumption) & $2.6007\unit{km^2}$ ($3.55\unit{GW}/1{,}365\unit{W\,m^{-2}}$, using legacy AM0 constant) \\
+Derived capture-basis areal budget & $0.2416\unit{kg\,m^{-2}}$ & $0.3730\unit{kg\,m^{-2}}$ \\
+Published sunlight-area mass & $0.240\unit{kg\,m^{-2}}$ (boundary unresolved) & Not stated \\
+Optical concentration & $500\times$ total, 4-sun system & Not stated \\
+Transmitter diameter & $1{,}700\unit{m}$ foregrounded; $1{,}600\unit{m}$ competing value & Not stated (scanned $500$--$1{,}700\unit{m}$) \\
+Rectenna geometry & $6.7\times13\unit{km}$ ellipse ($68.41\unit{km^2}$) & $6.7\unit{km}$ circle ($35.26\unit{km^2}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $970.15\unit{t}$ figure in Table~\ref{tab:revisions} requires careful interpretation. It is neither a validated spacecraft mass nor an engineering estimate produced by this study. It is solely the arithmetic quotient $650{,}000\unit{kW} / 0.67\unit{kW\,kg^{-1}} = 970{,}149.25\unit{kg}$, derived from two manufacturer-claimed inputs that \citet[p.~11]{desnz2026} explicitly declined to verify. Throughout this work, it is carried strictly as a manufacturer-claim-derived mass target.
+
+\subsection{Cross-revision comparison and parameter-ledger summary}
+\label{sec:ledger}
+
+Comparing the two derived capture-basis areal budgets shows that the 2026 target ($0.3730\unit{kg\,m^{-2}}$) is $54\,\%$ larger per square metre of capture area than the legacy figure ($0.2416\unit{kg\,m^{-2}}$). However, this percentage compares four quantities of entirely distinct provenance classes: the legacy numerator is a stated boundary ($2{,}000\unit{t}$), the 2026 numerator is a claim-derived target ($970.15\unit{t}$), the legacy denominator is a selected scenario assumption ($8.2784\unit{km^2}$, Section~\ref{sec:res-chain}), and the 2026 denominator ($2.6007\unit{km^2}$) is derived from that revision's stated $3.55\unit{GW}$ intercepted solar power divided by the legacy deck's $1{,}365\unit{W\,m^{-2}}$ AM0 constant.
+
+That single borrowed constant warrants explicit disclosure because this study otherwise forbids borrowing parameters across revisions (such as applying the legacy 4-sun concentration to the 2026 architecture). Because \citet{desnz2026} publishes an intercepted solar power without stating a solar irradiance constant, no 2026 capture area can be formed without supplying an AM0 constant externally. Using $1{,}365\unit{W\,m^{-2}}$ places both capture areas on one common irradiance reference, and the borrowing is flagged wherever the 2026 capture area appears. Note also that the derived legacy budget ($0.2416\unit{kg\,m^{-2}}$) differs slightly from the published $0.240\unit{kg\,m^{-2}}$ whole-satellite figure; substituting the published value would shift the cross-revision ratio by more than one percentage point. Stage-by-stage comparison of the two conversion chains is likewise unavailable, because the 2026 ``DC to RF and antenna emission'' ($0.69$) and ``rectenna collection and reception'' ($0.77$) stages bundle physical steps that the legacy chain separates.
+
+Normalising the surveyed architecture records across both revisions yields a 48-entry parameter and evidence ledger (28 legacy rows and 20 rows for the 2026 revision). Each entry represents a parameter required by the closure analysis rather than a confirmed datum: 23 are direct source readings, 3 are derived from direct values, 1 is a selected scenario assumption, 1 is derived from that assumption, 2 carry conflicting published values (legacy transmitter diameter and peak ground power density), and 18 are marked \texttt{UNRESOLVED} because the examined records do not establish a matched assignment. All 48 entries are tabulated in Appendix~\ref{sec:appendix-entries} so every count reported here can be verified directly from this document.
+
+\section{Definitions and Conditional Inversion Methodology}
+\label{sec:methods}
+
+\subsection{Power nodes, irradiance provenance and area bases}
+\label{sec:definitions}
+
+Quoting a single power figure without naming its electrical node introduces factor-of-two errors. For the legacy architecture, $2\unit{GW}$ denotes electrical power delivered \emph{to the grid} \citep[printed p.~14]{fn2021execsum}. By contrast, the five published stage efficiencies in \citet[printed slide~15]{cash2023csar} --- concentrator optics $0.799$, photovoltaic conversion $0.394$, DC-to-RF conversion $0.85$, beam transmission and capture $0.82$, and RF-to-DC conversion $0.85$ --- terminate at \emph{rectenna DC} rather than the terrestrial grid. Multiplying these five efficiencies by the AM0 solar constant $S = 1{,}365\unit{W\,m^{-2}}$ gives the rectenna-DC flux per square metre of intercepted sunlight:
+\begin{equation}
+q_{\mathrm{rect}} = S\,\eta_{\mathrm{pre}}
+ = 1365 \times 0.799 \times 0.394 \times 0.85 \times 0.82 \times 0.85
+ = 254.5818\unit{W\,m^{-2}}.
+\label{eq:qrect}
+\end{equation}
+Seven significant digits are printed ($254.58180207\ldots\unit{W\,m^{-2}}$ unrounded) so that a reader can reproduce Equation~\eqref{eq:product} exactly; dividing $2\times10^9\unit{W}$ by a rounded $254.582$ shifts the area product by $6\unit{m^2}$.
+
+The solar constant $S = 1{,}365\unit{W\,m^{-2}}$ itself carries provenance: it comes from the ``AM0 $\to$ 1365 W(SOLAR)'' annotation on printed slide~15 of \citet{cash2023csar}, placing it at the same low evidence tier as the five efficiencies. Substituting the standard space-irradiance benchmark $S = 1{,}361\unit{W\,m^{-2}}$ lowers $q_{\mathrm{rect}}$ to $253.8358\unit{W\,m^{-2}}$ and raises the capture-area floor of Equation~\eqref{eq:areabound} from $7.856$ to $7.879\unit{km^2}$ ($+23{,}000\unit{m^2}$). Under that alternative constant, the margin of the adopted area above the floor becomes $5.1\,\%$ if capture area is held fixed at $8.2784\unit{km^2}$, or remains $5.4\,\%$ if intercepted solar power is held fixed and area rescales; this paper holds the adopted area fixed whenever comparing irradiance sensitivity.
+
+Because Equation~\eqref{eq:qrect} stops at rectenna DC, an additional terminal DC-to-grid stage $\eta_{\mathrm{DC\to grid}}$ is required, and the examined legacy records do not specify one (the $0.95$ ``conversion and delivery'' figure in \citealp[Table~1, p.~12]{desnz2026} belongs strictly to the 2026 revision and cannot be transferred). Once $\eta_{\mathrm{DC\to grid}} = 0.94897819\ldots$ is inferred from the adopted capture area (Section~\ref{sec:res-chain}), the cumulative photovoltaic-DC-bus to grid factor is $0.85 \times 0.82 \times 0.85 \times 0.94897819 = 0.56222213$. Consequently, any specific power referenced to the photovoltaic DC bus is $1.7787$ times larger than the identical physical quantity referenced to the terrestrial grid. Printing the unrounded terminal efficiency avoids a $0.0001$ rounding discrepancy ($1.7786$ vs.\ $1.7787$) in downstream ratios.
+
+Three geometric areas appear in the legacy design and must never be conflated:
+\begin{itemize}
+\item \textbf{Capture area} ($A_{\mathrm{capture}} = 8.2784\unit{km^2}$): the sunlight-intercepting aperture on which the $0.240\unit{kg\,m^{-2}}$ whole-satellite areal mass is quoted.
+\item \textbf{Panel area} ($A_{\mathrm{panel}} = A_{\mathrm{capture}}/4 = 2.0696\unit{km^2}$): reduced by the 4-sun system concentration. Complete high-concentration photovoltaic (HCPV) assembly areal mass is charged over this panel area.
+\item \textbf{Active cell area} ($A_{\mathrm{cell}} = A_{\mathrm{capture}}/500 = 16{,}556.8\unit{m^2}$): the illuminated semiconductor area under $500\times$ total ($125\times$ microscale) concentration. It is reported for completeness and is \emph{never} used as a mass basis; charging a complete assembly over cell area understates photovoltaic mass by $125\times$.
+\end{itemize}
+The companion software includes a heuristic sanity floor rejecting supplied photovoltaic assembly areal masses below $0.01\unit{kg\,m^{-2}}$ over the panel area. That check flags implausibly light inputs but does not reliably detect area-basis errors: a $2\unit{kg\,m^{-2}}$ assembly mischarged over the $125\times$-smaller cell area maps to $0.016\unit{kg\,m^{-2}}$ and passes untouched. Dimensional accounting and explicit area definitions, not a scalar threshold, guard against basis confusion.
+
+\subsection{Mass boundary, indirect attribution and transmitter diameter}
+\label{sec:mass-boundary}
+
+For the legacy revision, \citet[Section~3.2, printed p.~16]{fn2021engfeas} states: ``For a 2GW system, the estimated mass is 2,000 tonnes with an antenna of 1.6km diameter (Cash, 2019) beaming to a 5km wide rectenna.'' What subsystems are included inside those $2{,}000\unit{t}$ is not enumerated in the examined passages; ``platform mass'' is our analytical label for an \texttt{UNRESOLVED} definitional entry in the parameter ledger. We therefore treat $M_{\mathrm{boundary}} = 2{,}000\unit{t}$ as a given constraint and declare explicitly which subsystems are charged inside it.
+
+Transmitter diameter exhibits a genuine source conflict across legacy documents. Printed slide~28 of \citet{cash2023csar} (``1.7 km (GEO)'') and printed p.~15 of \citet{fn2021execsum} give $1{,}700\unit{m}$, whereas printed p.~16 of \citet{fn2021engfeas} gives $1{,}600\unit{m}$. A third proponent-linked source, UK patent specification \citet[description p.~7]{cashGB2563574A}, states a typical geostationary array X, Y, Z dimension of $1$ to $1.5\unit{km}$, which does not define a circular transmitter diameter and therefore neither resolves nor contradicts the two report values. Because circular transmitter area scales as $D_{\mathrm{RF}}^2$, the $1{,}700\unit{m}$ diameter deducts $12.9\,\%$ more transmitter mass than $1{,}600\unit{m}$ at fixed areal mass, leaving a tighter photovoltaic allowance. The full requirements scan evaluates both diameters ($1{,}600$ and $1{,}700\unit{m}$); summary tables foreground $1{,}700\unit{m}$ as the more restrictive published value while Section~\ref{sec:res-legacy} reports the exact $1{,}600\unit{m}$ comparison.
+
+\subsection{Conditional mass-ledger inversion and accounting boundaries}
+\label{sec:inversion-method}
+
+For each architecture, the mass-budget inequality is written as
+\begin{equation}
+M_{\mathrm{total}} = M_{\mathrm{fixed}}
+  + \sigma_{\mathrm{refl}} A_{\mathrm{capture}}
+  + \sigma_{\mathrm{PV}} A_{\mathrm{panel}}
+  + \sigma_{\mathrm{RF}} A_{\mathrm{RF}}
+  + M_{\mathrm{unresolved}}
+  \;\le\; M_{\mathrm{boundary}},
+\label{eq:ledger}
+\end{equation}
+where every areal mass $\sigma$ has units of $\mathrm{kg\,m^{-2}}$, every area $A$ has units of $\mathrm{m^2}$, and every mass term has units of kilograms. Inverting Equation~\eqref{eq:ledger} for the photovoltaic assembly mass $\sigma_{\mathrm{PV}} A_{\mathrm{panel}}$ yields the \emph{residual allowance}: the maximum mass available to the photovoltaic assembly after deducting the explicitly specified terms.
+
+Two accounting terms in Equation~\eqref{eq:ledger} require strict epistemic qualification. First, $M_{\mathrm{fixed}}$ is reserved for fixed subsystem masses established by the examined sources for the target large-scale revision. Because the examined passages and available records do not establish a matched fixed-subsystem mass ledger for either large-scale architecture, $M_{\mathrm{fixed}}$ is unpopulated and evaluated at zero as an optimistic limiting assumption. This empty assignment is not a claim that the surveyed documents contain no component-mass figures anywhere: \citet[printed pp.~63--64]{desnz2026} provides assembly-equipment mass assumptions for its small-scale demonstrator, and \citet[printed slide~19]{cash2023csar} gives a bulk material breakdown per gigawatt baseload (copper, silver and composite/other totalling $1{,}000\unit{t\,GW^{-1}}$). Neither supplies a matched, disjoint fixed-subsystem ledger for the large-scale architectures analysed here, so neither is silently imported.
+
+Second, $M_{\mathrm{unresolved}}$ groups twelve subsystem and margin categories not separately priced in the examined records: primary and secondary structure, connections and joints, metrology, attitude control, station keeping, propellant, radiation protection, micrometeoroid and debris protection, assembly hardware, redundancy, design margin and retained servicing hardware. We scan $M_{\mathrm{unresolved}} = f_{\mathrm{unres}} M_{\mathrm{boundary}}$ across $f_{\mathrm{unres}} \in \{0, 10, 20, 30, 40, 50, 60\}\,\%$. Setting $M_{\mathrm{unresolved}} = 0$ produces an \emph{optimistic algebraic ceiling}, not an engineering allowance and not a physical law-derived proof of unattainability. Strict tightening below the zero-unresolved ceiling follows only if positive, additional, previously uncharged mass disjoint from the charged assemblies is independently established; structure or thermal hardware already embedded inside a complete assembly areal mass cannot be deducted twice. Because $M_{\mathrm{fixed}}$ is unpopulated here, the partition between $M_{\mathrm{fixed}}$, $M_{\mathrm{unresolved}}$ and the three areal terms is adopted by construction and must be audited for disjointness whenever a future populated subsystem ledger becomes available.
+
+Finally, because the residual allowance represents everything left inside $M_{\mathrm{boundary}}$ after declared deductions, assigning the entire residual to the photovoltaic assembly is an optimistic upper bound at fixed geometry, efficiencies, areal masses and disjoint partition. Allocating any portion of that residual to other subsystems tightens the photovoltaic requirement. The overarching finding that the examined records do not establish a matched subsystem budget is a bounded statement about the available evidence rather than a computed output of the scan or an exhaustive four-document absence proof.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Under-determined legacy power chain and capture-area bound}
+\label{sec:res-chain}
+
+The examined records do not state an independent legacy capture area, and the published efficiency chain does not uniquely determine one. Combining the rectenna-DC flux $q_{\mathrm{rect}}$ from Equation~\eqref{eq:qrect} with the unknown final DC-to-grid efficiency $\eta_{\mathrm{DC\to grid}}$ yields one equation in two unknowns:
+\begin{equation}
+P_{\mathrm{grid}} = A_{\mathrm{capture}}\; q_{\mathrm{rect}}\;
+  \eta_{\mathrm{DC\to grid}}.
+\label{eq:chain}
+\end{equation}
+The published $2\unit{GW}$ grid output and five stage efficiencies therefore fix only the product
+\begin{equation}
+A_{\mathrm{capture}}\;\eta_{\mathrm{DC\to grid}}
+  = \frac{P_{\mathrm{grid}}}{q_{\mathrm{rect}}}
+  = \frac{2\times10^{9}\unit{W}}{254.5818\unit{W\,m^{-2}}}
+  = 7{,}856{,}021\unit{m^2}.
+\label{eq:product}
+\end{equation}
+Intercepted solar power, capture area, rectenna-DC power and final conversion efficiency are four equivalent ways of naming the same missing constraint; knowing any one determines the other three.
+
+Describing Equation~\eqref{eq:product} merely as ``internal consistency'' is nearly vacuous, because an under-determined system always admits solutions. Applying the physical efficiency bound $0 < \eta_{\mathrm{DC\to grid}} \le 1$ yields a stronger, non-circular constraint that does not depend on which unknown is selected:
+\begin{equation}
+A_{\mathrm{capture}}
+ = \frac{7{,}856{,}021\unit{m^2}}{\eta_{\mathrm{DC\to grid}}}
+ \;\ge\; 7{,}856{,}021\unit{m^2} = 7.856\unit{km^2}.
+\label{eq:areabound}
+\end{equation}
+This floor holds conditionally on the matched delivered-power node ($2\unit{GW}$), AM0 irradiance ($1{,}365\unit{W\,m^{-2}}$), five stage efficiencies, capture-area definition and $0 < \eta_{\mathrm{DC\to grid}} \le 1$. A published capture area below $7.856\unit{km^2}$ for the same revision and matched definitions would challenge the joint consistency of those premises rather than refuting the conditional algebra; an area belonging to a different revision or power node is not a counterexample.
+
+To evaluate the legacy requirements surface, we adopt the explicit scenario assumption
+\begin{equation}
+A_{\mathrm{capture}} = 8.2784\unit{km^2}
+\qquad\text{(selected scenario assumption)},
+\label{eq:areaassumed}
+\end{equation}
+which infers $\eta_{\mathrm{DC\to grid}} = 0.94897819 \approx 94.90\,\%$ from Equation~\eqref{eq:product} and corresponds to an intercepted solar power of $S\,A_{\mathrm{capture}} = 11.300016\unit{GW}$ ($11.3000\unit{GW}$ to four decimal places). No retrieved source states either $8{,}278{,}400\unit{m^2}$ or $11.3\unit{GW}$ (a round $11.3\unit{GW}$ would give $8{,}278{,}388\unit{m^2}$ rather than $8{,}278{,}400\unit{m^2}$). Sitting just $5.4\,\%$ above the lossless floor of Equation~\eqref{eq:areabound}, the adopted value implies a highly optimistic $94.90\,\%$ terminal stage absorbing grid interface and parasitic losses.
+
+Scaling $A_{\mathrm{capture}}$ by a factor $k$ while rescaling $\eta_{\mathrm{DC\to grid}}$ by $1/k$ preserves Equation~\eqref{eq:product} and shifts all area-dependent quantities predictably: reflector mass $\sigma_{\mathrm{refl}}A_{\mathrm{capture}}$, panel area and photovoltaic DC power scale as $k$; capture-basis areal budget scales as $1/k$; and the residual mass allowance shifts by $-\sigma_{\mathrm{refl}}A_{\mathrm{capture}}(k-1)$. Transmitter mass $\sigma_{\mathrm{RF}}\pi(D_{\mathrm{RF}}/2)^2$ and $M_{\mathrm{boundary}}$ are unaffected. An alternative claim-derived area of $2{,}000\unit{t}/(0.240\unit{kg\,m^{-2}}) = 8.3333\unit{km^2}$ could be formed by equating the $2{,}000\unit{t}$ boundary from \citet{fn2021engfeas} with the $0.240\unit{kg\,m^{-2}}$ whole-satellite figure from \citet{cash2023csar}, moving area-dependent outputs by less than $0.7\,\%$. We decline to adopt that identification because the two figures come from different documents with unresolved boundary scopes, and using their close agreement to validate the adopted area would be circular.
+
+\subsection{Legacy requirements surface, sensitivities and zero-crossings}
+\label{sec:res-legacy}
+
+The legacy scan spans four declared axes: two conflicting transmitter diameters ($1{,}600$ and $1{,}700\unit{m}$), four reflector areal masses ($\sigma_{\mathrm{refl}} \in \{0.005, 0.010, 0.020, 0.050\}\unit{kg\,m^{-2}}$, spanning thin aluminised film up to a heavy sensitivity limit), seven transmitter-panel areal masses ($\sigma_{\mathrm{RF}} \in \{0.05, 0.10, 0.20, 0.30, 0.50, 1.00, 2.00\}\unit{kg\,m^{-2}}$) and seven unresolved fractions ($0$--$60\,\%$), yielding $2 \times 4 \times 7 \times 7 = 392$ cases (196 per diameter). Table~\ref{tab:legacy} presents a representative slice at $D_{\mathrm{RF}} = 1{,}700\unit{m}$ with $\sigma_{\mathrm{refl}}$ pinned at its lightest scanned value, $0.005\unit{kg\,m^{-2}}$.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected rows of the legacy requirements surface at $D_{\mathrm{RF}} = 1{,}700\unit{m}$ with reflector areal mass pinned at its lightest scanned value, $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$. Rows marked \textsuperscript{*} set $M_{\mathrm{unresolved}} = 0$ and represent optimistic algebraic ceilings rather than engineering allowances. Required specific power is referenced to photovoltaic DC bus power ($3.5573\unit{GW}$) divided by allocated photovoltaic assembly mass; referencing grid-delivered power instead would be $1.7787\times$ smaller.}
+\label{tab:legacy}
+\begin{tabular}{rrrrr}
+\toprule
+$\sigma_{\mathrm{RF}}$ & $f_{\mathrm{unres}}$ & PV allowance & Panel areal allowance & Required PV DC \\
+($\mathrm{kg\,m^{-2}}$) & ($\%$) & ($\mathrm{t}$) & ($\mathrm{kg\,m^{-2}}$) & ($\mathrm{kW\,kg^{-1}}$) \\
+\midrule
+$0.05$ & $0$\,\textsuperscript{*} & $1{,}845.1$ & $0.8915$ & $1.93$ \\
+$0.05$ & $30$ & $1{,}245.1$ & $0.6016$ & $2.86$ \\
+$0.05$ & $60$ & $645.1$ & $0.3117$ & $5.51$ \\
+$0.30$ & $0$\,\textsuperscript{*} & $1{,}277.7$ & $0.6173$ & $2.78$ \\
+$0.30$ & $30$ & $677.7$ & $0.3274$ & $5.25$ \\
+$0.30$ & $60$ & $77.7$ & $0.0375$ & $45.80$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the most permissive point of the scan at $D_{\mathrm{RF}} = 1{,}700\unit{m}$ ($\sigma_{\mathrm{RF}} = 0.05\unit{kg\,m^{-2}}$, $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$, $M_{\mathrm{unresolved}} = 0$), reflector mass is $0.005 \times 8{,}278{,}400 = 41{,}392.0\unit{kg}$ and transmitter mass is $0.05 \times \pi \times 850^2 = 113{,}490.0\unit{kg}$ ($154.9\unit{t}$ combined), leaving a residual photovoltaic allowance of
+\begin{equation}
+2{,}000{,}000 - 41{,}392.000 - 113{,}490.035 = 1{,}845{,}117.965\unit{kg} = 1{,}845.1\unit{t}.
+\label{eq:allowance}
+\end{equation}
+Dividing by $A_{\mathrm{panel}} = 2.0696\unit{km^2}$ gives $0.8915\unit{kg\,m^{-2}}$ of panel area; dividing by the 4-sun concentration factor converts this to capture area:
+\begin{equation}
+\frac{0.8915}{4} = 0.2229\unit{kg\,m^{-2}}
+  \;=\; 92.9\,\% \ \text{of the published } 0.240\unit{kg\,m^{-2}} \text{ figure}.
+\label{eq:ninetythree}
+\end{equation}
+At the competing $1{,}600\unit{m}$ transmitter diameter, identical settings leave $1{,}858.1\unit{t}$ ($1{,}858{,}077\unit{kg}$), confirming that Equation~\eqref{eq:allowance} is the most permissive point at $1{,}700\unit{m}$ rather than across the entire two-diameter surface.
+
+Equation~\eqref{eq:ninetythree} must be read strictly as an upper ceiling, not a measured consumption. Furthermore, comparing the residual ($1{,}845.1\unit{t}$, derived against $2{,}000\unit{t}$) with the $0.240\unit{kg\,m^{-2}}$ published figure ($1{,}986.8\unit{t}$ over $8.2784\unit{km^2}$) mixes two totals whose shares sum to $100.7\,\%$ rather than forming a partition. Against the single exact $2{,}000\unit{t}$ boundary, the mass budget closes exactly:
+\begin{equation}
+\underbrace{92.256\,\%}_{\text{photovoltaic allowance}}
+\;+\;
+\underbrace{7.744\,\%}_{\text{transmitter and reflector } (154.9\unit{t})}
+\;=\; 100\,\%,
+\label{eq:partition}
+\end{equation}
+with all twelve unresolved categories set to zero by construction.
+
+Because the ceiling inherits both the assumed capture area and the pinned reflector areal mass, quoting $92.9\,\%$ alone conceals two large sensitivities. Tables~\ref{tab:etasens} and~\ref{tab:reflsens} vary each parameter independently across its declared range while holding all other inputs at the ceiling-row settings.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the legacy algebraic ceiling to the inferred final DC-to-grid efficiency $\eta_{\mathrm{DC\to grid}}$, rescaling capture area via $A_{\mathrm{capture}} = P_{\mathrm{grid}}/(\eta_{\mathrm{DC\to grid}}\,q_{\mathrm{rect}})$ with $\sigma_{\mathrm{RF}} = 0.05\unit{kg\,m^{-2}}$, $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$, $D_{\mathrm{RF}} = 1{,}700\unit{m}$ and $M_{\mathrm{unresolved}} = 0$. Row~1 is the lossless physical floor of Equation~\eqref{eq:areabound}; Row~2 is the scenario adopted in this paper.}
+\label{tab:etasens}
+\begin{tabular}{rrrrrr}
+\toprule
+$\eta_{\mathrm{DC\to grid}}$ & $A_{\mathrm{capture}}$ & PV allow. & Capture basis & $\%$ of & Required PV DC \\
+ & ($\mathrm{km^2}$) & ($\mathrm{t}$) & ($\mathrm{kg\,m^{-2}}$) & $0.240$ & ($\mathrm{kW\,kg^{-1}}$) \\
+\midrule
+$1.0000$ & $7.8560$ & $1{,}847.2$ & $0.2351$ & $98.0$ & $1.83$ \\
+$0.9490$ & $8.2784$ & $1{,}845.1$ & $0.2229$ & $92.9$ & $1.93$ \\
+$0.9000$ & $8.7289$ & $1{,}842.9$ & $0.2111$ & $88.0$ & $2.04$ \\
+$0.8500$ & $9.2424$ & $1{,}840.3$ & $0.1991$ & $83.0$ & $2.16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the legacy algebraic ceiling across the four declared values of reflector areal mass $\sigma_{\mathrm{refl}}$, holding $A_{\mathrm{capture}} = 8.2784\unit{km^2}$, $\sigma_{\mathrm{RF}} = 0.05\unit{kg\,m^{-2}}$, $D_{\mathrm{RF}} = 1{,}700\unit{m}$ and $M_{\mathrm{unresolved}} = 0$. Reflector areal mass is an \texttt{UNRESOLVED} parameter in the legacy ledger; Row~1 is the lightest scanned value.}
+\label{tab:reflsens}
+\begin{tabular}{rrrrrr}
+\toprule
+$\sigma_{\mathrm{refl}}$ & Reflector mass & PV allow. & Capture basis & $\%$ of & Required PV DC \\
+($\mathrm{kg\,m^{-2}}$) & ($\mathrm{t}$) & ($\mathrm{t}$) & ($\mathrm{kg\,m^{-2}}$) & $0.240$ & ($\mathrm{kW\,kg^{-1}}$) \\
+\midrule
+$0.005$ & $41.4$ & $1{,}845.1$ & $0.2229$ & $92.9$ & $1.93$ \\
+$0.010$ & $82.8$ & $1{,}803.7$ & $0.2179$ & $90.8$ & $1.97$ \\
+$0.020$ & $165.6$ & $1{,}720.9$ & $0.2079$ & $86.6$ & $2.07$ \\
+$0.050$ & $413.9$ & $1{,}472.6$ & $0.1779$ & $74.1$ & $2.42$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lowering $\eta_{\mathrm{DC\to grid}}$ from the adopted $0.9490$ to a still-optimistic $0.8500$ expands the required capture area to $9.2424\unit{km^2}$, dropping the capture-basis ceiling by $9.9$ percentage points (from $92.9\,\%$ to $83.0\,\%$) and raising the required photovoltaic specific power from $1.93$ to $2.16\unit{kW\,kg^{-1}}$. Sweeping $\sigma_{\mathrm{refl}}$ across its four declared values ($0.005$ to $0.050\unit{kg\,m^{-2}}$) moves the ceiling nearly twice as far --- an $18.8$-point span from $92.9\,\%$ down to $74.1\,\%$ --- raising required specific power to $2.42\unit{kW\,kg^{-1}}$. Both adopted baseline settings sit near the permissive end of their axes, so no single ceiling value should be quoted without both parameters attached.
+
+The required specific power at the adopted ceiling row is $1.928\unit{kW\,kg^{-1}}$ ($1{,}927.96\unit{W\,kg^{-1}}$, rounded to $1.93\unit{kW\,kg^{-1}}$) of photovoltaic DC output ($3.5573\unit{GW}$) per kilogram of allocated photovoltaic assembly ($1{,}845.1\unit{t}$). Naming both numerator and denominator is indispensable because the identical operating point yields four distinct numbers depending on convention:
+\begin{equation}
+\underbrace{1.928}_{\substack{\text{PV DC over}\\ \text{PV allowance}}}
+\quad
+\underbrace{1.779}_{\substack{\text{PV DC over}\\ \text{2,000\,t boundary}}}
+\quad
+\underbrace{1.084}_{\substack{\text{grid power over}\\ \text{PV allowance}}}
+\quad
+\underbrace{1.000}_{\substack{\text{grid power over}\\ \text{2,000\,t boundary}}}
+\qquad \mathrm{kW\,kg^{-1}}.
+\label{eq:conventions}
+\end{equation}
+Pairs $(1.928, 1.084)$ and $(1.779, 1.000)$ differ exactly by the unrounded DC-bus-to-grid ratio $1.7787$, while the fourth entry is identically $2\unit{GW}/2{,}000\unit{t} = 1.000\unit{kW\,kg^{-1}}$ by construction. All four represent beginning-of-life, modelled-temperature requirements with no end-of-life degradation model established in the examined sources.
+
+Figure~\ref{fig:legacy} shows that the photovoltaic allowance declines linearly with transmitter-panel areal mass $\sigma_{\mathrm{RF}}$ and crosses zero inside the scanned domain. Rather than quoting counts of infeasible grid cells --- which depend arbitrarily on grid spacing --- the grid-independent diagnostic is the zero-crossing of Equation~\eqref{eq:ledger}:
+\begin{equation}
+\sigma_{\mathrm{RF}}^{\,0}
+ = \frac{M_{\mathrm{boundary}}(1-f_{\mathrm{unres}})
+        - \sigma_{\mathrm{refl}}A_{\mathrm{capture}}}
+        {\pi (D_{\mathrm{RF}}/2)^2}
+ = 0.86,\; 0.60,\; 0.33\unit{kg\,m^{-2}}
+\label{eq:crossing}
+\end{equation}
+at $f_{\mathrm{unres}} = 0$, $30$ and $60\,\%$ for $D_{\mathrm{RF}} = 1{,}700\unit{m}$ and $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$. At the competing $1{,}600\unit{m}$ diameter the crossings shift upward to $0.97$, $0.68$ and $0.38\unit{kg\,m^{-2}}$; setting $\sigma_{\mathrm{refl}} = 0$ at $1{,}700\unit{m}$ gives $0.88$, $0.62$ and $0.35\unit{kg\,m^{-2}}$. Above $\sigma_{\mathrm{RF}}^{\,0}$, the declared terms already exhaust $M_{\mathrm{boundary}}$ and leave no positive mass for the photovoltaic assembly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/legacy_allowance.pdf}
+\caption{Legacy photovoltaic mass allowance versus transmitter-panel areal mass $\sigma_{\mathrm{RF}}$ at $D_{\mathrm{RF}} = 1{,}700\unit{m}$, with reflector areal mass pinned at $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$, across three unresolved-mass fractions ($f_{\mathrm{unres}} = 0$, $30$ and $60\,\%$). The vertical axis label ``HCPV mass allowance'' denotes the photovoltaic mass allowance of Equation~\eqref{eq:allowance} in tonnes. Negative values are plotted without clipping because slope and zero-crossing ($\sigma_{\mathrm{RF}}^{\,0} = 0.86$, $0.60$ and $0.33\unit{kg\,m^{-2}}$) are the informative algebraic properties of the inequality.}
+\label{fig:legacy}
+\end{figure}
+
+\subsection{Conditional requirements surface for the 2026 revision}
+\label{sec:res-modern}
+
+For the 2026 Space Solar revision, the examined records establish neither a transmitter diameter nor an optical concentration ratio. We therefore evaluate a declared three-axis scan of $6 \times 7 \times 7 = 294$ cases over
+\begin{equation}
+\begin{aligned}
+D_{\mathrm{RF}} &\in \{500,\,750,\,1000,\,1250,\,1500,\,1700\}\unit{m},\\
+\sigma_{\mathrm{RF}} &\in \{0.05,\,0.10,\,0.20,\,0.30,\,0.50,\,1.00,\,2.00\}\unit{kg\,m^{-2}},\\
+f_{\mathrm{unres}} &\in \{0,\,10,\,20,\,30,\,40,\,50,\,60\}\,\%.
+\end{aligned}
+\label{eq:grid2026}
+\end{equation}
+The diameter axis brackets the $1$--$1.5\unit{km}$ geostationary array extent noted in \citet[description p.~7]{cashGB2563574A} (which is neither a circular transmitter diameter nor a 2026 specification) and extends above and below it. Its upper endpoint ($1{,}700\unit{m}$) numerically coincides with the legacy diameter without borrowing any legacy input; every 2026 figure at $1{,}700\unit{m}$ is computed solely from the 2026 mass target and power chain.
+
+Across the 34 scanned cells at $f_{\mathrm{unres}} = 0$ that leave a positive residual allowance, required photovoltaic specific power spans $1.37$ to $15.17\unit{kW\,kg^{-1}}$. The upper bound of this finite-grid range is strictly a sampling artefact: $15.17\unit{kW\,kg^{-1}}$ occurs at $D_{\mathrm{RF}} = 750\unit{m}$ and $\sigma_{\mathrm{RF}} = 2.00\unit{kg\,m^{-2}}$, where the residual is $86.6\unit{t}$ just below the allowance zero-crossing at $2.196\unit{kg\,m^{-2}}$. Required specific power diverges only in the continuous limit as positive residual allowance approaches zero; on any finite grid avoiding the pole, positive sampled values remain finite while non-positive cells are recorded as undefined.
+
+The grid-independent boundary is again the allowance zero-crossing:
+\begin{equation}
+\sigma_{\mathrm{RF}}^{\,0}
+ = \frac{M_{\mathrm{boundary}}(1-f_{\mathrm{unres}})}{\pi(D_{\mathrm{RF}}/2)^2},
+\qquad
+M_{\mathrm{boundary}} = \frac{650\unit{MW}}{0.67\unit{kW\,kg^{-1}}} = 970.15\unit{t}.
+\label{eq:crossing2026}
+\end{equation}
+At $f_{\mathrm{unres}} = 0$, Equation~\eqref{eq:crossing2026} gives $4.94$, $2.20$, $1.24$, $0.79$, $0.55$ and $0.43\unit{kg\,m^{-2}}$ across the six scanned diameters from $500$ to $1{,}700\unit{m}$. Sweeping $f_{\mathrm{unres}} = 0$, $30$ and $60\,\%$ gives $0.43$, $0.30$ and $0.17\unit{kg\,m^{-2}}$ at $D_{\mathrm{RF}} = 1{,}700\unit{m}$, compared with $0.55$, $0.38$ and $0.22\unit{kg\,m^{-2}}$ at $D_{\mathrm{RF}} = 1{,}500\unit{m}$.
+
+In contrast to the grid-dependent upper bound, the lower limit of required specific power is a grid-independent algebraic endpoint derived directly from the 2026 power chain. Multiplying the manufacturer-claimed intercepted solar power ($3.55\unit{GW}$) by the claimed photovoltaic efficiency ($0.37$) \citep[Table~1, p.~12]{desnz2026} gives a constant photovoltaic DC bus output across all 294 scan cells:
+\begin{equation}
+P_{\mathrm{PV,DC}} = 3.55\unit{GW} \times 0.37 = 1.3135\unit{GW}.
+\label{eq:pvdc2026}
+\end{equation}
+Propagating $1.3135\unit{GW}$ through the remaining published 2026 stages --- DC-to-RF and antenna emission ($0.69$), atmospheric transmission ($0.98$), rectenna collection ($0.77$) and conversion/delivery ($0.95$) --- yields $649.710\unit{MW}$, matching the published $650\unit{MW}$ within a $0.04\,\%$ rounding difference. With unresolved mass and all other deductions held at zero, letting transmitter mass vanish ($\sigma_{\mathrm{RF}}\pi(D_{\mathrm{RF}}/2)^2 \to 0$) yields the zero-deduction algebraic endpoint:
+\begin{equation}
+\frac{P_{\mathrm{PV,DC}}}{M_{\mathrm{boundary}}}
+ = \frac{1.3135\unit{GW}}{970.15\unit{t}} = 1.3539\unit{kW\,kg^{-1}} \approx 1.35\unit{kW\,kg^{-1}}.
+\label{eq:floor2026}
+\end{equation}
+This endpoint is attained in the algebraic model only at zero transmitter mass and zero other deductions; no sampled grid point attains it (the lightest cell, $D_{\mathrm{RF}} = 500\unit{m}$ at $\sigma_{\mathrm{RF}} = 0.05\unit{kg\,m^{-2}}$, sits at $1.3678\unit{kW\,kg^{-1}}$). Non-attainment on the sampled grid establishes no hardware feasibility verdict.
+
+Every figure from the 2026 surface carries four cumulative conditionalities: (i) its mass boundary is claim-derived from two manufacturer values not verified by \citet{desnz2026}; (ii) the quoted range holds $f_{\mathrm{unres}} = 0$; (iii) no reflector mass term is deducted (reflecting absent source data rather than a finding that the design lacks reflectors); and (iv) the residual is allocated over an unspecified photovoltaic assembly because the legacy 4-sun concentration may not be borrowed across revisions.
+
+\subsection{Geostationary eclipse energy and capacity-factor readings}
+\label{sec:res-eclipse}
+
+All eclipse durations and energy deficits below are computed by numerical seasonal quadrature for a declared circular equatorial geostationary orbit: orbital radius $42{,}164.169\unit{km}$ ($35{,}786.032\unit{km}$ altitude above the WGS-84 equatorial radius $6{,}378.137\unit{km}$), inclination $0\degree$, solar angular radius $0.26667\degree$, obliquity $23.4393\degree$ (IAU~2006) and tropical year $365.2422\unit{d}$ integrated using the synodic rate of $360\degree$ per solar day. No inclined or drifting orbit is covered, and applying this geostationary geometry to the 2026 architecture is a scenario choice rather than a verified 2026 orbital specification. Conditional availability fractions divide the integrated tropical-year umbral hours by a standard $8{,}760$-hour accounting year.
+
+Under this declared geometry, full umbra totals $77.1625\unit{h\,yr^{-1}}$ ($77.2\unit{h\,yr^{-1}}$), the maximum single umbral pass lasts $67.4464\unit{min}$ ($67.4\unit{min}$), and maximum first-to-last penumbral contact lasts $71.7628\unit{min}$ ($71.8\unit{min}$; $87.55\unit{h\,yr^{-1}}$ total). Independent Simpson quadrature at $N = 2{,}000$ and $N = 4{,}000$ panels confirms convergence to better than $5\times10^{-5}\unit{h}$.
+
+Printed slide~32 (PDF page~33) of \citet{cash2023csar} attaches a ``$99.7\,\%$ factor'' to the geostationary $2\unit{GW}$ / $2{,}000\unit{t}$ row without specifying its denominator or energy-storage assumptions. Because capacity factor (delivered energy divided by rated power times elapsed time) coincides with time availability only under constant-rated delivery, four conditional readings of $99.7\,\%$ remain open (Table~\ref{tab:availability}). Reading~A1 (whole year, no storage) is arithmetically excluded by the computed $77.2\unit{h\,yr^{-1}}$ umbral duration, which caps geometric illumination at $1 - 77.1625/8{,}760 = 0.99119 < 0.997$. That exclusion constrains one interpretation of a metric under our declared orbit; it is not an engineering verdict on the satellite design. Reading~A4 achieves $99.7\,\%$ without storage only by excluding full umbra from the denominator ($8{,}683$ non-umbral hours), leaving penumbral intervals inside the denominator and omitting eclipse delivery from the metric.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Four conditional readings of the $99.7\,\%$ capacity factor stated in \citet[printed slide~32]{cash2023csar}, evaluated against the declared circular equatorial geostationary umbral duration ($77.1625\unit{h\,yr^{-1}}$ over an $8{,}760$-hour accounting year). Only A4 modifies the denominator. Exclusion of A1 constrains an interpretation of the metric under the declared orbit and is not a design feasibility verdict.}
+\label{tab:availability}
+\begin{tabular}{p{2.9cm}p{2.3cm}p{2.0cm}p{6.0cm}}
+\toprule
+Reading & Denominator & Storage & Conditional interpretation \\
+\midrule
+A1: whole year, no storage & $8{,}760\unit{h}$ & None & Arithmetically excluded: full umbra ($77.2\unit{h\,yr^{-1}}$) caps geometric illumination at $0.99119 < 0.997$. \\
+A2: storage covers shortfall & $8{,}760\unit{h}$ & $50.9\unit{h\,yr^{-1}}$ & Storage supplies the excess of umbra over the $26.3\unit{h\,yr^{-1}}$ allowed outage; storage mass and siting unresolved. \\
+A3: storage covers all umbra & $8{,}760\unit{h}$ & $77.2\unit{h\,yr^{-1}}$ & Storage bridges every umbral eclipse; the remaining $0.3\,\%$ represents non-eclipse outages. \\
+A4: non-umbral denominator & $8{,}683\unit{h}$ & None & Evaluates non-umbral time only (penumbral partial occultation remains inside); says nothing about eclipse delivery. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sections~1.2 (printed p.~8) and~5.2.3 (printed p.~35) of \citet{fn2021engfeas} describe a 70-minute equinoctial interruption in power transmission. This passage concerns a transmission interruption rather than an energy-storage specification, and it specifies no storage mass, siting, efficiency or reserve. Although $70\unit{min}$ falls numerically between the computed $67.4\unit{min}$ maximum umbral pass and $71.8\unit{min}$ first-to-last contact, those duration endpoints cannot decide storage sufficiency because photovoltaic output declines continuously across the penumbral transition rather than dropping to zero at first contact. Evaluating sufficiency requires integrating the energy deficit at the grid-delivered electrical node:
+\begin{equation}
+E_{\mathrm{deficit}} = \int \max\!\left(P_{\mathrm{required}}
+  - P_{\mathrm{available}}(t),\,0\right)\mathrm{d}t.
+\label{eq:deficit}
+\end{equation}
+Because no penumbral irradiance profile $P_{\mathrm{available}}(t)$ is modelled here, Equation~\eqref{eq:deficit} is not evaluated and no verdict on storage sufficiency is offered.
+
+We therefore report delivered-energy lower bounds at the grid-delivered node for a \emph{single maximum umbral pass} ($67.4464\unit{min} = 1.1241\unit{h}$): $2.248\unit{GWh}$ for the $2\unit{GW}$ legacy architecture and $0.731\unit{GWh}$ for the $650\unit{MW}$ 2026 architecture. These single-pass figures must not be confused with annual umbral totals, which are $68.64\times$ larger ($154.3\unit{GWh\,yr^{-1}}$ legacy and $50.2\unit{GWh\,yr^{-1}}$ for 2026 under reading~A3; $101.8$ and $33.1\unit{GWh\,yr^{-1}}$ under reading~A2). Under ideal constant-rated assumptions, both single-pass figures are strict lower bounds on full-eclipse energy demand and on installed storage capacity because they omit penumbral shoulders, round-trip conversion losses, depth-of-discharge limits and operational reserves.
+
+\subsection{Technology evidence register and patent-family scope}
+\label{sec:res-tech}
+
+Fourteen subsystem inputs --- twelve assumed technologies plus two aggregate published figures (the $0.240\unit{kg\,m^{-2}}$ whole-satellite areal mass and an installed rectenna areal mass) --- were classified against an internal evidence hierarchy drawing on the four architecture documents together with additional hash-pinned holdings, principally the phased-array patent family (all 14 rows are tabulated in Appendix~\ref{sec:appendix-entries}). Eight entries are classed \texttt{FUTURE\_MODELLED} (modelled concepts or claimed aggregate projections rather than demonstrations at target scale), five are \texttt{UNVERIFIED\_BACKGROUND} (contextual descriptions contributing no quantitative input to any calculation), and one is \texttt{NAMED\_IN\_SOURCE} (the AzurSpace CP44 cell named on printed slide~15 of \citealp{cash2023csar}, establishing which device is assumed without establishing space qualification or life performance under $500\times$ concentration). Five entries record a source locator (four in \citealp{cash2023csar} and one in the patent family) while nine record none. No entry sits in an evidence class supporting present hardware closure.
+
+Two entries --- conventional flown flexible solar blankets and standard printed patch arrays --- are flagged as forbidden analogues. Regardless of their flight or manufacturing maturity (neither was audited from primary datasheets here), hardware built for one-sun blankets or standard rigid patches is not valid evidence for a $500\times$ concentrating assembly or a kilometre-scale gossamer retrodirective phased array. As with the parameter ledger, this register characterises a bounded evidence collection rather than the physical status of hardware: it does not conclude that any component is unqualified, unbuilt or unfeasible, nor is the count of \texttt{FUTURE\_MODELLED} entries used to argue against closure.
+
+The most detailed primary technical disclosure examined in the register is the phased-array patent family \citep{cashGB2563574A,cashEP3635817B1,cashCN110998976B}. A page-by-page visual read of the Great Britain specification \citep{cashGB2563574A} across its complete description (printed pp.~1--22) and complete claim set (Claims~1--51, ending on printed p.~30; confirmed by the Section~17 search report) records a typical $1$--$1.5\unit{km}$ geostationary array X, Y, Z dimension (description p.~7), a $5.8\unit{GHz}$ ISM-band embodiment (description p.~14) and $360\degree$ beam steering about the array axis (description p.~17 and Claim~17). Across description pp.~1--22 and Claims~1--51, that bounded visual read found no numerical satellite mass, total delivered electrical power, specific power or mass per unit power. Two near-misses are noted explicitly: Claim~36 refers qualitatively to delivering ``sufficient power to be fed into the national electricity grid'' without stating a figure, and description p.~7 quotes an ``ideal/safe $230\unit{W\,m^{-2}}$ ground peak intensity'', which is a beam power density rather than a satellite mass or total delivered power.
+
+Two scope limits govern this patent finding. First, the negative applies solely to the Great Britain member \citep{cashGB2563574A}. The European grant \citep{cashEP3635817B1} has 15 granted claims (with no counterpart to GB Claim~36) and was not read in full; the Chinese grant \citep{cashCN110998976B} enumerates 51 claims, but its historical readings derived from machine translation rather than a verified original-language technical audit. Accordingly, no negative finding is asserted for either the EP or CN member. Second, the GB read was a visual inspection of rendered pages rather than an exhaustive automated search over the extracted text layer, and therefore remains open to independent machine verification. Regardless, a patent specification discloses a design concept rather than flight-qualified hardware, so the entry remains \texttt{FUTURE\_MODELLED}.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\subsection{Why an under-determined chain and algebraic ceilings frame the problem}
+\label{sec:withdrawn}
+
+The central quantitative lesson of the legacy audit is not that published aggregate numbers can be made consistent, but that they are under-determined in a precise, checkable way. Five stage efficiencies and one grid power fix only the single product in Equation~\eqref{eq:product}, leaving a one-parameter family of compatible capture areas and terminal efficiencies bounded below by $A_{\mathrm{capture}} \ge 7.856\unit{km^2}$. Every area-dependent budget figure moves continuously along that family, and our adopted capture area sits close to its permissive end ($\eta_{\mathrm{DC\to grid}} = 94.90\,\%$).
+
+Expressing subsystem requirements as optimistic algebraic ceilings at $M_{\mathrm{unresolved}} = 0$ directly reflects the structure of the examined evidence. Because fixed subsystem masses, unresolved structural/margin allocations and reflector areal mass lack matched assignments in the examined records, forward mass summation cannot separate architecture properties from analyst assumptions. Setting unpopulated terms to their most favourable values converts an unanswerable forward question (``what does this spacecraft weigh?'') into an answerable inverse question (``what must the photovoltaic assembly achieve if every unpriced term were free?''). At fixed geometry, efficiencies, areal masses and a disjoint accounting partition, adding any strictly positive previously uncharged mass strictly reduces the photovoltaic allowance and strictly raises the required specific power while the allowance remains positive. No hardware judgement is offered here; assessing whether real assemblies can meet $1.93\unit{kW\,kg^{-1}}$ (legacy ceiling) or $1.35\unit{kW\,kg^{-1}}$ (2026 zero-deduction endpoint) requires primary subsystem test data on matched accounting boundaries.
+
+\subsection{Withdrawn forward mass-model comparison and evidence that would close the budget}
+\label{sec:what-changes}
+
+An earlier exploratory phase of this project evaluated an uncalibrated forward mass model that yielded higher spacecraft masses than published targets across four space-based solar power architectures. Because subsystem accounting boundaries were neither frozen from primary evidence nor calibrated against reference hardware, discrepancies between model outputs and published figures could not be cleanly apportioned between modelling assumptions and source claims. That forward mass-model comparison is withdrawn as an architecture-specific feasibility verdict in either direction, and none of its mass figures is restated or relied upon here.
+
+Four specific public disclosures would materially narrow the uncertainties mapped in this study, listed in order of structural impact:
+\begin{enumerate}
+\item A published legacy capture area or terminal DC-to-grid efficiency would close Equation~\eqref{eq:chain} and eliminate the one-parameter family of Table~\ref{tab:etasens}.
+\item A revision-matched, disjoint subsystem mass ledger populating $M_{\mathrm{fixed}}$ would replace the zero-deduction ceiling with an engineering allowance whenever it establishes positive mass not already embedded inside the charged photovoltaic, reflector or transmitter assemblies.
+\item Published transmitter diameter and optical concentration specifications for the 2026 Space Solar revision would remove the declared diameter scan and enable panel-area accounting without cross-revision borrowing.
+\item A time-resolved penumbral irradiance and receiver model would allow Equation~\eqref{eq:deficit} to be integrated directly, enabling quantitative evaluation of eclipse-storage sizing beyond umbral lower bounds.
+\end{enumerate}
+
+\subsection{Methodological and corpus limitations}
+\label{sec:limits}
+
+Six principal limitations bound the scope of this work:
+\begin{itemize}
+\item \textbf{Bounded source scope.} Parameter non-findings reflect examined passages and records of the four-document architecture survey for the two large-scale revisions (plus pinned patent holdings in the technology register). They do not certify document-wide absence across unread sections, nor do they exhaust the broader engineering literature; near-miss component tables in \citet[pp.~63--64]{desnz2026} and \citet[slide~19]{cash2023csar} are excluded strictly on revision-matching and disjointness grounds.
+\item \textbf{Tier-4 and indirect primary dependence.} The five legacy stage efficiencies, AM0 constant and $0.240\unit{kg\,m^{-2}}$ sunlight-area mass derive from a conference slide deck \citep{cash2023csar} with an unresolved whole-satellite accounting boundary, while the $2{,}000\unit{t}$ mass estimate reaches this study indirectly through \citet{fn2021engfeas} citing the paywalled, unobtained \citet{cash2019acta}.
+\item \textbf{Selected scenario inputs and adopted partition.} Legacy capture area ($8.2784\unit{km^2}$) is a selected scenario assumption rather than a published datum, the 2026 capture area borrows the legacy $1{,}365\unit{W\,m^{-2}}$ constant, and disjointness between $M_{\mathrm{fixed}}$, $M_{\mathrm{unresolved}}$ and the areal assemblies is adopted by construction.
+\item \textbf{Unverified 2026 manufacturer claims.} All 2026 calculations inherit manufacturer-claimed values reported without independent verification in \citet[pp.~11--13]{desnz2026}; $970.15\unit{t}$ is a claim-derived arithmetic target rather than an audited mass.
+\item \textbf{Idealised eclipse bounds.} Eclipse integrals assume a circular equatorial geostationary orbit and evaluate umbral durations only; omitting penumbral partial occultation and storage efficiency prevents any storage-sufficiency verdict.
+\item \textbf{No feasibility verdict.} Neither the algebraic ceilings, the zero-crossings nor the technology-register classifications establish that either architecture is physically achievable or physically impossible.
+\end{itemize}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Inverting published aggregate power and mass claims into conditional requirements maps clarifies exactly what the examined public record constrains and where subsystem closure remains open:
+
+\begin{enumerate}
+\item \textbf{Under-determined legacy chain and non-circular capture-area floor.} The five published legacy efficiencies yield $q_{\mathrm{rect}} = 254.5818\unit{W\,m^{-2}}$ at $S = 1{,}365\unit{W\,m^{-2}}$, fixing only $A_{\mathrm{capture}}\eta_{\mathrm{DC\to grid}} = 7{,}856{,}021\unit{m^2}$. Requiring $\eta_{\mathrm{DC\to grid}} \le 1$ implies a selection-independent floor $A_{\mathrm{capture}} \ge 7.856\unit{km^2}$ under matched premises. Adopting $A_{\mathrm{capture}} = 8.2784\unit{km^2}$ sits $5.4\,\%$ above this floor and implies $\eta_{\mathrm{DC\to grid}} = 94.90\,\%$.
+\item \textbf{Conditional legacy ceiling, dual sensitivity and accounting conventions.} At $D_{\mathrm{RF}} = 1{,}700\unit{m}$, $\sigma_{\mathrm{refl}} = 0.005\unit{kg\,m^{-2}}$, $\sigma_{\mathrm{RF}} = 0.05\unit{kg\,m^{-2}}$ and $M_{\mathrm{unresolved}} = 0$, the optimistic algebraic photovoltaic ceiling is $1{,}845.1\unit{t}$ ($0.8915\unit{kg\,m^{-2}}$ of panel, $0.2229\unit{kg\,m^{-2}}$ of capture area, $92.9\,\%$ of the $0.240\unit{kg\,m^{-2}}$ published figure; $1{,}858.1\unit{t}$ at the competing $1{,}600\unit{m}$ diameter), closing exactly against $2{,}000\unit{t}$ as $92.256\,\% + 7.744\,\% = 100\,\%$. This ceiling drops to $83.0\,\%$ ($2.16\unit{kW\,kg^{-1}}$) at $\eta_{\mathrm{DC\to grid}} = 0.85$ and to $74.1\,\%$ ($2.42\unit{kW\,kg^{-1}}$) at $\sigma_{\mathrm{refl}} = 0.050\unit{kg\,m^{-2}}$. The four specific-power conventions ($1.928$, $1.779$, $1.084$ and $1.000\unit{kW\,kg^{-1}}$) describe one operating point separated by the $1.7787$ DC-bus-to-grid ratio. Allowance zero-crossings occur at $\sigma_{\mathrm{RF}}^{\,0} = 0.86$, $0.60$ and $0.33\unit{kg\,m^{-2}}$ for $f_{\mathrm{unres}} = 0$, $30$ and $60\,\%$.
+\item \textbf{2026 conditional surface and grid-independent endpoints.} For the 2026 claim-derived target ($970.15\unit{t}$), the finite-grid span $1.37$--$15.17\unit{kW\,kg^{-1}}$ reflects grid truncation near the $2.196\unit{kg\,m^{-2}}$ pole at $750\unit{m}$. The grid-independent quantities are the zero-crossings $\sigma_{\mathrm{RF}}^{\,0} = 4.94, 2.20, 1.24, 0.79, 0.55, 0.43\unit{kg\,m^{-2}}$ across $500$--$1{,}700\unit{m}$ at $f_{\mathrm{unres}} = 0$ ($0.43$, $0.30$ and $0.17\unit{kg\,m^{-2}}$ at $1{,}700\unit{m}$ for $0$, $30$ and $60\,\%$) and the zero-deduction endpoint $1.3135\unit{GW}/970.15\unit{t} = 1.35\unit{kW\,kg^{-1}}$ ($1.3539\unit{kW\,kg^{-1}}$ exact), which no sampled point attains.
+\item \textbf{Eclipse lower bounds and metric ambiguity.} Under circular equatorial geostationary geometry ($77.2\unit{h\,yr^{-1}}$ umbra; $67.4\unit{min}$ maximum pass), single-pass ideal umbral deficits at the grid node are $2.248\unit{GWh}$ (legacy; $154.3\unit{GWh\,yr^{-1}}$ annual) and $0.731\unit{GWh}$ (2026; $50.2\unit{GWh\,yr^{-1}}$ annual). The whole-year no-storage reading of $99.7\,\%$ capacity factor is arithmetically excluded by the $0.99119$ geometric ceiling, while storage sufficiency remains open without evaluating the penumbral energy integral.
+\item \textbf{Bounded evidence state.} Across the 48-entry parameter ledger (18 unresolved, 2 conflicting) and 14-entry technology register (8 \texttt{FUTURE\_MODELLED}, 5 \texttt{UNVERIFIED\_BACKGROUND}, 1 \texttt{NAMED\_IN\_SOURCE}; GB-only patent negative across description pp.~1--22 and Claims~1--51), the examined public records permit conditional requirements maps but do not establish a matched subsystem mass budget or present hardware closure for either large-scale revision.
+\end{enumerate}
+
+\section{Data, Source and Code Availability}
+\label{sec:availability}
+
+All software, frozen tabular outputs, verification scripts and manuscript sources for this study are archived in the standalone open-source repository \texttt{sbsp-public-evidence-requirements} (release \texttt{v1.0.0}; Apache License~2.0; archival Zenodo DOI assigned upon public release via GitHub--Zenodo integration). The repository provides the Python package implementing the revision-isolated target ledgers, requirements maps, eclipse-availability readings and technology register, together with all frozen CSV and JSON outputs (392 legacy cases, 294 2026 cases, 48 parameter-ledger rows, 14 technology-register rows, availability readings, storage scenarios, eclipse closure data and summary JSON). It also ships a zero-dependency standard-library verification script (\texttt{verify\_all\_claims.py}) that independently recomputes every legacy and 2026 grid row, checks Simpson quadrature convergence of both umbral and penumbral geostationary eclipse integrals to $<5\times10^{-5}\unit{h}$, and verifies SHA-256 checksums across all artefacts. The regression test suite, portable dependency lockfile (\texttt{requirements.portable.txt}), LaTeX source, bibliography and vector figure are included in the same release.
+
+No third-party or paywalled source PDFs are redistributed in the repository. Every acquired public report, presentation and patent specification is identified in the bibliography by URL and exact SHA-256 digest so readers can retrieve the identical bytes independently and verify every quoted locator. Analysis execution requires no network access and no restricted credentials.
+
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baxter et~al.(2026)Baxter, Ward, and White]{desnz2026}
+Lewis Baxter, Kate Ward, and Sam White.
+\newblock Feasibility of small-scale space based solar power (SBSP) systems for early market adoption: Final report.
+\newblock Technical Report RAF036/2425, Frazer-Nash Consultancy, in partnership with Space Solar Engineering Ltd and Imperial College London, for the UK Department for Energy Security and Net Zero, February 2026.
+\newblock URL \url{https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf}.
+\newblock Crown copyright 2026, Open Government Licence v3.0. Hash-pinned SHA-256 \texttt{22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908}. Source of the ``Space Solar large-scale'' $650\unit{MW}$ column (Table~1, p.~12) and verification/definitional caveats (pp.~11 and~13).
+
+\bibitem[Cash(2018)]{cashGB2563574A}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same.
+\newblock UK Patent Application GB~2563574~A (application 1708945.9, filed 5~June 2017, published 26~December 2018; applicant International Electric Company Limited), 2018.
+\newblock Hash-pinned SHA-256 \texttt{7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978}. Visually read across description pp.~1--22 and Claims~1--51 (pp.~23--30): records $1$--$1.5\unit{km}$ geostationary array X, Y, Z extent (p.~7), $230\unit{W\,m^{-2}}$ ground peak intensity (p.~7), $5.8\unit{GHz}$ ISM embodiment (p.~14), $360\degree$ beam steering (p.~17, Claim~17) and qualitative grid-power wording (Claim~36); no numerical satellite mass, total delivered electrical power, specific power or mass per unit power located in that bounded read.
+
+\bibitem[Cash(2019)]{cash2019acta}
+Ian Cash.
+\newblock {CASSIOPeiA} --- a new paradigm for space solar power.
+\newblock \emph{Acta Astronautica}, 159:170--178, 2019.
+\newblock Paywalled; not obtained. Listed for corpus transparency because \citet[p.~16]{fn2021engfeas} indirectly attributes the legacy $2{,}000\unit{t}$ / $2\unit{GW}$ estimate to this paper. No numerical claim here is cited directly to this unobtained primary.
+
+\bibitem[Cash(2022a)]{cashEP3635817B1}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same --- European family member.
+\newblock European Patent Specification EP~3635817~B1 (granted 1~June 2022; European Patent Office), 2022.
+\newblock Hash-pinned SHA-256 \texttt{807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6}. Family member with 15 granted claims (no counterpart to GB Claim~36); not read in full; no negative finding asserted.
+
+\bibitem[Cash(2022b)]{cashCN110998976B}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same --- Chinese family member.
+\newblock Chinese Invention Patent CN~110998976~B (granted 11~March 2022; China National Intellectual Property Administration), 2022.
+\newblock Hash-pinned SHA-256 \texttt{e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1}. Enumerates 51 claims; historical readings came from machine translation; no original-language negative finding asserted.
+
+\bibitem[Cash(2023)]{cash2023csar}
+Ian Cash.
+\newblock {CASSIOPeiA} solar power satellite: Dispatchable green energy from space.
+\newblock Presentation, Cambridge Society for the Application of Research (CSAR), 1~May 2023.
+\newblock DOI \texttt{10.13140/RG.2.2.21101.67044}; URL \url{https://spaceenergyinitiative.org.uk/wp-content/uploads/2023/05/CASSIOPeiASolarPowerSatellite-DispatchableGreenEnergyfromSpace-CSAR01-05-2023.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{3bd1dd8d39c56527bc653badec28f7b54efeb9fcf9bfabdd10f035e66e856873}. Printed slide~15 (PDF p.~16) states the five stage efficiencies, AM0 $1{,}365\unit{W\,m^{-2}}$, $500\times$ concentration, AzurSpace CP44 cell and $0.240\unit{kg\,m^{-2}}$ sunlight-area mass; printed slide~28 states $1.7\unit{km}$ (GEO) and 4-sun concentration; printed slide~32 states $99.7\,\%$ capacity factor; printed slide~19 states bulk material mass per gigawatt baseload.
+
+\bibitem[{Frazer-Nash Consultancy}(2020)]{fn2021engfeas}
+{Frazer-Nash Consultancy}.
+\newblock Space based solar power as a contributor to net zero --- phase 1: Engineering feasibility report.
+\newblock Technical Report FNC~004456-51057R, Issue~1.0, Frazer-Nash Consultancy, for the UK Department for Business, Energy and Industrial Strategy (BEIS), December 2020.
+\newblock URL \url{https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410}. Printed p.~10 states grid delivery and $2.45\unit{GHz}$; Section~3.2 (printed p.~16) states $2{,}000\unit{t}$ for $2\unit{GW}$ and $1.6\unit{km}$ antenna citing \citet{cash2019acta}; Table~2 (printed p.~19) states $1\unit{kW\,kg^{-1}}$; Sections~1.2 (p.~8) and~5.2.3 (p.~35) describe the 70-minute equinoctial transmission interruption.
+
+\bibitem[{Frazer-Nash Consultancy}(2021)]{fn2021execsum}
+{Frazer-Nash Consultancy}.
+\newblock Space based solar power: De-risking the pathway to net zero --- executive summary.
+\newblock Technical report, Frazer-Nash Consultancy, for the UK Department for Business, Energy and Industrial Strategy (BEIS), September 2021.
+\newblock URL \url{https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e}. Printed p.~14 confirms $2\unit{GW}$ grid delivery; printed p.~15 states $2{,}000\unit{t}$ mass, $1.7\unit{km}$ transmitter diameter and $6.7\times13\unit{km}$ elliptical rectenna geometry.
+
+\bibitem[{Frazer-Nash Consultancy}(2022)]{fn2022costbenefit}
+{Frazer-Nash Consultancy}.
+\newblock Study on cost-benefit analysis of space-based solar power (SBSP) generation for terrestrial energy needs: Final report.
+\newblock Technical Report 014843-101, 53886R Issue~1.0 (ESA contract 4000137390/22/NL/GLC), Frazer-Nash Consultancy, for the European Space Agency, August 2022.
+\newblock URL \url{https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1}. Member of the five-document public-source corpus; supplies programme context and no audited aggregate parameter.
+
+\end{thebibliography}
+
+\appendix
+\section{Parameter Ledger and Technology Evidence Register}
+\label{sec:appendix-entries}
+
+To ensure that every count in Sections~\ref{sec:ledger} and~\ref{sec:res-tech} is directly recountable from this document, Tables~\ref{tab:param-ledger} and~\ref{tab:tech-register} present the complete 48-entry parameter ledger and 14-entry technology evidence register (machine-readable CSV copies with canonical field keys are archived in the companion repository). Source codes denote the cited documents: DESNZ26 refers to \citet{desnz2026}, CASH23 to \citet{cash2023csar}, FN20 to \citet{fn2021engfeas}, and FN21 to \citet{fn2021execsum}. Patent code PAT refers to \citet{cashGB2563574A} (with family members \citealp{cashEP3635817B1,cashCN110998976B}, GB-only negative). An unresolved entry denotes an assignment absent from the examined records for the target large-scale revision, not certified document-wide absence. A future-modelled entry records a modelled concept or projection rather than a hardware-maturity verdict.
+
+\subsection{Parameter and evidence ledger (48 entries)}
+
+Provenance totals across the 48 entries are 23 direct source values, 18 unresolved parameters, 3 quantities derived from direct values, 2 conflicting published parameters, 1 selected scenario assumption, and 1 parameter derived from that assumption.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{1.0cm}p{3.65cm}p{2.65cm}p{2.1cm}p{1.4cm}p{3.4cm}}
+\caption{Complete 48-entry parameter and evidence ledger across both architecture revisions (20 entries for 2026 Space Solar; 28 entries for legacy CASSIOPeiA-class).}
+\label{tab:param-ledger}\\
+\toprule
+Rev. & Parameter & Value & Provenance & Source & Locator / formula \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\emph{Table~\ref{tab:param-ledger} (continued).}}\\
+\toprule
+Rev. & Parameter & Value & Provenance & Source & Locator / formula \\
+\midrule
+\endhead
+2026 & Atmospheric transmission & $0.98$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Availability basis & \emph{not stated} & Unresolved & None & --- \\
+2026 & Capture area & $2.6007\times10^6\unit{m^2}$ & Derived (direct) & Derived & $3.55\unit{GW}/1365\unit{W\,m^{-2}}$ \\
+2026 & Conversion \& delivery eff. & $0.95$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & DC-to-RF \& antenna eff. & $0.69$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & End-of-life efficiency & \emph{not stated} & Unresolved & None & --- \\
+2026 & Carrier frequency & $5.8\unit{GHz}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & HCPV assembly areal mass & \emph{not stated} & Unresolved & None & --- \\
+2026 & Illumination taper & \emph{not stated} & Unresolved & None & --- \\
+2026 & Implied platform mass & $970{,}149\unit{kg}$ & Derived (direct) & Derived & $650\unit{MW}/0.67\unit{kW\,kg^{-1}}$ \\
+2026 & Incident solar power & $3.55\unit{GW}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Mass boundary definition & \emph{not stated} & Unresolved & None & --- \\
+2026 & Peak delivered power & $650\unit{MW}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Photovoltaic efficiency & $0.37$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Rectenna collection eff. & $0.77$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Rectenna diameter & $6{,}700\unit{m}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & RF panel areal mass & \emph{not stated} & Unresolved & None & --- \\
+2026 & Specific power & $0.67\unit{kW\,kg^{-1}}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & System concentration & \emph{not stated} & Unresolved & None & --- \\
+2026 & Transmitter diameter & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Beam capture efficiency & $0.82$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Capture area & $8.2784\times10^6\unit{m^2}$ & Selected assumpt. & Derived & Selected; $11.3000\unit{GW}$ at AM0 \\
+Legacy & DC-to-RF efficiency & $0.85$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Delivered grid power & $2\unit{GW}$ & Direct & FN20 & Sec.~2.1, p.~10; FN21 p.~14 \\
+Legacy & Design margin fraction & \emph{not stated} & Unresolved & None & --- \\
+Legacy & End-of-life efficiency & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Final DC-to-grid eff. & $0.9490$ & Derived (assumpt.) & Derived & $P_{\mathrm{grid}}/(A_{\mathrm{capture}}q_{\mathrm{rect}})$ \\
+Legacy & Carrier frequency & $2.45\unit{GHz}$ & Direct & FN20 & Sec.~3.1.4, p.~10 \\
+Legacy & HCPV assembly areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Illumination taper & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Local PV-to-RF integration & $1$ (co-planar) & Direct & CASH23 & Printed slide~28 \\
+Legacy & Mass boundary definition & \emph{not stated} & Unresolved & FN20 & Boundary contents unstated \\
+Legacy & Microscale concentration & $125\times$ & Derived (direct) & Derived & $500 / 4$ \\
+Legacy & Optical efficiency & $0.799$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Peak ground power density & $230; 240; 245\unit{W\,m^{-2}}$ & Conflicting & Multiple & FN20 p.~10; FN21 pp.~15, 17 \\
+Legacy & Photovoltaic efficiency & $0.394$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Platform mass boundary & $2{,}000\unit{t}$ & Direct & FN20 & Sec.~3.2, p.~16 (via Cash 2019) \\
+Legacy & Rectenna geometry & $6.7\times13\unit{km}$ ellipse & Direct & FN21 & Printed p.~15 \\
+Legacy & Redundancy factor & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Reflector areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & RF panel areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & RF-to-DC efficiency & $0.85$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Station-keeping reserve & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Structure areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & System concentration & $4$ suns & Direct & CASH23 & Printed slide~28 \\
+Legacy & Total concentration ratio & $500\times$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Transmitter diameter & $1{,}600; 1{,}700\unit{m}$ & Conflicting & Multiple & FN20 p.~16 vs.\ FN21 p.~15 / CASH23 sl.~28 \\
+Legacy & Whole-satellite areal mass & $0.240\unit{kg\,m^{-2}}$ & Direct & CASH23 & Printed slide~15 (sunlight basis) \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Technology evidence register (14 entries)}
+
+Class totals across the 14 entries are 8 future-modelled, 5 unverified-background and 1 named-in-source entries. Five entries carry a source locator, 9 carry none, and 2 are flagged \textbf{F} (forbidden analogue). None sits in an evidence class supporting present hardware closure.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{3.4cm}p{1.2cm}p{2.3cm}p{1.4cm}p{0.4cm}p{5.5cm}}
+\caption{Complete 14-entry technology evidence register (12 technologies and 2 aggregate published figures).}
+\label{tab:tech-register}\\
+\toprule
+Input & Subsys. & Evidence class & Locator & F & Classification basis and boundary \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\emph{Table~\ref{tab:tech-register} (continued).}}\\
+\toprule
+Input & Subsys. & Evidence class & Locator & F & Classification basis and boundary \\
+\midrule
+\endhead
+AzurSpace CP44 triple-junction cell & HCPV & Named in source & Backed & & CASH23 printed slide~15 names the assumed cell; qualification and life performance under $500\times$ concentration not retrieved here. \\
+Conventional flown flexible blanket & HCPV & Unverified bkgd. & Unlocated & \textbf{F} & Background only; one-sun flexible blanket is not evidence for a $500\times$ concentrating assembly. \\
+Caltech HCPV demonstration & HCPV & Unverified bkgd. & Unlocated & & Background only; no primary measurement report retrieved or used numerically. \\
+CASSIOPeiA 4-sun concentration & HCPV & Future modelled & Backed & & CASH23 printed slide~28 states 4-sun system concentration for described concept; no built article. \\
+CASSIOPeiA $125\times$ microscale HCPV & HCPV & Future modelled & Backed & & CASH23 printed slide~15 states $500\times$ total ($500/4 = 125\times$ microscale); modelled optical stage. \\
+CASSIOPeiA conical film reflector & HCPV & Future modelled & Unlocated & & Described conical film concentrator; no areal mass or lifetime established in examined records. \\
+ASTRAL ultrathin radiation shield & HCPV & Future modelled & Unlocated & & Concept-level radiation shielding; no numerical value enters any calculation. \\
+Whole-satellite areal mass ($0.240$) & All & Future modelled & Backed & & CASH23 printed slide~15 states $0.240\unit{kg\,m^{-2}}$ (sunlight); aggregate projection without subsystem ledger. \\
+Solid-state GaN amplifiers ($2.45$/$5.8$) & RF & Unverified bkgd. & Unlocated & & Background only; no datasheet or billion-element space qualification record retrieved. \\
+Printed patch array panel & RF & Unverified bkgd. & Unlocated & \textbf{F} & Background only; ordinary rigid patch array is not evidence for a gossamer kilometre-scale array. \\
+Caltech flexible phased-array demo & RF & Unverified bkgd. & Unlocated & & Background only; no primary mission report retrieved or used numerically. \\
+CASSIOPeiA helical phased array & RF & Future modelled & Backed & & PAT (\citealp{cashGB2563574A}): visual read of description pp.~1--22 and Claims~1--51 shows $1$--$1.5\unit{km}$ X,Y,Z extent and $5.8\unit{GHz}$ embodiment, with no numerical mass or delivered power; no negative asserted for EP or CN. \\
+Kilometre-scale retrodirective control & RF & Future modelled & Unlocated & & Kilometre-scale phase control modelled only; no primary demonstration report retrieved. \\
+Rectenna installed areal mass & Ground & Future modelled & Unlocated & & Examined records do not state installed rectenna areal mass; ground mass swept over declared range. \\
+\bottomrule
+\end{longtable}
+}
+
+\end{document}

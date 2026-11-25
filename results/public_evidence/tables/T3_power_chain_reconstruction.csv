@@ -1,0 +1,12 @@
+revision,node,value,unit,provenance,note
+legacy,solar intercepted,11.3000,GW,DERIVED,capture area x 1365 W/m^2
+legacy,optical output,9.0287,GW,DIRECT,x 0.799
+legacy,photovoltaic DC,3.5573,GW,DIRECT,x 0.394
+legacy,RF generated,3.0237,GW,DIRECT,x 0.85
+legacy,rectenna DC,2.1075,GW,DIRECT,x 0.82 x 0.85
+legacy,grid AC,2.0000,GW,DERIVED,"x 0.9490 inferred, not published"
+legacy,distribution stage,-,-,UNRESOLVED,not separately represented in the public chain
+2026,incident solar,3.5500,GW,DIRECT,Table 1
+2026,photovoltaic DC,1.3135,GW,DIRECT,x 0.37
+2026,RF emitted,0.9063,GW,DIRECT,x 0.69 (bundles antenna emission)
+2026,delivered,0.649710,GW,DIRECT,x 0.98 x 0.77 x 0.95; states 650 MW

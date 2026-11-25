@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+<rect width="720" height="330" fill="#ffffff"/>
+<title>Figure 1. Architecture revision timeline</title>
+<text x="28" y="30" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Figure 1. Architecture revision timeline</text>
+<text x="28" y="48" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Values may not be combined across revisions. Zero of 25,600 points in the withdrawn evaluation were revision-coherent.</text>
+<line x1="70" y1="170" x2="660" y2="170" stroke="#555555" stroke-width="1.6"/>
+<line x1="112.143" y1="162" x2="112.143" y2="178" stroke="#8b0000" stroke-width="2"/>
+<circle cx="112.143" cy="170" r="5" fill="#8b0000" stroke="none"/>
+<text x="112.143" y="152" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#8b0000" font-weight="bold" font-style="normal">2019</text>
+<text x="112.143" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">Original concept</text>
+<text x="112.143" y="215" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#666666" font-weight="normal" font-style="italic">pending_retrieval</text>
+<line x1="301.786" y1="162" x2="301.786" y2="178" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="301.786" cy="170" r="5" fill="#1f4e79" stroke="none"/>
+<text x="301.786" y="152" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-style="normal">2021</text>
+<text x="301.786" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">2 GW to grid; 2,000 t;</text>
+<text x="301.786" y="211" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">2.45 GHz; 6.7x13 km</text>
+<text x="301.786" y="228" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#666666" font-weight="normal" font-style="italic">verified</text>
+<line x1="414.167" y1="162" x2="414.167" y2="178" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="414.167" cy="170" r="5" fill="#1f4e79" stroke="none"/>
+<text x="414.167" y="152" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-style="normal">2023</text>
+<text x="414.167" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">4-sun, 500x HCPV;</text>
+<text x="414.167" y="211" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">0.240 kg/m^2 total</text>
+<text x="414.167" y="228" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#666666" font-weight="normal" font-style="italic">verified</text>
+<line x1="610.833" y1="162" x2="610.833" y2="178" stroke="#a63603" stroke-width="2"/>
+<circle cx="610.833" cy="170" r="5" fill="#a63603" stroke="none"/>
+<text x="610.833" y="152" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#a63603" font-weight="bold" font-style="normal">2026</text>
+<text x="610.833" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">650 MW; 0.67 kW/kg;</text>
+<text x="610.833" y="211" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">5.8 GHz; 6.7 km circle</text>
+<text x="610.833" y="228" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#666666" font-weight="normal" font-style="italic">manufacturer claim</text>
+<text x="28" y="300" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Legacy target: 2021 endpoints with 2023 architecture. 2026 target: separate and smaller.</text>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "availability_status": "AMBIGUOUS_DENOMINATOR",
+  "closure_classification": "DATA_LIMITED_AT_SUBSYSTEM_CLOSURE",
+  "eclipse_max_umbra_minutes": 67.44640970304111,
+  "eclipse_umbra_hours_per_year": 77.16249211131121,
+  "generated_at": "2026-11-25T13:06:33.186353+00:00",
+  "legacy": {
+    "active_cell_area_is_never_a_mass_basis": true,
+    "active_cell_area_m2": 16556.8,
+    "best_case_algebraic_ceiling": {
+      "hcpv_allowance_areal_kg_per_m2": 0.8915336129634077,
+      "hcpv_allowance_kg": 1845117.9653890687,
+      "interpretation_note": "Optimistic algebraic ceiling at M_unresolved = 0 for D_RF = 1,700 m and sigma_refl = 0.005 kg/m^2; not an engineering allowance or a law-derived proof of physical unattainability.",
+      "is_zero_unresolved_algebraic_ceiling": true,
+      "label": "refl0.005/rf0.05/unres0%",
+      "required_hcpv_specific_power_w_per_kg": 1927.9595687779733
+    },
+    "budget_areal_mass_kg_per_m2": 0.24159257827599537,
+    "capture_area_m2": 8278400.0,
+    "panel_area_m2": 2069600.0,
+    "panel_waste_heat_w_per_m2": 2643.69924,
+    "published_areal_mass_kg_per_m2": 0.24,
+    "revision_id": "REV_2023_CASSIOPEIA_4SUN_LEGACY",
+    "rf_areal_power_w_per_m2": 1332.150404979416,
+    "rf_waste_heat_w_per_m2": 235.08536558460276,
+    "transmitter_diameters_evaluated_m": [
+      1600.0,
+      1700.0
+    ],
+    "unresolved_keys": [
+      "design_margin_fraction",
+      "end_of_life_efficiency",
+      "hcpv_assembly_areal_mass_kg_per_m2",
+      "illumination_taper_db",
+      "mass_boundary_definition",
+      "peak_ground_power_density_w_per_m2",
+      "rectenna_geometry_m",
+      "redundancy_factor",
+      "reflector_areal_mass_kg_per_m2",
+      "rf_panel_areal_mass_kg_per_m2",
+      "station_keeping_reserve_kg",
+      "structure_areal_mass_kg_per_m2",
+      "transmitter_diameter_m"
+    ]
+  },
+  "neither_target_may_support_present_closure": {
+    "legacy": false,
+    "space_solar_2026": false
+  },
+  "principal_conclusion": "The examined public aggregate claims permit conditional requirements maps but do not establish subsystem engineering closure.",
+  "safe_wording": "The examined public architecture records do not establish one complete, revision-coherent, measured, manufacturable and end-of-life-capable spacecraft closing every required subsystem inside the stated mass boundary, nor do they prove such closure physically impossible.",
+  "space_solar_2026": {
+    "capture_area_m2": 2600732.600732601,
+    "delivered_w": 649710034.0499998,
+    "mass_target_kg": 970149.2537313433,
+    "mass_target_label": "MANUFACTURER_CLAIM_DERIVED_MASS_TARGET",
+    "panel_area_is_public": false,
+    "revision_id": "REV_2026_SPACE_SOLAR_650",
+    "transmitter_diameter_is_public": false,
+    "unresolved_keys": [
+      "availability_basis",
+      "end_of_life_efficiency",
+      "hcpv_assembly_areal_mass_kg_per_m2",
+      "illumination_taper_db",
+      "mass_boundary_definition",
+      "rf_panel_areal_mass_kg_per_m2",
+      "system_concentration_suns",
+      "transmitter_diameter_m"
+    ]
+  },
+  "unresolved_terms_in_m_unresolved": [
+    "primary and secondary structure",
+    "connections and joints",
+    "metrology",
+    "attitude control",
+    "station keeping",
+    "propellant",
+    "radiation protection",
+    "micrometeoroid and orbital debris protection",
+    "assembly hardware",
+    "redundancy",
+    "design margin",
+    "retained servicing hardware"
+  ],
+  "withdrawn": {
+    "status": "WITHDRAWN as a CASSIOPeiA result; not revived",
+    "value_t": 2381.1,
+    "what_it_still_describes": "the flat, unconcentrated architecture the withdrawn model actually calculated"
+  }
+}

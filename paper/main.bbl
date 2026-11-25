@@ -1,0 +1,67 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baxter et~al.(2026)Baxter, Ward, and White]{desnz2026}
+Lewis Baxter, Kate Ward, and Sam White.
+\newblock Feasibility of small-scale space based solar power (SBSP) systems for early market adoption: Final report.
+\newblock Technical Report RAF036/2425, Frazer-Nash Consultancy, in partnership with Space Solar Engineering Ltd and Imperial College London, for the UK Department for Energy Security and Net Zero, February 2026.
+\newblock URL \url{https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf}.
+\newblock Crown copyright 2026, Open Government Licence v3.0. Hash-pinned SHA-256 \texttt{22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908}. Source of the ``Space Solar large-scale'' $650\unit{MW}$ column (Table~1, p.~12) and verification/definitional caveats (pp.~11 and~13).
+
+\bibitem[Cash(2018)]{cashGB2563574A}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same.
+\newblock UK Patent Application GB~2563574~A (application 1708945.9, filed 5~June 2017, published 26~December 2018; applicant International Electric Company Limited), 2018.
+\newblock Hash-pinned SHA-256 \texttt{7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978}. Visually read across description pp.~1--22 and Claims~1--51 (pp.~23--30): records $1$--$1.5\unit{km}$ geostationary array X, Y, Z extent (p.~7), $230\unit{W\,m^{-2}}$ ground peak intensity (p.~7), $5.8\unit{GHz}$ ISM embodiment (p.~14), $360\degree$ beam steering (p.~17, Claim~17) and qualitative grid-power wording (Claim~36); no numerical satellite mass, total delivered electrical power, specific power or mass per unit power located in that bounded read.
+
+\bibitem[Cash(2019)]{cash2019acta}
+Ian Cash.
+\newblock {CASSIOPeiA} --- a new paradigm for space solar power.
+\newblock \emph{Acta Astronautica}, 159:170--178, 2019.
+\newblock Paywalled; not obtained. Listed for corpus transparency because \citet[p.~16]{fn2021engfeas} indirectly attributes the legacy $2{,}000\unit{t}$ / $2\unit{GW}$ estimate to this paper. No numerical claim here is cited directly to this unobtained primary.
+
+\bibitem[Cash(2022a)]{cashEP3635817B1}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same --- European family member.
+\newblock European Patent Specification EP~3635817~B1 (granted 1~June 2022; European Patent Office), 2022.
+\newblock Hash-pinned SHA-256 \texttt{807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6}. Family member with 15 granted claims (no counterpart to GB Claim~36); not read in full; no negative finding asserted.
+
+\bibitem[Cash(2022b)]{cashCN110998976B}
+Ian~James Cash.
+\newblock A phased array antenna and apparatus incorporating the same --- Chinese family member.
+\newblock Chinese Invention Patent CN~110998976~B (granted 11~March 2022; China National Intellectual Property Administration), 2022.
+\newblock Hash-pinned SHA-256 \texttt{e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1}. Enumerates 51 claims; historical readings came from machine translation; no original-language negative finding asserted.
+
+\bibitem[Cash(2023)]{cash2023csar}
+Ian Cash.
+\newblock {CASSIOPeiA} solar power satellite: Dispatchable green energy from space.
+\newblock Presentation, Cambridge Society for the Application of Research (CSAR), 1~May 2023.
+\newblock DOI \texttt{10.13140/RG.2.2.21101.67044}; URL \url{https://spaceenergyinitiative.org.uk/wp-content/uploads/2023/05/CASSIOPeiASolarPowerSatellite-DispatchableGreenEnergyfromSpace-CSAR01-05-2023.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{3bd1dd8d39c56527bc653badec28f7b54efeb9fcf9bfabdd10f035e66e856873}. Printed slide~15 (PDF p.~16) states the five stage efficiencies, AM0 $1{,}365\unit{W\,m^{-2}}$, $500\times$ concentration, AzurSpace CP44 cell and $0.240\unit{kg\,m^{-2}}$ sunlight-area mass; printed slide~28 states $1.7\unit{km}$ (GEO) and 4-sun concentration; printed slide~32 states $99.7\,\%$ capacity factor; printed slide~19 states bulk material mass per gigawatt baseload.
+
+\bibitem[{Frazer-Nash Consultancy}(2020)]{fn2021engfeas}
+{Frazer-Nash Consultancy}.
+\newblock Space based solar power as a contributor to net zero --- phase 1: Engineering feasibility report.
+\newblock Technical Report FNC~004456-51057R, Issue~1.0, Frazer-Nash Consultancy, for the UK Department for Business, Energy and Industrial Strategy (BEIS), December 2020.
+\newblock URL \url{https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410}. Printed p.~10 states grid delivery and $2.45\unit{GHz}$; Section~3.2 (printed p.~16) states $2{,}000\unit{t}$ for $2\unit{GW}$ and $1.6\unit{km}$ antenna citing \citet{cash2019acta}; Table~2 (printed p.~19) states $1\unit{kW\,kg^{-1}}$; Sections~1.2 (p.~8) and~5.2.3 (p.~35) describe the 70-minute equinoctial transmission interruption.
+
+\bibitem[{Frazer-Nash Consultancy}(2021)]{fn2021execsum}
+{Frazer-Nash Consultancy}.
+\newblock Space based solar power: De-risking the pathway to net zero --- executive summary.
+\newblock Technical report, Frazer-Nash Consultancy, for the UK Department for Business, Energy and Industrial Strategy (BEIS), September 2021.
+\newblock URL \url{https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e}. Printed p.~14 confirms $2\unit{GW}$ grid delivery; printed p.~15 states $2{,}000\unit{t}$ mass, $1.7\unit{km}$ transmitter diameter and $6.7\times13\unit{km}$ elliptical rectenna geometry.
+
+\bibitem[{Frazer-Nash Consultancy}(2022)]{fn2022costbenefit}
+{Frazer-Nash Consultancy}.
+\newblock Study on cost-benefit analysis of space-based solar power (SBSP) generation for terrestrial energy needs: Final report.
+\newblock Technical Report 014843-101, 53886R Issue~1.0 (ESA contract 4000137390/22/NL/GLC), Frazer-Nash Consultancy, for the European Space Agency, August 2022.
+\newblock URL \url{https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf}.
+\newblock Hash-pinned SHA-256 \texttt{745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1}. Member of the five-document public-source corpus; supplies programme context and no audited aggregate parameter.
+
+\end{thebibliography}

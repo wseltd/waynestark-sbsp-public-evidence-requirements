@@ -1,0 +1,181 @@
+{
+  "schema": "ai-science-obligations/1",
+  "obligations": [
+    {
+      "id": "OB-SBSP-01-qrect-chain",
+      "kind": "exact_identity",
+      "description": "Legacy rectenna-DC flux q_rect = 1365 * 0.799 * 0.394 * 0.85 * 0.82 * 0.85 = 254.58180207 W/m^2",
+      "lhs_expr": "1365.0 * 0.799 * 0.394 * 0.85 * 0.82 * 0.85",
+      "rhs_expr": "254.5818020655",
+      "sample_cases": [
+        {}
+      ],
+      "tolerance": 1e-08
+    },
+    {
+      "id": "OB-SBSP-02-area-product-and-floor",
+      "kind": "exact_identity",
+      "description": "Legacy capture-area floor A_min = 2e9 / q_rect = 7,856,021.07 m^2 and adopted eta = 0.94897819",
+      "lhs_expr": "2.0e9 / (1365.0 * 0.799 * 0.394 * 0.85 * 0.82 * 0.85)",
+      "rhs_expr": "7856021.06581613",
+      "sample_cases": [
+        {}
+      ],
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-03-legacy-ceiling-summary",
+      "kind": "artifact_query",
+      "description": "Artifact-derived legacy ceiling PV allowance = 1,845,117.965 kg from public_evidence_summary.json",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "op": "scalar",
+      "json_path": "legacy.best_case_algebraic_ceiling.hcpv_allowance_kg",
+      "reported_value": 1845117.9653890687,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-04-legacy-panel-areal",
+      "kind": "artifact_query",
+      "description": "Artifact-derived legacy panel areal allowance = 0.8915336 kg/m^2",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "op": "scalar",
+      "json_path": "legacy.best_case_algebraic_ceiling.hcpv_allowance_areal_kg_per_m2",
+      "reported_value": 0.8915336129634077,
+      "tolerance": 1e-06
+    },
+    {
+      "id": "OB-SBSP-05-legacy-specific-power",
+      "kind": "artifact_query",
+      "description": "Artifact-derived legacy required PV DC specific power = 1927.9596 W/kg",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "op": "scalar",
+      "json_path": "legacy.best_case_algebraic_ceiling.required_hcpv_specific_power_w_per_kg",
+      "reported_value": 1927.9595687779733,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-06-legacy-grid-count",
+      "kind": "artifact_query",
+      "description": "Legacy scan CSV contains exactly 392 rows",
+      "artifact_path": "results/public_evidence/legacy_closure_cases.csv",
+      "artifact_sha256": "aee00c701cfbbce84a009f759f18363093f008050837b5557d43c7dce758fbad",
+      "op": "count_total",
+      "value_path": "hcpv_allowance_kg",
+      "reported_value": 392,
+      "tolerance": 0.0
+    },
+    {
+      "id": "OB-SBSP-07-modern-grid-count",
+      "kind": "artifact_query",
+      "description": "2026 scan CSV contains exactly 294 rows",
+      "artifact_path": "results/public_evidence/space_solar_2026_conditional.csv",
+      "artifact_sha256": "c2aa97652834cbf856679e9d7d05d29e2bd8c2a0028e3ea9e314a53331f21e4d",
+      "op": "count_total",
+      "value_path": "hcpv_and_remainder_allowance_kg",
+      "reported_value": 294,
+      "tolerance": 0.0
+    },
+    {
+      "id": "OB-SBSP-08-modern-mass-target",
+      "kind": "artifact_query",
+      "description": "2026 claim-derived mass target = 970,149.2537 kg",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "op": "scalar",
+      "json_path": "space_solar_2026.mass_target_kg",
+      "reported_value": 970149.2537313433,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-09-modern-delivered-chain",
+      "kind": "artifact_query",
+      "description": "2026 chain output = 649.710034 MW against 650 MW stated",
+      "artifact_path": "results/public_evidence/public_evidence_summary.json",
+      "artifact_sha256": "621307c6a21891cf46839a26c2e58247fd01d5777e49399ff3d50ea32d726b3c",
+      "op": "scalar",
+      "json_path": "space_solar_2026.delivered_w",
+      "reported_value": 649710034.0499998,
+      "tolerance": 1.0
+    },
+    {
+      "id": "OB-SBSP-10-modern-floor-endpoint",
+      "kind": "exact_identity",
+      "description": "2026 zero-deduction endpoint = 1.3135e9 W / (650e3 / 0.67 kg) = 1.35391538 kW/kg",
+      "lhs_expr": "(3.55e9 * 0.37) / (650000.0 / 0.67) / 1000.0",
+      "rhs_expr": "1.3539153846153846",
+      "sample_cases": [
+        {}
+      ],
+      "tolerance": 1e-09
+    },
+    {
+      "id": "OB-SBSP-11-eclipse-annual-umbra",
+      "kind": "artifact_query",
+      "description": "Equatorial GEO annual umbra = 77.162492 h/yr",
+      "artifact_path": "results/eclipse/capacity_factor_closure.json",
+      "artifact_sha256": "6270865b463fd8f3023bdcc40729e9aff650971e75004085d47e4af19416187b",
+      "op": "scalar",
+      "json_path": "eclipse.annual_outage_hours_umbral",
+      "reported_value": 77.16249211131121,
+      "tolerance": 1e-05
+    },
+    {
+      "id": "OB-SBSP-12-eclipse-max-pass",
+      "kind": "artifact_query",
+      "description": "Equatorial GEO maximum umbral pass = 67.446410 min",
+      "artifact_path": "results/eclipse/capacity_factor_closure.json",
+      "artifact_sha256": "6270865b463fd8f3023bdcc40729e9aff650971e75004085d47e4af19416187b",
+      "op": "scalar",
+      "json_path": "eclipse.longest_pass_minutes_umbral",
+      "reported_value": 67.44640970304111,
+      "tolerance": 1e-05
+    },
+    {
+      "id": "OB-SBSP-13-eclipse-first-last-contact",
+      "kind": "artifact_query",
+      "description": "Equatorial GEO maximum first-to-last penumbral contact = 71.762848 min",
+      "artifact_path": "results/eclipse/capacity_factor_closure.json",
+      "artifact_sha256": "6270865b463fd8f3023bdcc40729e9aff650971e75004085d47e4af19416187b",
+      "op": "scalar",
+      "json_path": "eclipse.longest_pass_minutes_first_to_last_contact",
+      "reported_value": 71.76284830400992,
+      "tolerance": 1e-05
+    },
+    {
+      "id": "OB-SBSP-14-storage-single-pass-legacy",
+      "kind": "artifact_query",
+      "description": "Legacy single-maximum-umbral-pass deficit = 2.2482 GWh",
+      "artifact_path": "results/public_evidence/storage_scenarios.csv",
+      "artifact_sha256": "0963497dd3d8cfacfe30ecdb47f9cc095b91ae6c678f33610d4b5b74d11cd262",
+      "op": "max",
+      "value_path": "single_eclipse_energy_gwh",
+      "reported_value": 2.2482,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-15-storage-single-pass-modern",
+      "kind": "artifact_query",
+      "description": "2026 single-maximum-umbral-pass deficit = 0.7307 GWh",
+      "artifact_path": "results/public_evidence/storage_scenarios.csv",
+      "artifact_sha256": "0963497dd3d8cfacfe30ecdb47f9cc095b91ae6c678f33610d4b5b74d11cd262",
+      "op": "min",
+      "value_path": "single_eclipse_energy_gwh",
+      "reported_value": 0.7307,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "OB-SBSP-16-exact-partition-closure",
+      "kind": "exact_identity",
+      "description": "Single-boundary partition 92.255898% + 7.744102% == 100%",
+      "lhs_expr": "(1845117.9653890687 / 2000000.0 + (41392.0 + 113490.0346109313) / 2000000.0) * 100.0",
+      "rhs_expr": "100.0",
+      "sample_cases": [
+        {}
+      ],
+      "tolerance": 1e-09
+    }
+  ]
+}

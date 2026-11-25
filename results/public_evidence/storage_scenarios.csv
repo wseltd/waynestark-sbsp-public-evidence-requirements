@@ -1,0 +1,5 @@
+revision,reading,delivered_power_w,single_eclipse_energy_gwh,annual_energy_gwh,note
+REV_2023_CASSIOPEIA_4SUN_LEGACY,A2_whole_year_storage_covers_shortfall,2000000000,2.2482,101.765,Energy only. Storage mass and location are UNRESOLVED and are not estimated here.
+REV_2023_CASSIOPEIA_4SUN_LEGACY,A3_whole_year_storage_covers_all_eclipse,2000000000,2.2482,154.325,Energy only. Storage mass and location are UNRESOLVED and are not estimated here.
+REV_2026_SPACE_SOLAR_650,A2_whole_year_storage_covers_shortfall,650000000,0.7307,33.074,Energy only. Storage mass and location are UNRESOLVED and are not estimated here.
+REV_2026_SPACE_SOLAR_650,A3_whole_year_storage_covers_all_eclipse,650000000,0.7307,50.156,Energy only. Storage mass and location are UNRESOLVED and are not estimated here.

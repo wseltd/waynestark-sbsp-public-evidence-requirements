@@ -1,0 +1,11 @@
+sbsp-public-evidence-requirements
+Copyright 2026 Waynestark Enterprises Limited (Onur A. W. Aydogan)
+
+This product includes software and scientific documentation developed by
+Waynestark Enterprises Limited under the Apache License, Version 2.0.
+
+Third-party source documents cited in the manuscript (UK Government / Frazer-Nash
+reports, CSAR presentation, and patent specifications) are NOT redistributed in
+this repository; each is identified by URL and cryptographic SHA-256 digest in
+the manuscript bibliography and README so readers may retrieve and verify identical
+copies independently.

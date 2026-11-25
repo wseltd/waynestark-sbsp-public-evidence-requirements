@@ -1,0 +1,39 @@
+revision,missing value,unit,required precision,status
+2023_CASSIOPEIA_VARIANTS,subsystem decomposition of the 0.240 kg/m^2 whole-satellite areal mass,kg/m^2 per named subsystem,+/-0.005 kg/m^2 per subsystem (2% ,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,"reflector and concentrator mass (primary conical film, secondary, microscale o",kg or kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,cell mass,kg or kg/m^2 of cell area,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,radiation-cover mass,kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,substrate mass,kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,interconnect mass,kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,RF-panel areal mass,kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,thermal hardware mass,kg or kg/m^2,+/-10% of the term,BLOCKED_no_public_source
+2023_CASSIOPEIA_VARIANTS,primary and secondary structural mass,kg,+/-10% of the term,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,illumination taper,dB edge taper,+/-1 dB,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,transmitter diameter,m,"+/-50 m, and a statement of which ",CONFLICTING_PUBLIC_VALUES
+2021_CASSIOPEIA_LEGACY_2GW,"exact 2,000 tonne mass boundary",enumerated inclusions/excl,unambiguous enumeration; no numeri,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,station-keeping and disposal reserves,kg,+/-20%,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,redundancy assumption,multiplicative factor >= 1,+/-0.05 on the factor,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,design margin,per cent,+/-5 percentage points,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,BOL and EOL efficiencies with the degradation model,"fraction, and rate per yea",+/-1 percentage point; degradation,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,peak ground power density,W/m^2,+/-5 W/m^2 and a statement of whic,CONFLICTING_PUBLIC_VALUES
+2021_CASSIOPEIA_LEGACY_2GW,which values belong to 2021 vs which to the 2023 variants,"assignment, not a number",unambiguous per-parameter assignme,BLOCKED_no_public_source
+2021_CASSIOPEIA_LEGACY_2GW,power node,node name,n/a - resolved,RESOLVED_P1_GRID_DELIVERED
+2021_CASSIOPEIA_LEGACY_2GW,carrier frequency,GHz,n/a - resolved,RESOLVED_2.45_GHz_for_the_2_GW_class
+2021_CASSIOPEIA_LEGACY_2GW,rectenna geometry,m x m,n/a - resolved,"RESOLVED_ellipse_6.7_x_13_km,_68.4082_km^2"
+2023_CASSIOPEIA_VARIANTS,system and total concentration,suns / ratio,n/a - resolved,"RESOLVED_4-sun_system,_500x_total,_125x_microscal"
+2026_SPACE_SOLAR_FIRST_GEO_650MW,subsystem ledger underlying 0.67 kW/kg,kg per named subsystem,+/-5% per subsystem,BLOCKED_manufacturer_claimed_unverified
+2026_SPACE_SOLAR_FIRST_GEO_650MW,transmitter diameter,m,+/-50 m,BLOCKED_not_in_table_1
+2026_SPACE_SOLAR_FIRST_GEO_650MW,illumination taper,dB,+/-1 dB,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,RF-panel areal mass,kg/m^2,+/-10%,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,complete HCPV assembly mass,kg,+/-10%,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,BOL and EOL efficiencies,fraction,+/-1 percentage point,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,radiation environment and lifetime assumptions,years; fluence per year,service life +/-2 yr,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,exact mass boundary for 0.67 kW/kg,enumerated inclusions/excl,unambiguous enumeration,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,availability and storage treatment; peak vs mean,fraction; MWh,+/-0.01 on capacity factor,BLOCKED_no_public_source
+2026_SPACE_SOLAR_FIRST_GEO_650MW,assembly and servicing allocation,kg,+/-20%,BLOCKED_no_public_source
+2019_CASSIOPEIA_ORIGINAL,"complete text of Cash 2019, Acta Astronautica 159, 170-183",document,complete text with figures,ACCESS_BLOCKED_paywalled
+ANY,2021 Cash technical presentation,document,complete slides,ACCESS_BLOCKED_not_located
+ANY,independent adversarial review of 18 August 2026,document,complete document,UNAVAILABLE_not_supplied
+ANY,Caltech HCPV and flexible phased-array papers,document,complete text,PENDING_RETRIEVAL
+ANY,NASA 1989 photovoltaic-system report,document,complete text,PENDING_RETRIEVAL
+ANY,NASA 2024 SBSP assessment,document,complete text,PENDING_RETRIEVAL

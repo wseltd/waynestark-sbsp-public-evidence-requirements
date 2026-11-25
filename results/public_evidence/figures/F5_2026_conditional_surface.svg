@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470">
+<rect width="720" height="470" fill="#ffffff"/>
+<title>Figure 5. 2026 conditional closure surface</title>
+<text x="28" y="30" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Figure 5. 2026 conditional closure surface</text>
+<text x="28" y="48" font-family="Helvetica,Arial,sans-serif" font-size="10.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">Conditional on transmitter diameter, which no public source states. Allowance for HCPV assembly plus all remaining mass.</text>
+<rect x="100" y="80" width="520" height="300" fill="#ffffff" stroke="#555555" stroke-width="1" opacity="1"/>
+<line x1="100" y1="80" x2="100" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="100" y1="380" x2="100" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="100" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">400</text>
+<line x1="211.429" y1="80" x2="211.429" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="211.429" y1="380" x2="211.429" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="211.429" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">700</text>
+<line x1="322.857" y1="80" x2="322.857" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="322.857" y1="380" x2="322.857" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="322.857" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1,000</text>
+<line x1="434.286" y1="80" x2="434.286" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="434.286" y1="380" x2="434.286" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="434.286" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1,300</text>
+<line x1="545.714" y1="80" x2="545.714" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="545.714" y1="380" x2="545.714" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="545.714" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1,600</text>
+<line x1="620" y1="80" x2="620" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="620" y1="380" x2="620" y2="384" stroke="#555555" stroke-width="0.8"/>
+<text x="620" y="396" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="middle" fill="#555555" font-weight="normal" font-style="normal">1,800</text>
+<line x1="100" y1="380" x2="620" y2="380" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="380" x2="100" y2="380" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="383.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">0</text>
+<line x1="100" y1="320" x2="620" y2="320" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="320" x2="100" y2="320" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="323.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">200</text>
+<line x1="100" y1="260" x2="620" y2="260" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="260" x2="100" y2="260" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="263.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">400</text>
+<line x1="100" y1="200" x2="620" y2="200" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="200" x2="100" y2="200" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="203.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">600</text>
+<line x1="100" y1="140" x2="620" y2="140" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="140" x2="100" y2="140" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="143.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">800</text>
+<line x1="100" y1="80" x2="620" y2="80" stroke="#d8d8d8" stroke-width="0.6"/>
+<line x1="96" y1="80" x2="100" y2="80" stroke="#555555" stroke-width="0.8"/>
+<text x="92" y="83.5" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="end" fill="#555555" font-weight="normal" font-style="normal">1,000</text>
+<text x="360" y="414" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">transmitter diameter  (m)   [NO PUBLIC SOURCE]</text>
+<text x="54" y="230" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle" fill="#111111" font-weight="normal" font-style="normal">allowance (t)</text>
+<line x1="100" y1="88.955" x2="620" y2="88.955" stroke="#8b0000" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="103.714" y="82.955" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="start" fill="#8b0000" font-weight="normal" font-style="normal">claim-derived target 970.1 t</text>
+<polyline points="100,92.725 118.571,93.727 137.143,94.846 155.714,96.083 174.286,97.438 192.857,98.91 211.429,100.501 230,102.209 248.571,104.035 267.143,105.979 285.714,108.04 304.286,110.22 322.857,112.517 341.429,114.932 360,117.465 378.571,120.116 397.143,122.884 415.714,125.771 434.286,128.775 452.857,131.897 471.429,135.137 490,138.494 508.571,141.97 527.143,145.563 545.714,149.274 564.286,153.103 582.857,157.049 601.429,161.114 620,165.296" fill="none" stroke="#7f2704" stroke-width="2"/>
+<line x1="640" y1="96" x2="660" y2="96" stroke="#7f2704" stroke-width="2"/>
+<text x="636" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">sigma_RF = 0.1 kg/m^2</text>
+<polyline points="100,100.265 118.571,103.269 137.143,106.627 155.714,110.338 174.286,114.402 192.857,118.82 211.429,123.591 230,128.716 248.571,134.194 267.143,140.026 285.714,146.211 304.286,152.749 322.857,159.641 341.429,166.886 360,174.485 378.571,182.437 397.143,190.743 415.714,199.402 434.286,208.414 452.857,217.78 471.429,227.499 490,237.572 508.571,247.998 527.143,258.778 545.714,269.911 564.286,281.397 582.857,293.237 601.429,305.431 620,317.977" fill="none" stroke="#d94801" stroke-width="2"/>
+<line x1="640" y1="113" x2="660" y2="113" stroke="#d94801" stroke-width="2"/>
+<text x="636" y="117" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">sigma_RF = 0.3 kg/m^2</text>
+<polyline points="100,107.805 118.571,112.812 137.143,118.408 155.714,124.593 174.286,131.367 192.857,138.73 211.429,146.682 230,155.223 248.571,164.353 267.143,174.073 285.714,184.381 304.286,195.279 322.857,206.765 341.429,218.84 360,231.505 378.571,244.759 397.143,258.601 415.714,273.033 434.286,288.054 452.857,303.663 471.429,319.862 490,336.65 508.571,354.027 527.143,371.993 545.714,380 564.286,380 582.857,380 601.429,380 620,380" fill="none" stroke="#fd8d3c" stroke-width="2"/>
+<line x1="640" y1="130" x2="660" y2="130" stroke="#fd8d3c" stroke-width="2"/>
+<text x="636" y="134" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">sigma_RF = 0.5 kg/m^2</text>
+<polyline points="100,126.654 118.571,136.668 137.143,147.86 155.714,160.23 174.286,173.778 192.857,188.504 211.429,204.409 230,221.491 248.571,239.752 267.143,259.19 285.714,279.807 304.286,301.602 322.857,324.575 341.429,348.726 360,374.055 378.571,380 397.143,380 415.714,380 434.286,380 452.857,380 471.429,380 490,380 508.571,380 527.143,380 545.714,380 564.286,380 582.857,380 601.429,380 620,380" fill="none" stroke="#fdd0a2" stroke-width="2"/>
+<line x1="640" y1="147" x2="660" y2="147" stroke="#fdd0a2" stroke-width="2"/>
+<text x="636" y="151" font-family="Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#111111" font-weight="normal" font-style="normal">sigma_RF = 1 kg/m^2</text>
+<text x="28" y="424" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">M_unresolved is zero on every curve, so each is a ceiling rather than a design. No concentration architecture is</text>
+<text x="28" y="438" font-family="Helvetica,Arial,sans-serif" font-size="9.5" text-anchor="start" fill="#444444" font-weight="normal" font-style="normal">public for 2026, so the panel area does not exist as a public quantity and the HCPV term cannot be separated.</text>
+</svg>
