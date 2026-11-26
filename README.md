@@ -2,7 +2,7 @@
 
 Standalone open-source reproducibility repository for:
 
-> **Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: An Under-Determined Power Chain, a Derived Capture-Area Bound and Conditional Subsystem Ceilings**  
+> **Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
 > Release: `v1.2.0` (archival Zenodo DOI assigned upon public release via GitHub–Zenodo integration; see `CITATION.cff`)
 
