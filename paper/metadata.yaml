@@ -7,35 +7,33 @@ authors:
 
 abstract: |
   National energy assessments report gigawatt-scale microwave space-based solar power
-  concepts via aggregate power and mass claims, yet public records rarely include
-  complete subsystem mass budgets. Rather than predicting spacecraft mass, we invert
-  published aggregate constraints into conditional subsystem requirements for two
-  design revisions kept separate: a legacy 2 GW, 2,000 t (2.45 GHz) CASSIOPeiA-class
-  benchmark (distinct from the 2,050 MW, 2,010 t 4-sun variant in Cash 2019) and a
-  2026 650 MW, 0.67 kW/kg (5.8 GHz) Space Solar concept. Normalising five public
-  architecture documents yields a 48-entry parameter ledger (18 unresolved, 2
-  conflicting); a 16-entry technology register (including the phased-array patent
-  family and two subscale laboratory beaming demonstrations) holds 8 future-modelled,
-  5 unverified-background, 1 named-in-source and 2 subscale-demonstrated entries, none
-  closing operational gigawatt-scale mass. The legacy chain gives 254.5818 W/m^2 of
-  rectenna DC at 1,365 W/m^2, fixing A_capture * eta_DC_to_grid = 7,856,021 m^2
-  (A_capture >= 7.856 km^2). Adopting 8.2784 km^2 (eta = 94.90%) at 1,700 m diameter,
-  0.005 kg/m^2 effective projected reflector mass and zero unresolved mass gives an
-  algebraic ceiling of 1,845.1 t (0.8915 kg/m^2 panel, 0.2229 kg/m^2 capture, 92.9% of
-  0.240 kg/m^2; 1.93 kW/kg PV DC), with crossings at 0.86, 0.60 and 0.33 kg/m^2. For
-  the 2026 claim-derived 970.15 t target, 1.3135 GW PV DC sets a 1.35 kW/kg
-  zero-deduction endpoint and crossings of 0.43, 0.30 and 0.17 kg/m^2 at 1,700 m.
-  Equatorial geostationary eclipse integration (77.16 h/yr umbra; 67.45 min max pass;
-  115.8-124.2 h/yr in frozen Laplace-plane orbits 7.7-8.7 deg) gives 2.248 and 0.731
-  GWh idealised single-maximum-pass lower bounds for uninterrupted delivery, excludes
-  the no-storage 99.7% reading (0.99119 ceiling), and requires >= +0.59% generation
-  uplift or external charging for the 101.77 GWh/yr deficit.
+  concepts via aggregate power and mass claims, yet public records rarely disclose
+  complete subsystem mass budgets. Rather than predicting spacecraft mass from assumed
+  inputs, we algebraically invert published aggregate constraints into conditional
+  subsystem requirements maps for two revisions kept strictly separate: a legacy
+  2 GW, 2,000 t (2.45 GHz) CASSIOPeiA-class benchmark and a 2026 650 MW, 0.67 kW/kg
+  (5.8 GHz) Space Solar concept. Across five public architecture documents, 18 of 48
+  required parameters remain unresolved and 2 conflict; a 16-entry technology register
+  finds subscale laboratory beaming demonstrations alongside future-modelled concepts,
+  with no public record closing gigawatt-scale hardware mass. The legacy efficiency
+  chain is under-determined, setting a capture-area floor of 7.86 km^2. Under
+  permissive baseline settings (1,700 m transmitter, zero unresolved mass), the
+  residual photovoltaic ceiling is 1,845 t (1.93 kW/kg photovoltaic DC), with
+  transmitter mass exhausting the budget at 0.33-0.86 kg/m^2 across 0-60% unresolved
+  mass. For the 2026 claim-derived 970 t target, the zero-deduction endpoint is
+  1.35 kW/kg (0.17-0.43 kg/m^2 crossings at 1,700 m). Equatorial geostationary umbra
+  (77.2 h/yr; higher in frozen inclined Laplace-plane orbits) sets 2.25 and 0.73 GWh
+  idealised single-pass lower bounds for uninterrupted delivery, excludes a no-storage
+  99.7% capacity-factor reading, and requires at least +0.59% illuminated generation
+  uplift or external charging to satisfy annual energy conservation. All outputs are
+  conditional requirements scoped strictly to examined public records, never mass
+  predictions or hardware feasibility verdicts.
 
 primary_category: "physics.soc-ph"
 secondary_categories:
   - "astro-ph.IM"
 
-comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.2.0)."
+comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.3.0)."
 doi: null
 journal_ref: null
 report_number: null
