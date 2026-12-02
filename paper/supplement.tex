@@ -1,0 +1,156 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[margin=0.85in]{geometry}
+\linespread{1.10}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary Material for:\\[0.25em]\large Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures}
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{sloppypar}\noindent This companion document archives the complete 48-entry parameter and evidence ledger, the complete 16-entry technology evidence register, and SHA-256-pinned primary-source passage verification locators supporting the main article (\nolinkurl{waynestark-sbsp-public-evidence-requirements}, release \texttt{v1.4.0}). Source codes denote: \texttt{DESNZ26} (Baxter et~al., 2026), \texttt{CASH19} (Cash, 2019), \texttt{CASH23} (Cash, 2023), \texttt{FN20} (Frazer-Nash, 2020), \texttt{FN21} (Frazer-Nash, 2021), \texttt{MARD26} (Mardani et~al., 2026), and \texttt{PAT} (Cash GB~2563574~A; family EP~3635817~B1, CN~110998976~B; GB-only negative). An unresolved entry denotes absence from examined records for the target large-scale revision, not certified document-wide absence; a future-modelled entry records a modelled concept rather than a hardware-maturity verdict.\end{sloppypar}
+
+\section{Complete Parameter and Evidence Ledger (48 Entries)}
+\label{sec:supp-ledger}
+
+Provenance totals across the 48 entries are 23 direct source values, 18 unresolved parameters, 3 quantities derived from direct values, 2 conflicting published parameters, 1 selected scenario assumption, and 1 parameter derived from that assumption.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{1.0cm}p{3.65cm}p{2.65cm}p{2.1cm}p{1.4cm}p{4.1cm}}
+\caption{Complete 48-entry parameter and evidence ledger across both architecture revisions (20 entries for 2026 Space Solar; 28 entries for legacy CASSIOPeiA-class).}
+\label{tab:param-ledger}\\
+\toprule
+Rev. & Parameter & Value & Provenance & Source & Locator / formula \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\emph{Table~\ref{tab:param-ledger} (continued).}}\\
+\toprule
+Rev. & Parameter & Value & Provenance & Source & Locator / formula \\
+\midrule
+\endhead
+2026 & Atmospheric transmission & $0.98$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Availability basis & \emph{not stated} & Unresolved & None & --- \\
+2026 & Capture area & $2.6007\times10^6\unit{m^2}$ & Derived (direct) & Derived & $3.55\unit{GW}/1365\unit{W\,m^{-2}}$ \\
+2026 & Conversion \& delivery eff. & $0.95$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & DC-to-RF \& antenna eff. & $0.69$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & End-of-life efficiency & \emph{not stated} & Unresolved & None & --- \\
+2026 & Carrier frequency & $5.8\unit{GHz}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & HCPV assembly areal mass & \emph{not stated} & Unresolved & None & --- \\
+2026 & Illumination taper & \emph{not stated} & Unresolved & None & --- \\
+2026 & Implied platform mass & $970{,}149\unit{kg}$ & Derived (direct) & Derived & $650\unit{MW}/0.67\unit{kW\,kg^{-1}}$ \\
+2026 & Incident solar power & $3.55\unit{GW}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Mass boundary definition & \emph{not stated} & Unresolved & None & --- \\
+2026 & Peak delivered power & $650\unit{MW}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Photovoltaic efficiency & $0.37$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Rectenna collection eff. & $0.77$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & Rectenna diameter & $6{,}700\unit{m}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & RF panel areal mass & \emph{not stated} & Unresolved & None & --- \\
+2026 & Specific power & $0.67\unit{kW\,kg^{-1}}$ & Direct & DESNZ26 & Table~1, p.~12 \\
+2026 & System concentration & \emph{not stated} & Unresolved & None & --- \\
+2026 & Transmitter diameter & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Beam capture efficiency & $0.82$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Capture area & $8.2784\times10^6\unit{m^2}$ & Selected assumpt. & Derived & Selected; $11.3000\unit{GW}$ at AM0 \\
+Legacy & DC-to-RF efficiency & $0.85$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Delivered grid power & $2\unit{GW}$ & Direct & FN20 & Sec.~2.1, p.~10; FN21 p.~14 \\
+Legacy & Design margin fraction & \emph{not stated} & Unresolved & None & --- \\
+Legacy & End-of-life efficiency & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Final DC-to-grid eff. & $0.9490$ & Derived (assumpt.) & Derived & $P_{\mathrm{grid}}/(A_{\mathrm{capture}}q_{\mathrm{rect}})$ \\
+Legacy & Carrier frequency & $2.45\unit{GHz}$ & Direct & FN20 & Sec.~3.1.4, p.~10 \\
+Legacy & HCPV assembly areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Illumination taper & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Local PV-to-RF integration & $1$ (co-planar) & Direct & CASH23 & Printed slide~28 \\
+Legacy & Mass boundary definition & \emph{not stated} & Unresolved & FN20 & Boundary contents unstated \\
+Legacy & Microscale concentration & $125\times$ & Derived (direct) & Derived & $500 / 4$ \\
+Legacy & Optical efficiency & $0.799$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Peak ground power density & $230; 240; 245\unit{W\,m^{-2}}$ & Conflicting & Multiple & FN20 p.~10; FN21 pp.~15, 17 \\
+Legacy & Photovoltaic efficiency & $0.394$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Platform mass boundary & $2{,}000\unit{t}$ & Direct & FN20, CASH19 & FN20 p.~16; CASH19 \S1.5 p.~171 (Table~2 GLP: $2{,}010\unit{t}$) \\
+Legacy & Rectenna geometry & $6.7\times13\unit{km}$ ellipse & Direct & FN21 & Printed p.~15 \\
+Legacy & Redundancy factor & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Reflector areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & RF panel areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & RF-to-DC efficiency & $0.85$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Station-keeping reserve & \emph{not stated} & Unresolved & None & --- \\
+Legacy & Structure areal mass & \emph{not stated} & Unresolved & None & --- \\
+Legacy & System concentration & $4$ suns & Direct & CASH23 & Printed slide~28 \\
+Legacy & Total concentration ratio & $500\times$ & Direct & CASH23 & Printed slide~15 (PDF p.~16) \\
+Legacy & Transmitter diameter & $1{,}600; 1{,}700\unit{m}$ & Conflicting & Multiple & FN20 p.~16 vs.\ FN21 p.~15 / CASH23 sl.~28 \\
+Legacy & Whole-satellite areal mass & $0.240\unit{kg\,m^{-2}}$ & Direct & CASH23 & Printed slide~15 (sunlight basis) \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Complete Technology Evidence Register (16 Entries)}
+\label{sec:supp-tech}
+
+Class totals across the 16 entries are 8 future-modelled, 5 unverified-background, 1 named-in-source, and 2 subscale-experimentally-demonstrated entries. Eight entries carry a source locator, 8 carry none, and 2 are flagged \textbf{F} (forbidden analogue). None sits in an evidence class supporting operational gigawatt-scale hardware mass closure.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{3.4cm}p{1.2cm}p{2.3cm}p{1.4cm}p{0.4cm}p{6.2cm}}
+\caption{Complete 16-entry technology evidence register (14 technologies and subscale demonstrations, 1 aggregate published figure, and 1 unresolved ground-segment aggregate parameter).}
+\label{tab:tech-register}\\
+\toprule
+Input & Subsys. & Evidence class & Locator & F & Classification basis and boundary \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\emph{Table~\ref{tab:tech-register} (continued).}}\\
+\toprule
+Input & Subsys. & Evidence class & Locator & F & Classification basis and boundary \\
+\midrule
+\endhead
+AzurSpace CP44 triple-junction cell & HCPV & Named in source & Backed & & CASH23 printed slide~15 names the assumed cell; qualification and life performance under $500\times$ concentration not retrieved here. \\
+Conventional flown flexible blanket & HCPV & Unverified bkgd. & Unlocated & \textbf{F} & Background only; one-sun flexible blanket is not evidence for a $500\times$ concentrating assembly. \\
+Caltech HCPV demonstration & HCPV & Unverified bkgd. & Unlocated & & Background only; no primary measurement report retrieved or used numerically. \\
+CASSIOPeiA 4-sun concentration & HCPV & Future modelled & Backed & & CASH23 printed slide~28 states 4-sun system concentration for described concept; no built article. \\
+CASSIOPeiA $125\times$ microscale HCPV & HCPV & Future modelled & Backed & & CASH23 printed slide~15 states $500\times$ total ($500/4 = 125\times$ microscale); modelled optical stage. \\
+CASSIOPeiA conical film reflector & HCPV & Future modelled & Backed & & CASH19 \S3.3 (pp.~173--175, Fig.~7) describes the 4-sun flat-film SSSC reflector; no areal mass or lifetime established. \\
+ASTRAL ultrathin radiation shield & HCPV & Future modelled & Unlocated & & Concept-level radiation shielding; no numerical value enters any calculation. \\
+Whole-satellite areal mass ($0.240$) & All & Future modelled & Backed & & CASH23 printed slide~15 states $0.240\unit{kg\,m^{-2}}$ (sunlight); aggregate projection without subsystem ledger. \\
+Solid-state GaN amplifiers ($2.45$/$5.8$) & RF & Unverified bkgd. & Unlocated & & Background only; no datasheet or billion-element space qualification record retrieved. \\
+Printed patch array panel & RF & Unverified bkgd. & Unlocated & \textbf{F} & Background only; ordinary rigid patch array is not evidence for a gossamer kilometre-scale array. \\
+Caltech flexible phased-array demo & RF & Unverified bkgd. & Unlocated & & Background only; no primary mission report retrieved or used numerically. \\
+CASSIOPeiA helical phased array & RF & Future modelled & Backed & & PAT (Cash GB~2563574~A): visual read of description pp.~1--22 and Claims~1--51 shows $1$--$1.5\unit{km}$ X,Y,Z extent and $5.8\unit{GHz}$ embodiment, with no numerical mass or delivered power; no negative asserted for EP or CN. \\
+QUB CASSIE 112-element cross-helix & RF & Subscale demo. & Backed & & MARD26 (DOI \texttt{10.1109/JWPT.2026.3654513}, QUB Pure record): 112-element ($7\times16$) $2.4\unit{GHz}$ retrodirective array, $672\unit{W}$ RF across $6.5\unit{m}$ ($172\unit{W\,m^{-2}}$ peak); subscale lab validation only, not gigawatt-scale mass closure. \\
+Space Solar HARRIER $360\degree$ WPT demo & RF & Subscale demo. & Backed & & DESNZ26 \S4.1 (p.~35, fn.~30): 2024 laboratory demonstration of $360\degree$ solid-state wireless power transmission without moving parts; subscale lab validation only. \\
+Kilometre-scale retrodirective control & RF & Future modelled & Unlocated & & Kilometre-scale orbital phase control modelled only; subscale indoor demonstrations tracked separately above. \\
+Rectenna installed areal mass & Ground & Future modelled & Unlocated & & Unresolved ground-segment parameter; examined records do not state installed rectenna areal mass (swept parametrically). \\
+\bottomrule
+\end{longtable}
+}
+
+\section{SHA-256-Pinned Primary-Source Verification Locators}
+\label{sec:supp-sources}
+
+\begin{sloppypar}\begin{itemize}
+\item \textbf{Baxter et~al.\ (2026, DESNZ26):} SHA-256 \nolinkurl{22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908}. Table~1 (p.~12) provides the Space Solar large-scale $650\unit{MW}$ GEO column; pp.~11 and~13 note unverified manufacturer claims and definitional caveats; Section~4.1 (p.~35, fn.~30) notes the 2024 HARRIER $360\degree$ WPT demonstration.
+\item \textbf{Cash (2018, GB~2563574~A):} SHA-256 \nolinkurl{7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978}. Visual read of description pp.~1--22 and Claims~1--51 (pp.~23--30): $1$--$1.5\unit{km}$ array extent and $230\unit{W\,m^{-2}}$ peak ground intensity (p.~7), $5.8\unit{GHz}$ embodiment (p.~14), $360\degree$ steering (p.~17, Claim~17), qualitative grid-power wording (Claim~36); no numerical mass or delivered electrical power located. Family members EP~3635817~B1 (\nolinkurl{807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6}, 15 claims) and CN~110998976~B (\nolinkurl{e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1}, 51 claims) carry no asserted negative.
+\item \textbf{Cash (2019, CASH19):} SHA-256 \nolinkurl{d90fcc4b7ac3135cededfa12bf3200a2cb00d8c3923cafb83f9cf455ccef7891}. Section~1.5 (p.~171) states the rounded $2\unit{GW_{\mathrm{AC}}}$ / $2{,}000\unit{t}$ ($1\unit{kW\,kg^{-1}}$) headline; Section~3.1 (p.~173) derives $2DH/\pi$; Section~3.3 (pp.~173--175) describes 4-sun SSSC flat-film reflectors; Sections~3.5--3.6 (pp.~174--176) model $625$-sun h-CPV ($70\unit{W\,cm^{-2}}$, $40\,\%$ at $86\degree\mathrm{C}$ 2-sun / $39\,\%$ at $98\degree\mathrm{C}$ 4-sun); Section~4.1 and Table~2 (pp.~176--177) specify inclined GLP orbits ($7.7\degree$--$8.7\degree$) and 1/2/4-sun variants ($1{,}070$/$1{,}350$, $1{,}470$/$1{,}770$, $2{,}050\unit{MW_{\mathrm{AC}}}$/$2{,}010\unit{t}$).
+\item \textbf{Cash (2023, CASH23):} SHA-256 \nolinkurl{3bd1dd8d39c56527bc653badec28f7b54efeb9fcf9bfabdd10f035e66e856873}. Slide~15 (PDF p.~16): five efficiencies, AM0 $1{,}365\unit{W\,m^{-2}}$, $500\times$, AzurSpace CP44, $0.240\unit{kg\,m^{-2}}$; slide~19: bulk material per GW; slide~28: $1.7\unit{km}$ (GEO) and 4-sun; slide~32: $99.7\,\%$ capacity factor.
+\item \textbf{Frazer-Nash (2020, FN20):} SHA-256 \nolinkurl{2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410}. Grid delivery and $2.45\unit{GHz}$ (p.~10), $2{,}000\unit{t}$ / $2\unit{GW}$ and $1.6\unit{km}$ antenna (p.~16), $1\unit{kW\,kg^{-1}}$ (Table~2, p.~19), 70-minute equinoctial interruption (pp.~8, 35).
+\item \textbf{Frazer-Nash (2021, FN21):} SHA-256 \nolinkurl{c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e}. Grid delivery (p.~14), $2{,}000\unit{t}$, $1.7\unit{km}$, and $6.7\times13\unit{km}$ rectenna (p.~15).
+\item \textbf{Frazer-Nash (2022, ESA):} SHA-256 \nolinkurl{745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1}. Programme context only.
+\item \textbf{Mardani et~al.\ (2026, MARD26):} DOI \texttt{10.1109/JWPT.2026.3654513}, QUB Pure record: 112-element ($7\times16$) $2.4\unit{GHz}$ cross-helix array beaming $672\unit{W}$ RF over $6.5\unit{m}$ ($172\unit{W\,m^{-2}}$ peak).
+\end{itemize}\end{sloppypar}
+
+\end{document}

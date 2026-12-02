@@ -33,7 +33,7 @@ primary_category: "physics.soc-ph"
 secondary_categories:
   - "astro-ph.IM"
 
-comments: "1 figure, 5 numbered tables and 2 appendix registers. Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.3.0)."
+comments: "1 figure, 5 numbered tables, and companion Supplementary Material (48-entry parameter ledger and 16-entry technology register). Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.4.0)."
 doi: null
 journal_ref: null
 report_number: null
