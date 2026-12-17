@@ -1,4 +1,4 @@
-manifest_version: 1.2.0
+manifest_version: 1.5.0
 redistribution_policy: Metadata and cryptographic SHA-256 digests only. No third-party
   or copyright-restricted PDFs (including Cash 2019 Elsevier Acta Astronautica) are
   redistributed in this standalone repository.
@@ -51,7 +51,8 @@ sources:
     size_bytes: 1882177
     sha256: 22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908
     licence: OGL-3.0
-    redistribution_decision: redistributed
+    redistribution_decision: not_redistributed
+    redistribution_note: Open Government Licence v3.0 permits reuse, but no third-party PDFs are bundled in this metadata-only manifest.
     citation: 'Baxter, L., Ward, K. and White, S., "Feasibility of Small-Scale Space
       Based Solar Power (SBSP) Systems for Early Market Adoption: Final report", RAF036/2425,
       Frazer-Nash Consultancy with Space Solar Engineering Ltd and Imperial College
@@ -101,7 +102,8 @@ sources:
     size_bytes: 1283463
     sha256: 7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978
     licence: published_patent_specification__open_to_public_inspection
-    redistribution_decision: redistributed
+    redistribution_decision: not_redistributed
+    redistribution_note: Open to public inspection, but no third-party PDFs are bundled in this metadata-only manifest.
     citation: Cash, I. J., "A phased array antenna and apparatus incorporating the
       same", UK Patent Application GB2563574A, International Electric Company Limited,
       application 1708945.9, priority 5 June 2017, published 26 December 2018. Retrieved
@@ -110,13 +112,14 @@ sources:
   patent-EP3635817B1.pdf:
     title: A phased array antenna and apparatus incorporating the same
     author: Ian James Cash (inventor)
-    date: 2021-12-08
+    date: 2022-06-01
     url: https://patentimages.storage.googleapis.com/aa/6c/fa/6637666c49c837/EP3635817B1.pdf
     pages: 27
     size_bytes: 835360
     sha256: 807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6
     licence: published_patent_specification__open_to_public_inspection
-    redistribution_decision: redistributed
+    redistribution_decision: not_redistributed
+    redistribution_note: Open to public inspection, but no third-party PDFs are bundled in this metadata-only manifest.
     citation: Cash, I. J., "A phased array antenna and apparatus incorporating the
       same", European Patent Specification EP3635817B1, International Electric Company
       Limited, priority 5 June 2017. Retrieved 17 August 2026 from https://patents.google.com/patent/EP3635817B1/en
@@ -132,8 +135,42 @@ sources:
     size_bytes: 2532410
     sha256: e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1
     licence: published_patent_specification__open_to_public_inspection
-    redistribution_decision: redistributed
+    redistribution_decision: not_redistributed
+    redistribution_note: Open to public inspection, but no third-party PDFs are bundled in this metadata-only manifest.
     citation: Cash, I. J., "Phased array antenna and device incorporating the phased
       array antenna", Chinese Invention Patent CN110998976B, application 201880049251.5,
       priority 5 June 2017, granted 11 March 2022. Retrieved 17 August 2026 from https://patents.google.com/patent/CN110998976B/en
       (SHA-256 e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1).
+  fnc-esa-2022-cost-benefit-final-report.pdf:
+    title: 'Study on Cost-Benefit Analysis of Space-Based Solar Power (SBSP) Generation
+      for Terrestrial Energy Needs: Final Report'
+    author: Frazer-Nash Consultancy Ltd
+    date: 2022-08
+    report_identifier: 014843-101, 53886R Issue 1.0 (ESA contract 4000137390/22/NL/GLC)
+    url: https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf
+    pages: 82
+    size_bytes: 2214049
+    sha256: 745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1
+    licence: frazer_nash_copyright__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: 'Frazer-Nash Consultancy Ltd, "Study on Cost-Benefit Analysis of Space-Based
+      Solar Power (SBSP) Generation for Terrestrial Energy Needs: Final Report", 014843-101,
+      53886R Issue 1.0, for the European Space Agency, August 2022, 82 pp. Table 3-1
+      (pp. 20-21, 45) reports a 6-subsystem mass breakdown for a 1.44 GW, 2,064.2 t
+      2-sun planar-mirror CASSIOPeiA variant; Section 3.2.2.5 (p. 22) models 95-98.5%
+      load factors (SHA-256 745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1).'
+  nasa-otps-2024-space-based-solar-power.pdf:
+    title: Space-Based Solar Power
+    author: Erica Rodgers, Ellen Gertsen, Jordan Sotudeh, Carie Mullins, Amanda Hernandez,
+      Hanh Nguyen Le, Phil Smith, and Nikolai Joseph (NASA Office of Technology, Policy,
+      and Strategy)
+    date: 2024-01-11
+    report_identifier: NASA Report ID 20230018600
+    url: https://ntrs.nasa.gov/citations/20230018600
+    sha256: 60ecde4628d6f4057ace4e853d3f429165d5642ff9e3028a9fa4fad2a64745a4
+    licence: us_government_public_domain__not_redistributed
+    redistribution_decision: not_redistributed
+    citation: 'Rodgers, E. et al., "Space-Based Solar Power", NASA Office of Technology,
+      Policy, and Strategy, Report ID 20230018600, 11 January 2024. Tables 4, 6, 7 and 9
+      specify RD1 (5,852 t, 2,029 MW avg at 0.997 CF, 50% non-power share) and RD2
+      (10,000 t, 2,022 MW avg at 0.60 CF) (SHA-256 60ecde4628d6f4057ace4e853d3f429165d5642ff9e3028a9fa4fad2a64745a4).'

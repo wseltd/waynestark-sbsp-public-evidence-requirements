@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software or manuscript, please cite the v1.4.0 release (Zenodo DOI minted upon public release tag v1.4.0)."
+message: "If you use this software or technical note, please cite the v1.5.0 release (Zenodo DOI minted upon public release)."
 type: software
-title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures"
-version: "1.4.0"
-date-released: "2026-12-01"
+title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: A Technical Note and Reproducible Evidence Synthesis"
+version: "1.5.0"
+date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/wseltd/waynestark-sbsp-public-evidence-requirements"
 authors:
@@ -11,11 +11,12 @@ authors:
     given-names: "Onur A. W."
     affiliation: "Waynestark Enterprises Limited"
     email: "onur@wselimited.com"
-abstract: "Standalone open-source code, derived tabular/JSON evidence, manuscript source and compiled PDF, and zero-dependency standard-library verification suite inverting aggregate public power and mass claims for two microwave space-based solar power architectures into conditional subsystem requirements maps."
+abstract: "Technical note and reproducible public-evidence synthesis inverting aggregate power and mass claims for two microwave space-based solar power architectures into conditional subsystem requirements maps, benchmarked against NASA (2024), ESA SOLARIS (2023), and Frazer-Nash (2022), with exploratory RF diffraction, penumbra/storage energy-balance checks, and a fail-closed Python screening package."
 keywords:
   - space-based-solar-power
   - cassiopeia
   - requirements-map
   - specific-power
   - geostationary-eclipse
+  - microwave-diffraction
   - reproducibility

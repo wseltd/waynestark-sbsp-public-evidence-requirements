@@ -763,6 +763,35 @@ def test_run_classification_is_fixed():
     assert CLOSURE_CLASSIFICATION == "DATA_LIMITED_AT_SUBSYSTEM_CLOSURE"
 
 
+def test_bibliography_verification_receipt_bound_to_manuscript():
+    """Bibliography receipt passes 14/14 and binds to current paper/main.tex hashes."""
+    import hashlib
+    import json
+
+    repo = Path(__file__).resolve().parents[1]
+    receipt = json.loads((repo / "evidence" / "BIBLIOGRAPHY_VERIFICATION.json").read_text(encoding="utf-8"))
+    assert receipt["status"] == "PASS"
+    assert receipt["summary"]["verified_entries"] == 14
+    assert receipt["summary"]["total_entries"] == 14
+    assert receipt["summary"]["error_count"] == 0
+    main_bytes = (repo / "paper" / "main.tex").read_bytes()
+    assert receipt["input_fingerprints"]["files"]["main.tex"] == hashlib.sha256(main_bytes).hexdigest()
+
+
+def test_comparator_and_reader_reuse_nasa_rd1():
+    """Exploratory comparator audit reproduces Frazer-Nash 2022, NASA RD1 reuse, and 5.8 GHz diffraction bounds."""
+    import json
+
+    repo = Path(__file__).resolve().parents[1]
+    audit = json.loads(
+        (repo / "results" / "comparators" / "comparator_and_rf_coupling_audit.json").read_text(encoding="utf-8")
+    )
+    assert audit["reader_reuse"]["second_case_NASA_OTPS_2024_RD1"]["influenced_development"] is False
+    assert abs(audit["reader_reuse"]["second_case_NASA_OTPS_2024_RD1"]["delivered_peak_GW"] - 2.034896) < 1e-4
+    assert audit["reader_reuse"]["unsupported_case_exceptions"]["cross_revision_mix"] == "CrossRevisionError"
+    assert audit["rf_coupling"]["modern_5p8GHz_uk_groundcircle_6700m"][0]["eta_beam_opt_gaussian_bound"] < 0.60
+
+
 def test_standalone_verify_all_claims_passes():
     """End-to-end verification script passes cleanly."""
     import subprocess

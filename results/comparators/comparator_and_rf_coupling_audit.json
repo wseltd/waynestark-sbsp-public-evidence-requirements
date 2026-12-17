@@ -1,0 +1,360 @@
+{
+  "comparators_and_geometry": {
+    "external_comparators": {
+      "FN2022_Table3_1_CASSIOPeiA_2sun": {
+        "delivered_grid_MW": 1440.0,
+        "grid_specific_power_kW_kg": 0.6976068210444725,
+        "listed_non_pv_refl_rf_fraction": 0.09592093789361497,
+        "load_factor_range_sec3225": [
+          0.95,
+          0.985
+        ],
+        "rf_areal_mass_over_2km_circle_kg_m2": 0.11408226320827058,
+        "sha256": "745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1",
+        "source": "Frazer-Nash Consultancy (2022) ESA CBA Report 014843-101, Table 3-1, pp. 20-21 & 45",
+        "subsystems_t": {
+          "Comms_Control": 9.5,
+          "PV": 1349.2,
+          "Reflector": 158.6,
+          "Structure": 186.4,
+          "Thrusters": 2.1,
+          "WPT_RF": 358.4
+        },
+        "total_mass_t": 2064.2
+      },
+      "NASA_OTPS_2024_RD1": {
+        "delivered_avg_MW_at_0p997_CF": 2028.7913440123634,
+        "delivered_peak_MW": 2034.8960321086895,
+        "grid_specific_power_avg_kW_kg": 0.34668341490300125,
+        "grid_specific_power_peak_kW_kg": 0.34772659468706246,
+        "non_power_mass_share": 0.5,
+        "pv_dc_per_power_mass_kW_kg": 1.8767138157894736,
+        "sha256": "60ecde4628d6f4057ace4e853d3f429165d5642ff9e3028a9fa4fad2a64745a4",
+        "source": "Rodgers et al. (2024), NASA OTPS Report ID 20230018600, Tables 4, 6, 7, 9",
+        "stated_capacity_factor": 0.997,
+        "total_mass_t": 5852.0,
+        "whole_sat_areal_mass_kg_m2": 0.5100671140939598
+      },
+      "NASA_OTPS_2024_RD2": {
+        "delivered_avg_MW_at_0p60_CF": 2021.9484673615498,
+        "delivered_peak_MW": 3369.91411226925,
+        "grid_specific_power_avg_kW_kg": 0.20219484673615498,
+        "grid_specific_power_peak_kW_kg": 0.336991411226925,
+        "non_power_mass_share": 0.5,
+        "source": "Rodgers et al. (2024), NASA OTPS Report ID 20230018600, Tables 4, 6, 7, 9",
+        "total_mass_t": 10000.0,
+        "whole_sat_areal_mass_kg_m2": 0.5263157894736842
+      },
+      "TAS_ESA_SOLARIS_2023": {
+        "delivered_peak_MW": 1000.0,
+        "grid_specific_power_kW_kg": 0.15,
+        "implied_mass_t": 6666.666666666667,
+        "source": "Thales Alenia Space (2023) ESA SOLARIS Pre-Phase A, summary transcribed in DESNZ (2026) Table 1, p. 12 (full ESA Nebula PDF unretrieved here)",
+        "whole_sat_areal_mass_kg_m2_at_1365": 1.0705882352941176
+      }
+    },
+    "geometry_area_ratios": {
+      "helicoid_surface_to_projected_H_eq_D": 2.0791882501392847,
+      "planar_45deg_mirror_ratio": 1.4142135623730951,
+      "sssc_dual_mirror_min_ratio": 1.7677669529663689
+    },
+    "legacy_eol_degradation_sensitivity": {
+      "deg_0pct": {
+        "capture_area_km2": 8.2784,
+        "panel_areal_kg_m2": 0.8915336129634077,
+        "pv_allowance_t": 1845.1179653890688,
+        "req_bol_pv_dc_kW_kg": 1.9279595687779734
+      },
+      "deg_15pct": {
+        "capture_area_km2": 9.73929411764706,
+        "panel_areal_kg_m2": 0.7548035710188966,
+        "pv_allowance_t": 1837.8134948008335,
+        "req_bol_pv_dc_kW_kg": 2.277202739886042
+      },
+      "deg_20pct": {
+        "capture_area_km2": 10.348,
+        "panel_areal_kg_m2": 0.7092268903707262,
+        "pv_allowance_t": 1834.7699653890686,
+        "req_bol_pv_dc_kW_kg": 2.4235414411621217
+      }
+    }
+  },
+  "penumbra_and_storage": {
+    "GLP_i7p7_Omega0": {
+      "effective_penumbra_loss_frac": 0.014103513912398028,
+      "effective_penumbra_loss_h_8760": 123.54678187260673,
+      "effective_penumbra_loss_h_tropical": 123.62876277827672,
+      "max_effective_loss_min": 69.59584148194583,
+      "umbra_frac_tan": 0.013205179537512199,
+      "umbra_h_8760": 115.67737274860686,
+      "umbra_h_tropical": 115.75413181622253
+    },
+    "GLP_i8p7_Omega0": {
+      "effective_penumbra_loss_frac": 0.015139826837430134,
+      "effective_penumbra_loss_h_8760": 132.62488309588798,
+      "effective_penumbra_loss_h_tropical": 132.7128878813286,
+      "max_effective_loss_min": 69.59584148194583,
+      "umbra_frac_tan": 0.014167126388810604,
+      "umbra_h_8760": 124.1040271659809,
+      "umbra_h_tropical": 124.18637783825378
+    },
+    "equatorial_GEO": {
+      "effective_penumbra_loss_frac": 0.009385102224835538,
+      "effective_penumbra_loss_h_8760": 82.21349548955932,
+      "effective_penumbra_loss_h_tropical": 82.26804921177185,
+      "max_effective_loss_min": 69.59584148194583,
+      "umbra_frac_tan": 0.008803120440036984,
+      "umbra_h_8760": 77.11533505472397,
+      "umbra_h_tropical": 77.16650583321783
+    },
+    "storage_energy_balance_2GW": {
+      "eta_rt_100pct": {
+        "A2_charging_input_GWh_at_2GW": 101.76498422262242,
+        "A2_storage_loss_GWh_at_2GW": 0.0,
+        "A2_uplift_pct_penumbra_8760": 0.644559479084751,
+        "A2_uplift_pct_umbra": 0.5860122576874498,
+        "A3_uplift_pct_umbra": 0.8886782925651452
+      },
+      "eta_rt_75pct": {
+        "A2_charging_input_GWh_at_2GW": 135.6866456301632,
+        "A2_storage_loss_GWh_at_2GW": 33.921661407540796,
+        "A2_uplift_pct_penumbra_8760": 0.8594126387796681,
+        "A2_uplift_pct_umbra": 0.7813496769165996,
+        "A3_uplift_pct_umbra": 1.18490439008686
+      },
+      "eta_rt_80pct": {
+        "A2_charging_input_GWh_at_2GW": 127.20623027827801,
+        "A2_storage_loss_GWh_at_2GW": 25.441246055655604,
+        "A2_uplift_pct_penumbra_8760": 0.8056993488559385,
+        "A2_uplift_pct_umbra": 0.7325153221093123,
+        "A3_uplift_pct_umbra": 1.1108478657064313
+      },
+      "eta_rt_85pct": {
+        "A2_charging_input_GWh_at_2GW": 119.72351085014402,
+        "A2_storage_loss_GWh_at_2GW": 17.958526627521607,
+        "A2_uplift_pct_penumbra_8760": 0.7583052695114717,
+        "A2_uplift_pct_umbra": 0.6894261855146468,
+        "A3_uplift_pct_umbra": 1.0455038736060531
+      },
+      "eta_rt_90pct": {
+        "A2_charging_input_GWh_at_2GW": 113.07220469180268,
+        "A2_storage_loss_GWh_at_2GW": 11.307220469180274,
+        "A2_uplift_pct_penumbra_8760": 0.7161771989830567,
+        "A2_uplift_pct_umbra": 0.6511247307638331,
+        "A3_uplift_pct_umbra": 0.9874203250723835
+      }
+    },
+    "year_length_reconciliation": {
+      "availability_py_illum_frac_mixed_8760": 0.9911914963343252,
+      "capacity_factor_closure_json_illum_frac_8766": 0.9911975254264989,
+      "dimensionless_orbit_illum_frac": 0.991196879559963,
+      "julian_year_h": 8766.0,
+      "non_leap_year_h": 8760.0,
+      "tropical_year_h": 8765.8128,
+      "umbra_hours_delta_tropical_vs_8760": 0.047157056587238344
+    }
+  },
+  "reader_reuse": {
+    "second_case_NASA_OTPS_2024_RD1": {
+      "D1600_f50_rf05_allowance_t": 1920.6903508512657,
+      "D1600_f50_rf05_req_kW_kg": 2.8590056812469675,
+      "D1600_f50_rf10_allowance_t": 915.3807017025324,
+      "D1600_f50_rf10_req_kW_kg": 5.998886162649816,
+      "D1600_f50_rf20_allowance_t": -1095.2385965949352,
+      "D1600_f50_rf20_req_is_nan": true,
+      "api_usability_note": "space_solar_2026_map() accepts arbitrary ArchitectureTarget instances and custom diameters_m, but retains hardcoded mass_target_label='MANUFACTURER_CLAIM_DERIVED_MASS_TARGET' and fixed RF/unresolved grids.",
+      "delivered_peak_GW": 2.03489603210869,
+      "influenced_development": false,
+      "pv_dc_GW": 5.491264625,
+      "zero_deduction_floor_kW_kg": 0.9383569078947369
+    },
+    "unsupported_case_exceptions": {
+      "cell_area_mass_basis_trap": "UnresolvedValueError",
+      "cross_revision_mix": "CrossRevisionError",
+      "nonpositive_diameter": "ValueError",
+      "numeric_value_on_unresolved": "UnresolvedValueError",
+      "require_conflicting_legacy_diameter": "UnresolvedValueError",
+      "require_unresolved_2026_diameter": "UnresolvedValueError",
+      "undeclared_key_borrow": "CrossRevisionError"
+    },
+    "worked_example_2026_900m": {
+      "f0_sigmaRF1_allowance_t": 333.97674137941027,
+      "f0_sigmaRF1_req_kW_kg": 3.9329086048774102,
+      "f0_sigmaRF2_allowance_t": -302.1957709725228,
+      "f0_sigmaRF2_req_is_nan": true,
+      "row_count": 49
+    }
+  },
+  "rf_coupling": {
+    "legacy_2p45GHz": {
+      "uk_1600m": {
+        "Dr_perp_m": 6703.010174881481,
+        "Dt_m": 1600.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9469187738266227,
+        "eta_beam_opt_gaussian_bound": 0.9589855502821731,
+        "eta_beam_uniform_airy": 0.8372572564523141,
+        "freq_GHz": 2.45,
+        "tau": 1.7871292181108034
+      },
+      "uk_1700m": {
+        "Dr_perp_m": 6703.010174881481,
+        "Dt_m": 1700.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9568427994195565,
+        "eta_beam_opt_gaussian_bound": 0.9728271128625918,
+        "eta_beam_uniform_airy": 0.8377837395827031,
+        "freq_GHz": 2.45,
+        "tau": 1.8988247942427283
+      },
+      "zenith_1700m": {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 1700.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.9628549889628916,
+        "eta_beam_opt_gaussian_bound": 0.9846003171195207,
+        "eta_beam_uniform_airy": 0.8382000826392463,
+        "freq_GHz": 2.45,
+        "tau": 2.042892156221478
+      }
+    },
+    "modern_5p8GHz_uk_groundcircle_6700m": [
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 500.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.5705987834056208,
+        "eta_beam_opt_gaussian_bound": 0.5937881977278486,
+        "eta_beam_uniform_airy": 0.5822281304541492,
+        "freq_GHz": 5.8,
+        "tau": 0.949147288325198
+      },
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 750.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.8591698141246388,
+        "eta_beam_opt_gaussian_bound": 0.8682674164679275,
+        "eta_beam_uniform_airy": 0.8033252615272919,
+        "freq_GHz": 5.8,
+        "tau": 1.423720932487797
+      },
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 1000.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9568084156678699,
+        "eta_beam_opt_gaussian_bound": 0.9727723505948338,
+        "eta_beam_uniform_airy": 0.8377836302435171,
+        "freq_GHz": 5.8,
+        "tau": 1.898294576650396
+      },
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 1250.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9647046688719317,
+        "eta_beam_opt_gaussian_bound": 0.996413231400352,
+        "eta_beam_uniform_airy": 0.8511345928992213,
+        "freq_GHz": 5.8,
+        "tau": 2.3728682208129954
+      },
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 1500.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9699589581321789,
+        "eta_beam_opt_gaussian_bound": 0.9996988569552624,
+        "eta_beam_uniform_airy": 0.891148819603679,
+        "freq_GHz": 5.8,
+        "tau": 2.847441864975594
+      },
+      {
+        "Dr_perp_m": 4812.11063728064,
+        "Dt_m": 1700.0,
+        "R_km": 38518.48248423885,
+        "eta_beam_10db_gaussian": 0.9760653195180077,
+        "eta_beam_opt_gaussian_bound": 0.9999699959878302,
+        "eta_beam_uniform_airy": 0.9083200297700302,
+        "freq_GHz": 5.8,
+        "tau": 3.2271007803056735
+      }
+    ],
+    "modern_5p8GHz_zenith_6700m": [
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 500.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.8586599898523534,
+        "eta_beam_opt_gaussian_bound": 0.8677794726436696,
+        "eta_beam_uniform_airy": 0.803041608983268,
+        "freq_GHz": 5.8,
+        "tau": 1.4224219094939463
+      },
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 750.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.9642262624444519,
+        "eta_beam_opt_gaussian_bound": 0.9894580126379506,
+        "eta_beam_uniform_airy": 0.839698233870167,
+        "freq_GHz": 5.8,
+        "tau": 2.1336328642409197
+      },
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 1000.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.969910174026694,
+        "eta_beam_opt_gaussian_bound": 0.9996943703106675,
+        "eta_beam_uniform_airy": 0.8909559371187048,
+        "freq_GHz": 5.8,
+        "tau": 2.8448438189878926
+      },
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 1250.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.9776849630779811,
+        "eta_beam_opt_gaussian_bound": 0.9999967780556775,
+        "eta_beam_uniform_airy": 0.9099380618809242,
+        "freq_GHz": 5.8,
+        "tau": 3.556054773734866
+      },
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 1500.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.9798548005953296,
+        "eta_beam_opt_gaussian_bound": 0.9999999876493457,
+        "eta_beam_uniform_airy": 0.9242508691843463,
+        "freq_GHz": 5.8,
+        "tau": 4.267265728481839
+      },
+      {
+        "Dr_perp_m": 6700.0,
+        "Dt_m": 1700.0,
+        "R_km": 35786.032,
+        "eta_beam_10db_gaussian": 0.9837516286366588,
+        "eta_beam_opt_gaussian_bound": 0.9999999999304632,
+        "eta_beam_uniform_airy": 0.9371205212574275,
+        "freq_GHz": 5.8,
+        "tau": 4.836234492279417
+      }
+    ],
+    "required_Dt_5p8GHz_for_tau1p65_m": {
+      "uk_ground_circle_6700m": 869.2012400475166,
+      "zenith_6700m": 579.9966904991708
+    },
+    "uk_51p5N_geometry": {
+      "elevation_deg": 31.054141523817442,
+      "legacy_13km_foreshortened_m": 6706.021702173832,
+      "legacy_equiv_beam_normal_D_m": 6703.010174881481,
+      "modern_6p7km_ground_circle_equiv_D_m": 4812.11063728064,
+      "sin_el": 0.5158478232441409,
+      "slant_range_km": 38518.48248423885
+    }
+  },
+  "schema": "sbsp-exploratory-comparator-rf-audit/1",
+  "status_note": "Exploratory post-hoc comparator, RF-diffraction, penumbra/storage, and reader-reuse verification record; frozen baseline artifacts in results/public_evidence/ remain untouched."
+}

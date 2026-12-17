@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for waynestark-sbsp-public-evidence-requirements (v1.2.0)."""
+"""Independent standalone verification runner for waynestark-sbsp-public-evidence-requirements (v1.5.0)."""
 from __future__ import annotations
 
 from collections import Counter
@@ -207,10 +207,41 @@ def main() -> int:
                 f"Byte mismatch on regenerated artefact: results/public_evidence/{rel_f}"
             )
 
+    # 9. Verify hash-bound bibliography verification receipt matches current paper/main.tex
+    bib_receipt = json.loads((REPO / "evidence/BIBLIOGRAPHY_VERIFICATION.json").read_text(encoding="utf-8"))
+    assert bib_receipt["status"] == "PASS", f"Bibliography receipt status != PASS: {bib_receipt['status']}"
+    assert bib_receipt["summary"]["verified_entries"] == bib_receipt["summary"]["total_entries"] == 14
+    assert bib_receipt["summary"]["error_count"] == 0 and bib_receipt["summary"]["warning_count"] == 0
+    main_tex_bytes = (REPO / "paper/main.tex").read_bytes()
+    assert bib_receipt["input_fingerprints"]["files"]["main.tex"] == hashlib.sha256(main_tex_bytes).hexdigest(), (
+        "paper/main.tex SHA-256 drifted from evidence/BIBLIOGRAPHY_VERIFICATION.json"
+    )
+    main_tex_text = main_tex_bytes.decode("utf-8")
+    bib_start = main_tex_text.index("\\begin{thebibliography}")
+    bib_end = main_tex_text.index("\\end{thebibliography}") + len("\\end{thebibliography}")
+    bib_block_sha = hashlib.sha256(main_tex_text[bib_start:bib_end].strip().encode("utf-8")).hexdigest()
+    assert bib_receipt["input_fingerprints"]["bibliography_block_sha256"] == bib_block_sha, (
+        "paper/main.tex bibliography block drifted from evidence/BIBLIOGRAPHY_VERIFICATION.json"
+    )
+
+    # 10. Verify exploratory comparator, RF-diffraction, penumbra/storage & reader-reuse audit record
+    comp = json.loads((REPO / "results/comparators/comparator_and_rf_coupling_audit.json").read_text(encoding="utf-8"))
+    fn22 = comp["comparators_and_geometry"]["external_comparators"]["FN2022_Table3_1_CASSIOPeiA_2sun"]
+    assert abs(sum(fn22["subsystems_t"].values()) - 2064.2) < 1e-6
+    assert abs(fn22["grid_specific_power_kW_kg"] - 1440.0 / 2064.2) < 1e-9
+    rd1 = comp["comparators_and_geometry"]["external_comparators"]["NASA_OTPS_2024_RD1"]
+    assert abs(rd1["total_mass_t"] - 5852.0) < 1e-6 and abs(rd1["non_power_mass_share"] - 0.50) < 1e-9
+    rf_uk_500 = comp["rf_coupling"]["modern_5p8GHz_uk_groundcircle_6700m"][0]
+    assert rf_uk_500["Dt_m"] == 500.0 and rf_uk_500["eta_beam_opt_gaussian_bound"] < 0.60
+    assert abs(comp["penumbra_and_storage"]["equatorial_GEO"]["effective_penumbra_loss_h_8760"] - 82.21) < 0.05
+    assert comp["reader_reuse"]["unsupported_case_exceptions"]["cross_revision_mix"] == "CrossRevisionError"
+    assert abs(comp["reader_reuse"]["second_case_NASA_OTPS_2024_RD1"]["delivered_peak_GW"] - 2.034896) < 1e-4
+
     print(
         f"[PASS] manifest={checked} files | regen={len(frozen_files)}/{len(frozen_files)} byte-identical | "
         f"legacy=392 rows | 2026=294 rows (2-way tie verified) | ceiling={res_kg/1000:.1f} t (1.93 kW/kg, tbl2=0.6174) | "
-        f"2026_floor=1.3539 kW/kg | umbra=77.1625/77.2185 h/yr (GLP=115.75-124.19 h/yr) | uplift=+0.586%/+0.889% | ledger=48 | tech=16"
+        f"2026_floor=1.3539 kW/kg | umbra=77.1625/77.2185 h/yr (penumbra=82.21 h/yr; GLP=115.75-124.19 h/yr) | "
+        f"uplift=+0.586%/+0.889% | ledger=48 | tech=16 | bib=14/14 PASS | comparators+RF+reuse PASS"
     )
     print("OVERALL: PASS")
     return 0

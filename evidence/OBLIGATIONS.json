@@ -1,5 +1,5 @@
 {
-  "schema": "ai-science-obligations/1",
+  "schema": "sbsp-verification-obligations/1",
   "obligations": [
     {
       "id": "OB-SBSP-01-qrect-chain",
@@ -180,7 +180,7 @@
     {
       "id": "OB-SBSP-17-energy-conservation-A2",
       "kind": "energy_conservation_storage_check",
-      "description": "A2 (99.7% CF at 2 GW) requires 101.765 GWh/yr deficit & >= +0.5860% lossless uplift; single-pass energy is not a universal A2 capacity bound; 0.98 CF needs zero storage (F47, F53)",
+      "description": "A2 (99.7% CF at 2 GW) requires 101.765 GWh/yr deficit & >= +0.5860% lossless uplift; single-pass energy is not a universal A2 capacity bound; 0.98 CF needs zero storage",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
       "artifact_sha256": "2e1a24c48056a81a2af92145b05f32630ffa175fc90b35e6ee0549586d6448f9",
       "rated_power_gw": 2.0,
@@ -214,7 +214,7 @@
     {
       "id": "OB-SBSP-18-energy-conservation-A3",
       "kind": "energy_conservation_storage_check",
-      "description": "A3 (full umbra coverage at 2 GW) requires 154.325 GWh/yr deficit & >= +0.8887% lossless uplift assuming continuous illuminated delivery without diverting non-eclipse outages to charging (F47, F53)",
+      "description": "A3 (full umbra coverage at 2 GW) requires 154.325 GWh/yr deficit & >= +0.8887% lossless uplift assuming continuous illuminated delivery without diverting non-eclipse outages to charging",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
       "artifact_sha256": "2e1a24c48056a81a2af92145b05f32630ffa175fc90b35e6ee0549586d6448f9",
       "rated_power_gw": 2.0,
@@ -243,7 +243,7 @@
     {
       "id": "OB-SBSP-19-eclipse-model-form-vs-quadrature",
       "kind": "model_form_vs_quadrature_check",
-      "description": "Shadow-boundary model-form delta (0.0560 h/yr) exceeds Simpson quadrature convergence (5e-5 h) by >1,000x and is disclosed (F48)",
+      "description": "Shadow-boundary model-form delta (0.0560 h/yr) exceeds Simpson quadrature convergence (5e-5 h) by >1,000x and is disclosed",
       "artifact_path": "results/public_evidence/public_evidence_summary.json",
       "artifact_sha256": "2e1a24c48056a81a2af92145b05f32630ffa175fc90b35e6ee0549586d6448f9",
       "primary_json_path": "eclipse_model_form_comparison.primary_tan_alpha.umbra_hours_per_year",
@@ -259,7 +259,7 @@
     {
       "id": "OB-SBSP-20-2026-tied-max-and-table2-rounding",
       "kind": "extremum_uniqueness_and_rounding_check",
-      "description": "2026 f_unres=0 maximum 15.171585 kW/kg is a 2-way tie at (750 m, 2.00) and (1500 m, 0.50); Table 2 row rounds to 0.6174 (F49)",
+      "description": "2026 f_unres=0 maximum 15.171585 kW/kg is a 2-way tie at (750 m, 2.00) and (1500 m, 0.50); Table 2 row rounds to 0.6174",
       "artifact_path": "results/public_evidence/space_solar_2026_conditional.csv",
       "artifact_sha256": "c2aa97652834cbf856679e9d7d05d29e2bd8c2a0028e3ea9e314a53331f21e4d",
       "filter_field": "unresolved_fraction",

@@ -1,4 +1,4 @@
-title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures"
+title: "Public-Evidence Requirements Maps for Two Microwave Space-Based Solar Power Architectures: A Technical Note and Reproducible Evidence Synthesis"
 
 authors:
   - name: "Aydogan, Onur A. W."
@@ -6,34 +6,31 @@ authors:
     email: "onur@wselimited.com"
 
 abstract: |
-  National energy assessments report gigawatt-scale microwave space-based solar power
-  concepts via aggregate power and mass claims, yet public records rarely disclose
-  complete subsystem mass budgets. Rather than predicting spacecraft mass from assumed
-  inputs, we algebraically invert published aggregate constraints into conditional
-  subsystem requirements maps for two revisions kept strictly separate: a legacy
-  2 GW, 2,000 t (2.45 GHz) CASSIOPeiA-class benchmark and a 2026 650 MW, 0.67 kW/kg
-  (5.8 GHz) Space Solar concept. Across five public architecture documents, 18 of 48
-  required parameters remain unresolved and 2 conflict; a 16-entry technology register
-  finds subscale laboratory beaming demonstrations alongside future-modelled concepts,
-  with no public record closing gigawatt-scale hardware mass. The legacy efficiency
-  chain is under-determined, setting a capture-area floor of 7.86 km^2. Under
-  permissive baseline settings (1,700 m transmitter, zero unresolved mass), the
-  residual photovoltaic ceiling is 1,845 t (1.93 kW/kg photovoltaic DC), with
-  transmitter mass exhausting the budget at 0.33-0.86 kg/m^2 across 0-60% unresolved
-  mass. For the 2026 claim-derived 970 t target, the zero-deduction endpoint is
-  1.35 kW/kg (0.17-0.43 kg/m^2 crossings at 1,700 m). Equatorial geostationary umbra
-  (77.2 h/yr; higher in frozen inclined Laplace-plane orbits) sets 2.25 and 0.73 GWh
-  idealised single-pass lower bounds for uninterrupted delivery, excludes a no-storage
-  99.7% capacity-factor reading, and requires at least +0.59% illuminated generation
-  uplift or external charging to satisfy annual energy conservation. All outputs are
-  conditional requirements scoped strictly to examined public records, never mass
-  predictions or hardware feasibility verdicts.
+  Public energy assessments cite microwave space-based solar power (SBSP) concepts at headline
+  specific powers (0.67-1.00 kW/kg) that are roughly two to six times higher than NASA and
+  ESA SOLARIS system baselines, yet rarely disclose matching subsystem mass budgets. Rather
+  than predicting spacecraft mass from assumed inputs, this technical note and reproducible
+  evidence synthesis algebraically inverts published aggregate constraints into conditional
+  subsystem requirements maps for two architectures kept strictly separate: a legacy 2 GW,
+  2,000 t (2.45 GHz) CASSIOPeiA-class benchmark and a 2026 650 MW, 0.67 kW/kg (5.8 GHz) Space
+  Solar concept. Across examined public records, 18 of 48 required parameters remain unresolved
+  and two conflict, while an earlier six-subsystem breakdown (Frazer-Nash, 2022) allocates
+  under ten per cent of platform mass to non-power structure, controls, and thrusters without
+  separate thermal, propellant, shielding, or margin lines (compared with half of dry mass in
+  NASA's 2024 assessment). The legacy chain sets a capture-area floor of 7.86 km^2 and an
+  optimistic zero-unresolved photovoltaic ceiling of 1.93 kW/kg DC; exploratory diffraction
+  checks show that 5.8 GHz apertures matched to the 2026 rectenna sit near 580-1,000 m rather
+  than the 1,700 m scan edge. Geostationary eclipses exclude unbuffered 99.7% capacity factors
+  (an assumption appearing in both proponent slides and NASA's 2024 RD1 model) and require
+  storage plus illuminated generation uplift. Researchers can apply the fail-closed screening
+  package to custom architectures; all outputs are conditional requirements rather than mass
+  predictions or feasibility verdicts.
 
 primary_category: "physics.soc-ph"
 secondary_categories:
   - "astro-ph.IM"
 
-comments: "1 figure, 5 numbered tables, and companion Supplementary Material (48-entry parameter ledger and 16-entry technology register). Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.4.0)."
+comments: "Technical note and reproducible evidence synthesis: 1 figure, 6 numbered tables, and companion Supplementary Material (48-entry parameter ledger, 16-entry technology register, and exploratory RF-diffraction/penumbra/storage tables). Companion code and evidence repository: waynestark-sbsp-public-evidence-requirements (v1.5.0)."
 doi: null
 journal_ref: null
 report_number: null

@@ -1,0 +1,954 @@
+{
+  "schema": "ai-science-bibliography-receipt/1",
+  "generated_utc": "2026-12-17T00:22:30Z",
+  "target_tex": "paper/main.tex",
+  "status": "PASS",
+  "epistemic_scope": {
+    "what_this_establishes": "Publication existence (or recorded authority substantiation) and bibliographic identity consistency (authors, title, year, identifiers, and publication status as of status_checked_utc).",
+    "what_this_does_not_establish": "Does NOT establish that any cited publication supports the scientific claim in the citing sentence; semantic support remains governed separately by passage-level verification (AC-04 / citation_support.py).",
+    "remaining_coverage_limits": [
+      "Does not verify semantic claim entailment, full-text passages, or page/equation locators.",
+      "Publication status reflects provider records at status_checked_utc, not subsequent notices.",
+      "Non-DOI/non-arXiv resources rely on their recorded publisher, institutional, catalogue, or software-release authority."
+    ]
+  },
+  "input_fingerprints": {
+    "files": {
+      "main.tex": "82d165f0919cdfe905da1134913bc2f15769922b75e639247c48630099f1f4d7"
+    },
+    "bibliography_block_sha256": "87320042605c29f396a04c1862c5e7a4d14bbe03d0c7675b37a9944168a1b02c"
+  },
+  "summary": {
+    "total_entries": 14,
+    "verified_entries": 14,
+    "verified_doi_arxiv_entries": 6,
+    "verified_non_doi_entries": 8,
+    "unverified_entries": 0,
+    "unresolved_entries": 0,
+    "failed_entries": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "cited_keys_checked": 14
+  },
+  "retraction_dispositions": {},
+  "canonical_records": {
+    "doi:10.1016/j.actaastro.2024.08.006": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.actaastro.2024.08.006",
+      "returned_id": "10.1016/j.actaastro.2024.08.006",
+      "doi": "10.1016/j.actaastro.2024.08.006",
+      "title": "Wireless power transfer in space using flexible, lightweight, coherent arrays",
+      "authors": [
+        "Alex Ayling",
+        "Austin Fikes",
+        "Oren S. Mizrahi",
+        "Ailec Wu",
+        "Raha Riazati",
+        "Jesse Brunet",
+        "Behrooz Abiri",
+        "Florian Bohn",
+        "Matan Gal-Katziri",
+        "Mohammed Reza M. Hashemi",
+        "Sharmila Padmanabhan",
+        "Damon Russell",
+        "Ali Hajimiri"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "crossref_record": {
+        "doi": "10.1016/j.actaastro.2024.08.006",
+        "title": "Wireless power transfer in space using flexible, lightweight, coherent arrays",
+        "authors": [
+          "Alex Ayling",
+          "Austin Fikes",
+          "Oren S. Mizrahi",
+          "Ailec Wu",
+          "Raha Riazati",
+          "Jesse Brunet",
+          "Behrooz Abiri",
+          "Florian Bohn",
+          "Matan Gal-Katziri",
+          "Mohammed Reza M. Hashemi",
+          "Sharmila Padmanabhan",
+          "Damon Russell",
+          "Ali Hajimiri"
+        ],
+        "year": 2024,
+        "container": "Acta Astronautica",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.actaastro.2024.08.006",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 23,
+        "reference_count": 53,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2024.08.006",
+      "retrieved_utc": "2026-12-17T00:20:14Z",
+      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "response_sha256": "8a3974acef64e6cb6eaa26faa1bd8d119667d83bc56e5ed21eb7543a88b38a28"
+    },
+    "key:desnz2026": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "institutional_repository",
+      "provider": "uk_gov_desnz_archive",
+      "authority": "UK Department for Energy Security and Net Zero (DESNZ)",
+      "queried_id": "RAF036/2425",
+      "returned_id": "RAF036/2425 (SHA-256 22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908)",
+      "source_url": "https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "Feasibility of small-scale space based solar power (SBSP) systems for early market adoption: Final report",
+      "authors": [
+        "Lewis Baxter",
+        "Kate Ward",
+        "Sam White"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "notes": "Hash-pinned local primary PDF (OGL v3.0, 94 pp.); verified against retrieved bytes."
+    },
+    "key:cashgb2563574a": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "publisher_catalogue",
+      "provider": "uk_ipo_google_patents",
+      "authority": "UK Intellectual Property Office (UKIPO)",
+      "queried_id": "GB2563574A",
+      "returned_id": "GB2563574A (SHA-256 7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978)",
+      "source_url": "https://patents.google.com/patent/GB2563574A/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "A phased array antenna and apparatus incorporating the same",
+      "authors": [
+        "Ian James Cash"
+      ],
+      "years": [
+        2017,
+        2018
+      ],
+      "year": 2018,
+      "notes": "Hash-pinned UK Patent Application GB 2563574 A (filed 5 June 2017, published 26 December 2018)."
+    },
+    "doi:10.1016/j.actaastro.2019.03.063": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.actaastro.2019.03.063",
+      "returned_id": "10.1016/j.actaastro.2019.03.063",
+      "doi": "10.1016/j.actaastro.2019.03.063",
+      "title": "CASSIOPeiA \u2013 A new paradigm for space solar power",
+      "authors": [
+        "Ian Cash"
+      ],
+      "years": [
+        2019
+      ],
+      "year": 2019,
+      "crossref_record": {
+        "doi": "10.1016/j.actaastro.2019.03.063",
+        "title": "CASSIOPeiA \u2013 A new paradigm for space solar power",
+        "authors": [
+          "Ian Cash"
+        ],
+        "year": 2019,
+        "container": "Acta Astronautica",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.actaastro.2019.03.063",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 59,
+        "reference_count": 14,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2019.03.063",
+      "retrieved_utc": "2026-12-17T00:20:14Z",
+      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "response_sha256": "16cf28d843ebc9340b471b766753c4e3d7737fd61bca19d45cc8aa389d18e8c0"
+    },
+    "key:cashep3635817b1": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "publisher_catalogue",
+      "provider": "epo_google_patents",
+      "authority": "European Patent Office (EPO)",
+      "queried_id": "EP3635817B1",
+      "returned_id": "EP3635817B1 (SHA-256 807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6)",
+      "source_url": "https://patents.google.com/patent/EP3635817B1/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "A phased array antenna and apparatus incorporating the same",
+      "authors": [
+        "Ian James Cash"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "notes": "Hash-pinned European Patent Specification EP 3635817 B1; grant date 01.06.2022 Bulletin 2022/22 verified directly from PDF front page."
+    },
+    "key:cashcn110998976b": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "publisher_catalogue",
+      "provider": "cnipa_google_patents",
+      "authority": "China National Intellectual Property Administration (CNIPA)",
+      "queried_id": "CN110998976B",
+      "returned_id": "CN110998976B (SHA-256 e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1)",
+      "source_url": "https://patents.google.com/patent/CN110998976B/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "A phased array antenna and apparatus incorporating the same",
+      "authors": [
+        "Ian James Cash"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "notes": "Hash-pinned Chinese Invention Patent CN 110998976 B (granted 11 March 2022)."
+    },
+    "doi:10.13140/rg.2.2.21101.67044": {
+      "resolution": "FOUND",
+      "provider": "datacite",
+      "registration_agency": "datacite",
+      "queried_id": "10.13140/rg.2.2.21101.67044",
+      "returned_id": "10.13140/rg.2.2.21101.67044",
+      "doi": "10.13140/rg.2.2.21101.67044",
+      "title": "CASSIOPEIA SOLAR POWER SATELLITE Dispatchable Green Energy From Space CSAR, Cambridge -May 2023",
+      "authors": [
+        "Ian Cash"
+      ],
+      "years": [
+        2023
+      ],
+      "year": 2023,
+      "source_url": "https://api.datacite.org/dois/10.13140%2Frg.2.2.21101.67044",
+      "retrieved_utc": "2026-12-17T00:20:17Z",
+      "status_checked_utc": "2026-12-17T00:20:17Z",
+      "response_sha256": "1454db8013da8c6368ce477ef9d7f938a069c2d0cd63b11e72d72f574e9f96a4"
+    },
+    "doi:10.1016/j.joule.2025.102074": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.joule.2025.102074",
+      "returned_id": "10.1016/j.joule.2025.102074",
+      "doi": "10.1016/j.joule.2025.102074",
+      "title": "Assess space-based solar power for European-scale power system decarbonization",
+      "authors": [
+        "Xinyang Che",
+        "Lijun Liu",
+        "Wei He"
+      ],
+      "years": [
+        2025
+      ],
+      "year": 2025,
+      "crossref_record": {
+        "doi": "10.1016/j.joule.2025.102074",
+        "title": "Assess space-based solar power for European-scale power system decarbonization",
+        "authors": [
+          "Xinyang Che",
+          "Lijun Liu",
+          "Wei He"
+        ],
+        "year": 2025,
+        "container": "Joule",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.joule.2025.102074",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 13,
+        "reference_count": 71,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.joule.2025.102074",
+      "retrieved_utc": "2026-12-17T00:20:27Z",
+      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "response_sha256": "5f4cb44ae2ff96d930de600c342f96d76688619f6d378306d423689154035d29"
+    },
+    "key:fn2021engfeas": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "institutional_repository",
+      "provider": "frazer_nash_beis_archive",
+      "authority": "Frazer-Nash Consultancy / UK BEIS",
+      "queried_id": "FNC 004456-51057R Issue 1.0",
+      "returned_id": "FNC 004456-51057R (SHA-256 2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410)",
+      "source_url": "https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "Space based solar power as a contributor to net zero - phase 1: Engineering feasibility report",
+      "authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "years": [
+        2020
+      ],
+      "year": 2020,
+      "notes": "Hash-pinned primary report (107 pp., 3 December 2020)."
+    },
+    "key:fn2021execsum": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "institutional_repository",
+      "provider": "frazer_nash_beis_archive",
+      "authority": "Frazer-Nash Consultancy / UK BEIS",
+      "queried_id": "frazer-nash-sbsp-executive-summary-final.pdf",
+      "returned_id": "FNC Exec Summary 2021 (SHA-256 c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e)",
+      "source_url": "https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "Space based solar power: De-risking the pathway to net zero - executive summary",
+      "authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "years": [
+        2021
+      ],
+      "year": 2021,
+      "notes": "Hash-pinned primary report (38 pp., September 2021)."
+    },
+    "key:fn2022costbenefit": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "institutional_repository",
+      "provider": "frazer_nash_esa_archive",
+      "authority": "Frazer-Nash Consultancy / European Space Agency (ESA)",
+      "queried_id": "014843-101 53886R Issue 1.0",
+      "returned_id": "ESA CBA 2022 (SHA-256 745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1)",
+      "source_url": "https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "title": "Study on cost-benefit analysis of space-based solar power (SBSP) generation for terrestrial energy needs: Final report",
+      "authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "notes": "Hash-pinned primary report (82 pp., August 2022); Table 3-1 (pp. 20-21, 45) verified directly."
+    },
+    "doi:10.1109/jwpt.2026.3654513": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1109/jwpt.2026.3654513",
+      "returned_id": "10.1109/jwpt.2026.3654513",
+      "doi": "10.1109/jwpt.2026.3654513",
+      "title": "Design and Experimental Validation of a 112-Element Cross-Helix Array for Retrodirective Wireless Power Transmission",
+      "authors": [
+        "Hossein Mardani",
+        "Yat Hin Chan",
+        "Raymond Dickie",
+        "Paul D. Mitcheson",
+        "Neil Buchanan"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "crossref_record": {
+        "doi": "10.1109/jwpt.2026.3654513",
+        "title": "Design and Experimental Validation of a 112-Element Cross-Helix Array for Retrodirective Wireless Power Transmission",
+        "authors": [
+          "Hossein Mardani",
+          "Yat Hin Chan",
+          "Raymond Dickie",
+          "Paul D. Mitcheson",
+          "Neil Buchanan"
+        ],
+        "year": 2026,
+        "container": "IEEE Journal on Wireless Power Technologies",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "url": "https://doi.org/10.1109/jwpt.2026.3654513",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 2,
+        "reference_count": 16,
+        "licenses": [
+          {
+            "url": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+            "content_version": "vor",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-029",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-037",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1109%2Fjwpt.2026.3654513",
+      "retrieved_utc": "2026-12-17T00:20:27Z",
+      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "response_sha256": "58206da00effedfd04b002181f1cf46e09d0f3d7167ecae91983f678e443fce2"
+    },
+    "doi:10.1109/jmw.2020.3033992": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1109/jmw.2020.3033992",
+      "returned_id": "10.1109/jmw.2020.3033992",
+      "doi": "10.1109/jmw.2020.3033992",
+      "title": "Microwave and Millimeter Wave Power Beaming",
+      "authors": [
+        "Christopher T. Rodenbeck",
+        "Paul I. Jaffe",
+        "Bernd H. Strassner II",
+        "Paul E. Hausgen",
+        "James O. McSpadden",
+        "Hooman Kazemi",
+        "Naoki Shinohara",
+        "Brian B. Tierney",
+        "Christopher B. DePuma",
+        "Amanda P. Self"
+      ],
+      "years": [
+        2021
+      ],
+      "year": 2021,
+      "crossref_record": {
+        "doi": "10.1109/jmw.2020.3033992",
+        "title": "Microwave and Millimeter Wave Power Beaming",
+        "authors": [
+          "Christopher T. Rodenbeck",
+          "Paul I. Jaffe",
+          "Bernd H. Strassner II",
+          "Paul E. Hausgen",
+          "James O. McSpadden",
+          "Hooman Kazemi",
+          "Naoki Shinohara",
+          "Brian B. Tierney",
+          "Christopher B. DePuma",
+          "Amanda P. Self"
+        ],
+        "year": 2021,
+        "container": "IEEE Journal of Microwaves",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "url": "https://doi.org/10.1109/jmw.2020.3033992",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 180,
+        "reference_count": 203,
+        "licenses": [
+          {
+            "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+            "content_version": "vor",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1109%2Fjmw.2020.3033992",
+      "retrieved_utc": "2026-12-17T00:20:28Z",
+      "status_checked_utc": "2026-12-17T00:20:28Z",
+      "response_sha256": "5044747d4709e2e2e01d62f5ed9565e754668517822bb387f4a95b53569fad89"
+    },
+    "key:rodgers2024nasa": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "institutional_repository",
+      "provider": "nasa_ntrs_api",
+      "authority": "NASA Office of Technology, Policy, and Strategy (NTRS)",
+      "queried_id": "https://ntrs.nasa.gov/api/citations/20230018600",
+      "returned_id": "NTRS 20230018600 (SHA-256 60ecde4628d6f4057ace4e853d3f429165d5642ff9e3028a9fa4fad2a64745a4)",
+      "source_url": "https://ntrs.nasa.gov/citations/20230018600",
+      "retrieved_utc": "2026-12-17T00:02:25Z",
+      "status_checked_utc": "2026-12-17T00:02:25Z",
+      "title": "Space-Based Solar Power",
+      "authors": [
+        "Erica Rodgers",
+        "Ellen Gertsen",
+        "Jordan Sotudeh",
+        "Carie Mullins",
+        "Amanda Hernandez",
+        "Hanh Nguyen Le",
+        "Phil Smith",
+        "Nikolai Joseph"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "notes": "Verified live via NASA NTRS REST API (20230018600, published 2024-01-11) and hash-pinned local PDF."
+    }
+  },
+  "entries": [
+    {
+      "key": "ayling2024maple",
+      "source_path": "main.tex",
+      "line": 420,
+      "doi": "10.1016/j.actaastro.2024.08.006",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Alex Ayling",
+        "Austin Fikes",
+        "Oren S. Mizrahi",
+        "Ailec Wu",
+        "Raha Riazati",
+        "Jesse Brunet",
+        "Behrooz Abiri",
+        "Florian Bohn",
+        "Matan Gal-Katziri",
+        "Mohammed Reza M. Hashemi",
+        "Sharmila Padmanabhan",
+        "Damon Russell",
+        "Ali Hajimiri"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.actaastro.2024.08.006",
+      "returned_id": "10.1016/j.actaastro.2024.08.006",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2024.08.006",
+      "retrieved_utc": "2026-12-17T00:20:14Z",
+      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "canonical_authors": [
+        "Alex Ayling",
+        "Austin Fikes",
+        "Oren S. Mizrahi",
+        "Ailec Wu",
+        "Raha Riazati",
+        "Jesse Brunet",
+        "Behrooz Abiri",
+        "Florian Bohn",
+        "Matan Gal-Katziri",
+        "Mohammed Reza M. Hashemi",
+        "Sharmila Padmanabhan",
+        "Damon Russell",
+        "Ali Hajimiri"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "desnz2026",
+      "source_path": "main.tex",
+      "line": 426,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Lewis Baxter",
+        "Kate Ward",
+        "Sam White"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "uk_gov_desnz_archive",
+      "registration_agency": null,
+      "queried_id": "RAF036/2425",
+      "returned_id": "RAF036/2425 (SHA-256 22e21d5075ae5c8c9f208d9c3262fb65baf54c0cbbcd0cbac186dd6083075908)",
+      "source_url": "https://assets.publishing.service.gov.uk/media/698f167c7da91680ad7f43ad/SBSP-enabled-pathways-to-net-zero-final-report-raf036-2425.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Lewis Baxter",
+        "Kate Ward",
+        "Sam White"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cashGB2563574A",
+      "source_path": "main.tex",
+      "line": 431,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Ian James Cash"
+      ],
+      "printed_year": 2017,
+      "canonical_provider": "uk_ipo_google_patents",
+      "registration_agency": null,
+      "queried_id": "GB2563574A",
+      "returned_id": "GB2563574A (SHA-256 7c6b3bb938269aee5f6d980a0807c370554a3bf439db1b5bd5b95c0aa3390978)",
+      "source_url": "https://patents.google.com/patent/GB2563574A/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Ian James Cash"
+      ],
+      "canonical_year": 2018,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cash2019acta",
+      "source_path": "main.tex",
+      "line": 436,
+      "doi": "10.1016/j.actaastro.2019.03.063",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Ian Cash"
+      ],
+      "printed_year": 2019,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.actaastro.2019.03.063",
+      "returned_id": "10.1016/j.actaastro.2019.03.063",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2019.03.063",
+      "retrieved_utc": "2026-12-17T00:20:14Z",
+      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "canonical_authors": [
+        "Ian Cash"
+      ],
+      "canonical_year": 2019,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cashEP3635817B1",
+      "source_path": "main.tex",
+      "line": 442,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Ian James Cash"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "epo_google_patents",
+      "registration_agency": null,
+      "queried_id": "EP3635817B1",
+      "returned_id": "EP3635817B1 (SHA-256 807b657ff5528db2cca89e3bfc0cca9d8e18895e207d4db18c84628b305a39b6)",
+      "source_url": "https://patents.google.com/patent/EP3635817B1/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Ian James Cash"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cashCN110998976B",
+      "source_path": "main.tex",
+      "line": 447,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Ian James Cash"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "cnipa_google_patents",
+      "registration_agency": null,
+      "queried_id": "CN110998976B",
+      "returned_id": "CN110998976B (SHA-256 e5ed1c790800f3d3beb1f735f2ea06d701ee4572bc07a9160fd22c26bb1fb3d1)",
+      "source_url": "https://patents.google.com/patent/CN110998976B/en",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Ian James Cash"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cash2023csar",
+      "source_path": "main.tex",
+      "line": 452,
+      "doi": "10.13140/rg.2.2.21101.67044",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Ian Cash"
+      ],
+      "printed_year": 2023,
+      "canonical_provider": "datacite",
+      "registration_agency": "datacite",
+      "queried_id": "10.13140/rg.2.2.21101.67044",
+      "returned_id": "10.13140/rg.2.2.21101.67044",
+      "source_url": "https://api.datacite.org/dois/10.13140%2Frg.2.2.21101.67044",
+      "retrieved_utc": "2026-12-17T00:20:17Z",
+      "status_checked_utc": "2026-12-17T00:20:17Z",
+      "canonical_authors": [
+        "Ian Cash"
+      ],
+      "canonical_year": 2023,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "che2025joule",
+      "source_path": "main.tex",
+      "line": 458,
+      "doi": "10.1016/j.joule.2025.102074",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Xinyang Che",
+        "Lijun Liu",
+        "Wei He"
+      ],
+      "printed_year": 2025,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.joule.2025.102074",
+      "returned_id": "10.1016/j.joule.2025.102074",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.joule.2025.102074",
+      "retrieved_utc": "2026-12-17T00:20:27Z",
+      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "canonical_authors": [
+        "Xinyang Che",
+        "Lijun Liu",
+        "Wei He"
+      ],
+      "canonical_year": 2025,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "fn2021engfeas",
+      "source_path": "main.tex",
+      "line": 464,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "printed_year": 2020,
+      "canonical_provider": "frazer_nash_beis_archive",
+      "registration_agency": null,
+      "queried_id": "FNC 004456-51057R Issue 1.0",
+      "returned_id": "FNC 004456-51057R (SHA-256 2baf31f4dc210a0b7f90907238834b0206726fec1ac26f979062e24db0ebc410)",
+      "source_url": "https://www.fnc.co.uk/media/qkleyd5d/fnc-004456-51057r-phase-1-engineering-feasibility-issue-1-0.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "canonical_year": 2020,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "fn2021execsum",
+      "source_path": "main.tex",
+      "line": 469,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "frazer_nash_beis_archive",
+      "registration_agency": null,
+      "queried_id": "frazer-nash-sbsp-executive-summary-final.pdf",
+      "returned_id": "FNC Exec Summary 2021 (SHA-256 c5941e53328ddbaa849cdef078c8f9511edcb43232854f8babddd7d020c4a88e)",
+      "source_url": "https://www.fnc.co.uk/media/e15ing0q/frazer-nash-sbsp-executive-summary-final.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "fn2022costbenefit",
+      "source_path": "main.tex",
+      "line": 474,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "frazer_nash_esa_archive",
+      "registration_agency": null,
+      "queried_id": "014843-101 53886R Issue 1.0",
+      "returned_id": "ESA CBA 2022 (SHA-256 745f62e8b1aa4827138ea8464eb17cc3dd11fd9a00fef9ecba2aff8256f3c3a1)",
+      "source_url": "https://www.fnc.co.uk/media/fi4pvbgv/space-based-solar-power-final-report.pdf",
+      "retrieved_utc": "2026-12-17T00:18:00Z",
+      "status_checked_utc": "2026-12-17T00:18:00Z",
+      "canonical_authors": [
+        "Frazer-Nash Consultancy"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "mardani2026jwpt",
+      "source_path": "main.tex",
+      "line": 479,
+      "doi": "10.1109/jwpt.2026.3654513",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Hossein Mardani",
+        "Yat Hin Chan",
+        "Raymond Dickie",
+        "Paul D. Mitcheson",
+        "Neil Buchanan"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1109/jwpt.2026.3654513",
+      "returned_id": "10.1109/jwpt.2026.3654513",
+      "source_url": "https://api.crossref.org/works/10.1109%2Fjwpt.2026.3654513",
+      "retrieved_utc": "2026-12-17T00:20:27Z",
+      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "canonical_authors": [
+        "Hossein Mardani",
+        "Yat Hin Chan",
+        "Raymond Dickie",
+        "Paul D. Mitcheson",
+        "Neil Buchanan"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "rodenbeck2021jmw",
+      "source_path": "main.tex",
+      "line": 485,
+      "doi": "10.1109/jmw.2020.3033992",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Christopher T. Rodenbeck",
+        "Paul I. Jaffe",
+        "Bernd H. Strassner II",
+        "Paul E. Hausgen",
+        "James O. McSpadden",
+        "Hooman Kazemi",
+        "Naoki Shinohara",
+        "Brian B. Tierney",
+        "Christopher B. DePuma",
+        "Amanda P. Self"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1109/jmw.2020.3033992",
+      "returned_id": "10.1109/jmw.2020.3033992",
+      "source_url": "https://api.crossref.org/works/10.1109%2Fjmw.2020.3033992",
+      "retrieved_utc": "2026-12-17T00:20:28Z",
+      "status_checked_utc": "2026-12-17T00:20:28Z",
+      "canonical_authors": [
+        "Christopher T. Rodenbeck",
+        "Paul I. Jaffe",
+        "Bernd H. Strassner II",
+        "Paul E. Hausgen",
+        "James O. McSpadden",
+        "Hooman Kazemi",
+        "Naoki Shinohara",
+        "Brian B. Tierney",
+        "Christopher B. DePuma",
+        "Amanda P. Self"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "rodgers2024nasa",
+      "source_path": "main.tex",
+      "line": 491,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "Erica Rodgers",
+        "Ellen Gertsen",
+        "Jordan Sotudeh",
+        "Carie Mullins",
+        "Amanda Hernandez",
+        "Hanh Nguyen Le",
+        "Phil Smith",
+        "Nikolai Joseph"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "nasa_ntrs_api",
+      "registration_agency": null,
+      "queried_id": "https://ntrs.nasa.gov/api/citations/20230018600",
+      "returned_id": "NTRS 20230018600 (SHA-256 60ecde4628d6f4057ace4e853d3f429165d5642ff9e3028a9fa4fad2a64745a4)",
+      "source_url": "https://ntrs.nasa.gov/citations/20230018600",
+      "retrieved_utc": "2026-12-17T00:02:25Z",
+      "status_checked_utc": "2026-12-17T00:02:25Z",
+      "canonical_authors": [
+        "Erica Rodgers",
+        "Ellen Gertsen",
+        "Jordan Sotudeh",
+        "Carie Mullins",
+        "Amanda Hernandez",
+        "Hanh Nguyen Le",
+        "Phil Smith",
+        "Nikolai Joseph"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "findings": [],
+  "warnings": []
+}
