@@ -1,6 +1,6 @@
 {
   "schema": "ai-science-bibliography-receipt/1",
-  "generated_utc": "2026-12-17T00:22:30Z",
+  "generated_utc": "2026-12-18T17:49:49Z",
   "target_tex": "paper/main.tex",
   "status": "PASS",
   "epistemic_scope": {
@@ -14,7 +14,7 @@
   },
   "input_fingerprints": {
     "files": {
-      "main.tex": "82d165f0919cdfe905da1134913bc2f15769922b75e639247c48630099f1f4d7"
+      "main.tex": "7ae828516819289f830017835cc6a1e0e9554fe663fa6f3d27893b3040d27d42"
     },
     "bibliography_block_sha256": "87320042605c29f396a04c1862c5e7a4d14bbe03d0c7675b37a9944168a1b02c"
   },
@@ -99,8 +99,8 @@
         ]
       },
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2024.08.006",
-      "retrieved_utc": "2026-12-17T00:20:14Z",
-      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "retrieved_utc": "2026-12-18T17:49:42Z",
+      "status_checked_utc": "2026-12-18T17:49:42Z",
       "response_sha256": "8a3974acef64e6cb6eaa26faa1bd8d119667d83bc56e5ed21eb7543a88b38a28"
     },
     "key:desnz2026": {
@@ -191,8 +191,8 @@
         ]
       },
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2019.03.063",
-      "retrieved_utc": "2026-12-17T00:20:14Z",
-      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "retrieved_utc": "2026-12-18T17:49:42Z",
+      "status_checked_utc": "2026-12-18T17:49:42Z",
       "response_sha256": "16cf28d843ebc9340b471b766753c4e3d7737fd61bca19d45cc8aa389d18e8c0"
     },
     "key:cashep3635817b1": {
@@ -253,8 +253,8 @@
       ],
       "year": 2023,
       "source_url": "https://api.datacite.org/dois/10.13140%2Frg.2.2.21101.67044",
-      "retrieved_utc": "2026-12-17T00:20:17Z",
-      "status_checked_utc": "2026-12-17T00:20:17Z",
+      "retrieved_utc": "2026-12-18T17:49:45Z",
+      "status_checked_utc": "2026-12-18T17:49:45Z",
       "response_sha256": "1454db8013da8c6368ce477ef9d7f938a069c2d0cd63b11e72d72f574e9f96a4"
     },
     "doi:10.1016/j.joule.2025.102074": {
@@ -309,8 +309,8 @@
         ]
       },
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.joule.2025.102074",
-      "retrieved_utc": "2026-12-17T00:20:27Z",
-      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "retrieved_utc": "2026-12-18T17:49:46Z",
+      "status_checked_utc": "2026-12-18T17:49:46Z",
       "response_sha256": "5f4cb44ae2ff96d930de600c342f96d76688619f6d378306d423689154035d29"
     },
     "key:fn2021engfeas": {
@@ -432,8 +432,8 @@
         ]
       },
       "source_url": "https://api.crossref.org/works/10.1109%2Fjwpt.2026.3654513",
-      "retrieved_utc": "2026-12-17T00:20:27Z",
-      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "retrieved_utc": "2026-12-18T17:49:47Z",
+      "status_checked_utc": "2026-12-18T17:49:47Z",
       "response_sha256": "58206da00effedfd04b002181f1cf46e09d0f3d7167ecae91983f678e443fce2"
     },
     "doi:10.1109/jmw.2020.3033992": {
@@ -492,8 +492,8 @@
         ]
       },
       "source_url": "https://api.crossref.org/works/10.1109%2Fjmw.2020.3033992",
-      "retrieved_utc": "2026-12-17T00:20:28Z",
-      "status_checked_utc": "2026-12-17T00:20:28Z",
+      "retrieved_utc": "2026-12-18T17:49:48Z",
+      "status_checked_utc": "2026-12-18T17:49:48Z",
       "response_sha256": "5044747d4709e2e2e01d62f5ed9565e754668517822bb387f4a95b53569fad89"
     },
     "key:rodgers2024nasa": {
@@ -553,8 +553,8 @@
       "queried_id": "10.1016/j.actaastro.2024.08.006",
       "returned_id": "10.1016/j.actaastro.2024.08.006",
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2024.08.006",
-      "retrieved_utc": "2026-12-17T00:20:14Z",
-      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "retrieved_utc": "2026-12-18T17:49:42Z",
+      "status_checked_utc": "2026-12-18T17:49:42Z",
       "canonical_authors": [
         "Alex Ayling",
         "Austin Fikes",
@@ -644,8 +644,8 @@
       "queried_id": "10.1016/j.actaastro.2019.03.063",
       "returned_id": "10.1016/j.actaastro.2019.03.063",
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.actaastro.2019.03.063",
-      "retrieved_utc": "2026-12-17T00:20:14Z",
-      "status_checked_utc": "2026-12-17T00:20:14Z",
+      "retrieved_utc": "2026-12-18T17:49:42Z",
+      "status_checked_utc": "2026-12-18T17:49:42Z",
       "canonical_authors": [
         "Ian Cash"
       ],
@@ -719,8 +719,8 @@
       "queried_id": "10.13140/rg.2.2.21101.67044",
       "returned_id": "10.13140/rg.2.2.21101.67044",
       "source_url": "https://api.datacite.org/dois/10.13140%2Frg.2.2.21101.67044",
-      "retrieved_utc": "2026-12-17T00:20:17Z",
-      "status_checked_utc": "2026-12-17T00:20:17Z",
+      "retrieved_utc": "2026-12-18T17:49:45Z",
+      "status_checked_utc": "2026-12-18T17:49:45Z",
       "canonical_authors": [
         "Ian Cash"
       ],
@@ -746,8 +746,8 @@
       "queried_id": "10.1016/j.joule.2025.102074",
       "returned_id": "10.1016/j.joule.2025.102074",
       "source_url": "https://api.crossref.org/works/10.1016%2Fj.joule.2025.102074",
-      "retrieved_utc": "2026-12-17T00:20:27Z",
-      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "retrieved_utc": "2026-12-18T17:49:46Z",
+      "status_checked_utc": "2026-12-18T17:49:46Z",
       "canonical_authors": [
         "Xinyang Che",
         "Lijun Liu",
@@ -852,8 +852,8 @@
       "queried_id": "10.1109/jwpt.2026.3654513",
       "returned_id": "10.1109/jwpt.2026.3654513",
       "source_url": "https://api.crossref.org/works/10.1109%2Fjwpt.2026.3654513",
-      "retrieved_utc": "2026-12-17T00:20:27Z",
-      "status_checked_utc": "2026-12-17T00:20:27Z",
+      "retrieved_utc": "2026-12-18T17:49:47Z",
+      "status_checked_utc": "2026-12-18T17:49:47Z",
       "canonical_authors": [
         "Hossein Mardani",
         "Yat Hin Chan",
@@ -890,8 +890,8 @@
       "queried_id": "10.1109/jmw.2020.3033992",
       "returned_id": "10.1109/jmw.2020.3033992",
       "source_url": "https://api.crossref.org/works/10.1109%2Fjmw.2020.3033992",
-      "retrieved_utc": "2026-12-17T00:20:28Z",
-      "status_checked_utc": "2026-12-17T00:20:28Z",
+      "retrieved_utc": "2026-12-18T17:49:48Z",
+      "status_checked_utc": "2026-12-18T17:49:48Z",
       "canonical_authors": [
         "Christopher T. Rodenbeck",
         "Paul I. Jaffe",

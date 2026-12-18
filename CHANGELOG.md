@@ -2,7 +2,7 @@
 
 All notable changes to `waynestark-sbsp-public-evidence-requirements` are documented here.
 
-## v1.5.0 (2026-12-17)
+## v1.5.0 (2026-12-18)
 Substantive publication-readiness revision reframing the work as a **Technical Note and Reproducible Evidence Synthesis** while preserving all 22 frozen baseline artifacts in `results/public_evidence/` and `results/eclipse/capacity_factor_closure.json` byte-for-byte unchanged.
 
 ### Substantive corrections and additions
